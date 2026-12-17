@@ -1,0 +1,10 @@
+# Only the plan site is shared; everything else in this folder stays on this computer.
+/*
+!/.gitignore
+!/README.md
+!/noc-site/
+!/public-site/
+
+# test copies and samples
+noc-site/test-live.html
+noc-site/handwriting-samples.html

@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة أعمال تقنية المعلومات 2027</title>
+<meta name="claude:search" content="An Arabic, right-to-left business plan site for an IT department's 2027 projects, split into tabs: summary and goals, roadmap timeline, plan projects, operations, budget, current projects, past projects, project managers and analysis. Team members can switch to edit mode to change project status and managers, add or remove current and past projects, and add, edit or delete goals. Formal light design with navy text and a six-petal flower that blooms on hover.">
+<meta name="color-scheme" content="light">
+<style>
+/* Formal light edition. Navy ink on cool white, project marks keep their colours,
+   hover effect = the Academy of Learning six-petal flower blooming in the card corner. */
+@font-face{font-family:Cairo;src:url(data:font/woff2;base64,__CAIRO_AR__) format("woff2");font-weight:200 1000;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Ruqaa;src:url(data:font/woff2;base64,__RUQAA_AR__) format("woff2");font-weight:700;font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Ruqaa;src:url(data:font/woff2;base64,__RUQAA_LA__) format("woff2");font-weight:700;font-display:block;unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;src:url(data:font/woff2;base64,__CAIRO_LA__) format("woff2");font-weight:200 1000;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--bg:#f4f6fa;--card:#fff;--line:#e3e8f0;--line2:#cbd5e5;--tx:#0d1b3e;--tx2:#4a5a7f;--tx3:#7f8aa6;--nv:#0b2a6b;--bl:#1f6fd6;--mg:#c8146a;--ok:#0a8f7a;--r:12px;--sh:0 1px 2px #0b2a6b0f,0 6px 18px -10px #0b2a6b26}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#dfe6f2 1px,transparent 1px),linear-gradient(90deg,#dfe6f2 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent 70%)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto;display:block}
+.brand .dv{width:1px;height:30px;background:var(--line2)}
+.ttl{font-family:Ruqaa,Cairo,serif;font-weight:700;color:var(--nv);font-size:24px;line-height:1.3}
+.ttl small{display:block;font-weight:400;color:var(--tx3);font-size:11.5px}
+.tools{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.state{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:6px}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--tx3)}
+.state.on i{background:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--nv);background:#fff;color:var(--nv);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,color .2s;min-height:36px}
+.btn:hover{background:#0b2a6b0d}
+.btn.pri{background:var(--nv);color:#fff}
+.btn.pri:hover{background:#0f3a8f}
+.btn svg{width:16px;height:16px}
+.btn.sm{padding:3px 10px;font-size:12px;min-height:30px;font-weight:600}
+.btn.del{border-color:#d9c3cb;color:#a3123f}
+.btn.del:hover{background:#a3123f0d}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.hidden{display:none!important}
+
+/* tabs */
+.tabs{max-width:1200px;margin:auto;display:flex;gap:2px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:none;color:var(--tx2);font-size:14px;padding:10px 14px 12px;cursor:pointer;position:relative;font-weight:600}
+.tab:hover{color:var(--nv)}
+.tab[aria-selected=true]{color:var(--nv)}
+.tab[aria-selected=true]::after{content:"";position:absolute;right:14px;left:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--nv)}
+.tab .tf{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px;opacity:0;transform:scale(.4) rotate(-60deg);transition:all .35s}
+.tab[aria-selected=true] .tf,.tab:hover .tf{opacity:1;transform:none}
+.filters{max-width:1200px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 20px 10px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.flabel{font-size:12px;color:var(--tx3);flex:none}
+.fg{display:flex;gap:6px;flex:none}
+.chip{flex:none;font-size:12px;color:var(--tx2);background:#fff;border:1px solid var(--line2);border-radius:99px;padding:3px 12px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.chip:hover{border-color:var(--nv);color:var(--nv)}
+.chip.on{background:var(--nv);border-color:var(--nv);color:#fff}
+.chip .d{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px}
+.sep{width:1px;height:18px;background:var(--line2);flex:none}
+/* projects filter bar: phase as a segmented control, then status and team chips with counts */
+.fbar{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:22px;display:grid;gap:10px}
+/* stage tiles: planned / in development / in production, each with its icon, hint and count */
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sg{position:relative;display:flex;align-items:center;gap:10px;text-align:right;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;cursor:pointer;font:inherit;color:var(--tx2);overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+.sg::before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sg:hover{border-color:color-mix(in srgb,var(--c) 35%,#fff);transform:translateY(-2px)}
+.sg:hover::before{transform:scaleX(.35)}
+.sgi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);transition:background .25s,color .25s}
+.sgi svg{width:20px;height:20px}
+.sgt{flex:1;min-width:0}.sgt b{display:block;font-size:14px;color:var(--nv)}.sgt small{display:block;font-size:11px;color:var(--tx3)}
+.sgn{font-size:24px;font-weight:900;color:color-mix(in srgb,var(--c) 30%,#fff);line-height:1;transition:color .25s}
+.sg.on{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 8%,#fff),#fff 70%);border-color:var(--c);box-shadow:0 14px 26px -18px var(--c)}
+.sg.on::before{transform:none}
+.sg.on .sgi{background:var(--c);color:#fff}.sg.on .sgn{color:var(--c)}
+.fsearch{position:relative;display:block}
+.fsearch>span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--tx3);display:grid}
+.fsearch svg{width:17px;height:17px}
+.fsearch input{width:100%;border:1px solid var(--line2);border-radius:11px;background:#f8fafd;padding:9px 40px 9px 12px;font:inherit;font-size:14px;min-height:42px;transition:border-color .2s,box-shadow .2s,background .2s}
+.fsearch input:focus{outline:none;border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px #1f6fd61f}
+@media (max-width:760px){.stg{grid-template-columns:1fr 1fr}.sgn{font-size:20px}}
+.cn{font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;background:#e3e9f3;color:var(--tx2)}
+.sg.on .cn{background:var(--nv);color:#fff}
+.chip .cn{margin-inline-start:6px;height:18px;min-width:18px;background:#eef2f8}
+.chip.on .cn{background:#ffffff2e;color:#fff}
+.frow{display:flex;align-items:center;gap:10px;min-width:0}
+.frow .flabel{width:44px;font-weight:700}
+.frow .fg{flex:1;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.chip{display:inline-flex;align-items:center;padding:4px 12px}
+.chip.pp{padding-inline-start:4px}
+.mini{width:20px;height:20px;border-radius:50%;background:var(--nv);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;margin-inline-end:6px}
+.mini.none{background:#fff;color:var(--tx3);border:1px dashed var(--tx3)}
+.chip.on .mini{background:#fff;color:var(--nv)}
+.psec{margin-bottom:26px}.psec .sub{margin-top:0}
+#pempty{display:flex;gap:12px;align-items:center;justify-content:center}
+#pempty.hidden{display:none}
+
+main{max-width:1200px;margin:auto;padding:28px 20px 70px}
+.panel{display:none}.panel.show{display:block;animation:pin .45s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.ph-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--nv);letter-spacing:-.3px;line-height:1.2}
+.lead{color:var(--tx2);font-size:14px;margin-top:2px}
+.sub{font-size:17px;font-weight:800;color:var(--nv);margin:34px 0 12px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-family:Ruqaa,Cairo,serif;font-size:clamp(46px,7.2vw,86px);font-weight:700;line-height:1.35;color:var(--nv)}
+.hero h1 .y .hw{color:var(--bl)}
+/* handwritten title: ink flows in right-to-left behind a soft feathered edge, like wet ink
+   catching up with the hand, then settles from a faint blur to sharp */
+.hwrap{position:relative;display:inline-block;padding-inline:.06em}
+.hw{display:inline-block;padding-block:.08em;
+ -webkit-mask-image:linear-gradient(to left,#000 40%,transparent 60%);mask-image:linear-gradient(to left,#000 40%,transparent 60%);
+ -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-position:0 0;mask-position:0 0;filter:blur(.6px);
+ animation:write var(--dur) cubic-bezier(.55,.1,.35,1) var(--dl) forwards,settle .6s ease-out calc(var(--dl) + var(--dur)) forwards}
+@keyframes write{to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes settle{to{filter:none}}
+.hero h1 .y{display:inline-block;margin-top:-.12em}
+.hero h1 .y::after{content:"";position:absolute;right:.04em;bottom:.08em;height:.06em;width:0;border-radius:99px;background:linear-gradient(to left,var(--mg),#f5a623);animation:uline .9s cubic-bezier(.6,.1,.3,1) calc(var(--ul) + .1s) forwards}
+@keyframes uline{to{width:92%}}
+@media (prefers-reduced-motion:reduce){.hw{animation:none;-webkit-mask-image:none;mask-image:none;filter:none}.hero h1 .y::after{animation:none;width:92%}}
+/* pen mode (set by handTitle): the title is written on a canvas stroke by stroke; the spans stay as the fallback */
+#hcv{display:none;max-width:100%;height:auto}
+.hero h1.pen #hcv{display:block}
+.hero h1.pen .hwrap,.hero h1.pen br{display:none}
+.hero p{color:var(--tx2);font-size:16px;margin-top:10px}
+.kick{font-size:13px;color:var(--tx3);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* key figures: an accent icon tile, the number, and a small picture of what the number is made of */
+.stat{position:relative;background:radial-gradient(160px 110px at 100% 0,color-mix(in srgb,var(--a) 9%,transparent),transparent 70%),#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.stat .sh{display:flex;align-items:center;gap:10px}
+.stat .sh .l{font-size:13px;font-weight:700;color:var(--tx2)}
+.stat:not(.wide) .v{font-size:40px;margin-top:10px;letter-spacing:-1px}
+.stat .sf{font-size:11.5px;color:var(--tx3);margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);line-height:1.5}
+.stat .sf b{color:var(--tx);font-weight:700}
+.stat .sf i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline:6px 4px;vertical-align:1px}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 35%,#fff);box-shadow:0 16px 30px -18px color-mix(in srgb,var(--a) 60%,transparent)}
+.stat:hover::before{transform:none}
+.stat .si{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 11%,#fff);color:var(--a)}
+.stat .si svg{width:21px;height:21px;stroke:currentColor}
+.stat .v{font-size:34px;font-weight:800;line-height:1.05;color:var(--nv)}
+.stat .l{font-size:12.5px;color:var(--tx2);font-weight:600}
+.stat .viz{display:flex;gap:4px;align-items:flex-end;height:20px;margin-top:10px}
+.viz i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--a) 22%,#eef2f8);transform-origin:bottom;transform:scaleY(0);transition:transform .6s cubic-bezier(.3,1.4,.5,1) calc(var(--k)*40ms + .3s)}
+.viz i.on{background:var(--a)}
+.rv.in .viz i{transform:none}
+.viz.dots i{flex:0 0 14px;height:14px;border-radius:50%;background:var(--c)}
+.stat.wide{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:linear-gradient(120deg,#0b2a6b,#163f94 60%,#1f6fd6);border:0;color:#fff}
+.stat.wide .si{grid-row:1/3;width:44px;height:44px}
+.stat.wide .si{background:#ffffff1f;color:#fff}
+.stat.wide .v{color:#fff;font-size:32px}.stat.wide .l{color:#cfe0ff}
+.stat.wide .bnote{font-size:11.5px;color:#b9cdf3;margin-top:2px}
+.rng{grid-column:1/-1;position:relative;height:8px;border-radius:99px;background:#ffffff26;margin-top:14px}
+.rng i{position:absolute;inset:0 0 0 auto;border-radius:99px;background:linear-gradient(to left,#fff,#9cc2ff);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .4s}
+.rng b{position:absolute;top:0;bottom:0;right:0;border-radius:99px;background:#fff;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .3s}
+.rv.in .rng i{width:100%}.rv.in .rng b{width:var(--lo)}
+
+/* cards + flower hover */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:#b9c6dc;box-shadow:0 14px 32px -16px #0b2a6b55}
+/* flower sits behind the card's content in the top-left corner, so it never covers text or bars */
+.card>:not(.fl):not(.badge),.lg>:not(.fl),.dc>:not(.fl){position:relative;z-index:1}
+.badge{z-index:2}
+/* the flower now lives only with the mouse (see .trail); no flower inside cards */
+.fl{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.ctop{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-inline-end:96px}
+.logo{width:50px;height:50px;flex:none;transition:transform .4s}
+.card:hover .logo{transform:scale(1.05)}
+.ctop h3{font-size:18px;font-weight:800;line-height:1.3;color:var(--nv)}
+.ctop small{display:block;font-size:12.5px;color:var(--tx2);font-weight:400}
+.badge{position:absolute;left:16px;top:16px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 9px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12.5px}
+.meta>div{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.meta span{display:block;color:var(--tx3);font-size:11px}
+.meta b{font-weight:700}
+.meta .none{color:var(--tx3);font-weight:400}
+.risk{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#7a4b00;background:#fbf6ec;border:1px solid #eedfc0;border-radius:8px;padding:7px 10px;margin-top:10px}
+.risk svg{width:16px;height:16px;stroke:#a8700a;flex:none;margin-top:2px}
+.steps{display:flex;gap:3px;margin-top:14px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--nv)}
+.stepl{display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);margin-top:5px}
+.ghost{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;border:1.5px dashed var(--line2);color:var(--tx3);flex:none}
+.ghost svg{width:24px;height:24px}
+.empty{grid-column:1/-1;text-align:center;color:var(--tx3);font-size:14px;padding:28px;border:1px dashed var(--line2);border-radius:var(--r);background:#fff}
+
+/* edit controls */
+body:not(.edit) .ed{display:none!important}
+body.edit .ro{display:none!important}
+/* inputs: soft filled fields that turn white with a blue ring on focus; selects get their own chevron */
+.in-t,.in-s{width:100%;border:1px solid var(--line2);border-radius:10px;background:#f8fafd;padding:7px 12px;font:inherit;font-size:15px;color:var(--tx);min-height:40px;transition:border-color .2s,box-shadow .2s,background .2s}
+.in-t.h{font-weight:800;color:var(--nv);font-size:16px}
+.in-t::placeholder{color:#9aa5bb;font-weight:400}
+.in-t:hover,.in-s:hover{border-color:#9db4d8;background:#fff}
+.in-t:focus,.in-s:focus{outline:none;border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px #1f6fd61f}
+.in-s{appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7794' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 11px center;background-size:16px}
+.in-t[type=number]{-moz-appearance:textfield}.in-t[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.erow{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.confirm{font-size:12.5px;color:#a3123f}
+.addbtn{display:grid;place-items:center;gap:6px;min-height:140px;border:1.5px dashed var(--line2);border-radius:var(--r);background:#ffffffaa;color:var(--nv);font-weight:700;cursor:pointer;transition:all .2s}
+.addbtn:hover{border-color:var(--nv);background:#fff}
+.addbtn svg{width:26px;height:26px}
+.banner{display:none;align-items:center;gap:10px;background:#0b2a6b;color:#fff;font-size:13px;padding:8px 20px;justify-content:center}
+body.edit .banner{display:flex}
+.saved{font-size:12px;color:var(--ok);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.goal{display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px;border-top:3px solid var(--gc,var(--nv))}
+.goal .gi{display:flex;align-items:center;gap:10px}
+.goal .gi .logo,.goal .gi .ghost{width:38px;height:38px;border-radius:11px}
+.goal b{font-size:15px;color:var(--nv);line-height:1.35}
+/* the target reads as a measurable commitment: tinted pill with a target icon */
+.goal p{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;color:var(--tx);background:color-mix(in srgb,var(--gc,var(--nv)) 7%,#fff);border-radius:9px;padding:8px 10px;margin-top:auto}
+.goal p svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--gc,var(--nv))}
+.goal p:empty{display:none}
+.gnum{margin-inline-start:auto;font-size:30px;font-weight:900;color:color-mix(in srgb,var(--gc,var(--nv)) 18%,#fff);line-height:1}
+
+/* hero extras: the year's four phases, and the next milestone */
+.hph{display:flex;gap:6px;margin-top:22px;max-width:440px}
+.hph div{flex:1;border-top:4px solid var(--pc);padding-top:7px;font-size:11.5px;color:var(--tx3);opacity:0;transform:translateY(6px);animation:hin .5s ease-out calc(3.4s + var(--k)*.12s) forwards}
+.hph b{display:block;font-size:12.5px;color:var(--nv);font-weight:800}
+@keyframes hin{to{opacity:1;transform:none}}
+.nxt{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:10px 16px 10px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);text-decoration:none;color:var(--tx);opacity:0;animation:hin .5s ease-out 4s forwards;transition:border-color .2s,transform .2s}
+.nxt:hover{border-color:var(--bl);transform:translateY(-2px)}
+.nxt .logo,.nxt .flag{width:38px;height:38px;border-radius:11px;flex:none}
+.nxt .flag{background:var(--nv);color:#fff;display:grid;place-items:center}.nxt .flag svg{width:18px;height:18px}
+.nxt small{display:block;font-size:11px;color:var(--tx3)}
+.nxt b{font-size:14px;color:var(--nv)}
+.nxt em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mg);background:#fdf0f6;border-radius:6px;padding:2px 8px;margin-inline-start:6px}
+@media (prefers-reduced-motion:reduce){.hph div,.nxt{animation:none;opacity:1;transform:none}}
+
+/* plan projects at a glance: one row, each project with its date, status and team */
+.more{font-size:13px;font-weight:700;color:var(--bl);text-decoration:none}
+.glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gl{display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);text-decoration:none;color:var(--tx);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.gl::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c)}
+.gl:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 40%,#fff);box-shadow:0 14px 28px -18px var(--c)}
+.gl .logo{width:40px;height:40px;border-radius:12px}
+.gl b{font-size:14.5px;color:var(--nv);line-height:1.3}
+.gl .d{font-size:12px;color:var(--tx2);display:flex;gap:6px;align-items:center}
+.gl .d svg{width:14px;height:14px;stroke:var(--tx3)}
+.gl .st{align-self:flex-start}
+.gl .logo.img.sm,.gl .pico.sm{width:40px;height:40px;border-radius:12px}
+.gf{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto}
+.gw{display:flex}.gw .pav{width:24px;height:24px;border:2px solid #fff;margin-inline-start:-7px}.gw .pav svg{width:12px;height:12px}.gw .pav.ini{font-size:11px}
+.glance.live .gl::after{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 40%,#fff))}
+@media (max-width:1000px){.glance{display:flex;flex-wrap:wrap}.glance .gl{flex:1 1 170px}}
+@media (max-width:600px){.glance{display:grid;grid-template-columns:1fr 1fr;gap:8px}.glance .gl:last-child:nth-child(odd){grid-column:1/-1}.gl{padding:11px;gap:6px}.gl .logo{width:32px;height:32px}.gl b{font-size:13.5px}.hph{flex-wrap:wrap}.hph div{flex:1 1 40%}}
+
+/* roadmap: one lane per project over the twelve months. Phases are a header strip (not cards) with
+   tinted columns behind the lanes. A scan line crosses the year once (--D); each lane's span grows
+   as it passes, and each milestone pops when the line reaches it (--d). Hovering a lane dims the rest. */
+.tl{--D:3.4s;--lw:190px;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;box-shadow:var(--sh)}
+.gscroll{position:relative}
+.gt{position:relative;padding-left:6px}
+.gh{display:grid;grid-template-columns:var(--lw) 1fr}
+.gh>div:first-child{font-size:11px;font-weight:700;color:var(--tx3);align-self:end;padding-bottom:6px}
+.gphases{display:grid;grid-template-columns:repeat(12,1fr)}
+.ph{border-top:3px solid color-mix(in srgb,var(--pc) 30%,#fff);padding:8px 10px 10px;font-size:11.5px;color:var(--tx3);transition:border-color .6s,color .6s}
+.ph b{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--tx2);transition:color .6s}
+.ph .pn2{font-size:11px;font-weight:800;color:#fff;background:color-mix(in srgb,var(--pc) 40%,#fff);border-radius:6px;padding:1px 6px;transition:background .6s}
+.ph.lit{border-color:var(--pc);color:var(--tx2)}.ph.lit b{color:var(--pc)}.ph.lit .pn2{background:var(--pc)}
+.gmonths{display:grid;grid-template-columns:repeat(12,1fr);font-size:11px;color:var(--tx3);text-align:center;border-bottom:1px solid var(--line);padding-bottom:7px}
+.gmonths span:nth-child(3n+1){color:var(--tx2);font-weight:700}
+.gbody{position:relative;padding:22px 0 4px}
+/* columns behind the lanes: month lines and phase tints */
+.gcols{position:absolute;top:0;bottom:0;right:var(--lw);left:0;pointer-events:none;
+ background:repeating-linear-gradient(to left,transparent 0 calc(100%/12 - 1px),#eef2f8 calc(100%/12 - 1px) calc(100%/12))}
+.band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--pc) 5%,transparent);opacity:0;transition:opacity .8s}
+.band.lit{opacity:1}
+.gscan{position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(transparent,var(--bl),transparent);opacity:0}
+.tl.go .gscan{animation:scan var(--D) linear forwards}
+@keyframes scan{0%{right:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{right:100%;opacity:0}}
+.gtoday{position:absolute;top:-4px;bottom:0;width:0;border-inline-start:2px dashed var(--mg);z-index:2}
+.gtoday span{position:absolute;top:-18px;transform:translateX(50%);font-size:10.5px;font-weight:800;color:#fff;background:var(--mg);border-radius:5px;padding:0 6px;white-space:nowrap}
+/* a lane */
+.lane{position:relative;display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:86px;border-bottom:1px dashed #e6ebf3;transition:opacity .3s}
+.lane:last-child{border-bottom:0}
+.gbody:hover .lane{opacity:.45}.gbody .lane:hover{opacity:1}
+.llab{display:flex;align-items:center;gap:10px;padding-inline-end:12px;position:relative;z-index:1;background:#fff}
+.llab .logo,.llab .flag{width:36px;height:36px;border-radius:11px;flex:none}
+.llab .flag{background:var(--nv);color:#fff;display:grid;place-items:center}.llab .flag svg{width:18px;height:18px}
+.llab b{display:block;font-size:14px;color:var(--nv);line-height:1.25}
+.llab small{display:block;font-size:11px;color:var(--tx3)}
+.lt{position:relative;height:86px}
+.lbar{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);transform:scaleX(0);transform-origin:right;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}
+.tl.go .lbar{transform:none}
+.ltk{position:absolute;top:50%;width:6px;height:6px;margin:-3px -3px 0 0;border-radius:50%;background:var(--c);opacity:0;transition:opacity .3s var(--d)}
+.tl.go .ltk{opacity:.55}
+.ms{position:absolute;top:50%;width:0;z-index:1}
+.ms .dia{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:5px;background:var(--c);transform:rotate(45deg) scale(0);box-shadow:0 0 0 3px #fff,0 6px 14px -6px var(--c);transition:transform .45s cubic-bezier(.3,1.7,.5,1) var(--d)}
+.tl.go .ms .dia{transform:rotate(45deg) scale(1)}
+.ms .dia::after{content:"";position:absolute;inset:-5px;border-radius:7px;border:2px solid var(--c);opacity:0}
+.tl.go .ms .dia::after{animation:ring 1.1s ease-out var(--d) 1}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.ms .ml{position:absolute;right:0;transform:translateX(50%);white-space:nowrap;text-align:center;opacity:0;transition:opacity .4s calc(var(--d) + .2s),transform .4s calc(var(--d) + .2s)}
+.ms.up .ml{bottom:15px}.ms.dn .ml{top:15px}
+.ms.s .ml{transform:translateX(14px);text-align:right}.ms.e .ml{transform:translateX(calc(100% - 2px));text-align:left}
+.tl.go .ms .ml{opacity:1}
+.ml b{display:block;font-size:12.5px;color:var(--nv);line-height:1.3}
+.ml em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--c)}
+.ms:hover{z-index:4}.ms:hover .dia{transform:rotate(45deg) scale(1.25);transition-delay:0s}
+.glegend{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-start;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--tx3)}
+.glegend span{display:inline-flex;align-items:center;gap:6px}
+.glegend .k1{width:10px;height:10px;border-radius:3px;background:var(--nv);transform:rotate(45deg)}
+.glegend .k2{width:22px;height:8px;border-radius:99px;background:#dfe7f3;border:1px solid #c9d5e8}
+.glegend .k3{width:6px;height:6px;border-radius:50%;background:var(--tx3)}
+/* no scrollbars anywhere: the page still scrolls with the wheel, keys and touch */
+html,*{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+.lms{display:none}
+/* phones: the chart fits the screen. Each lane shows its name on top, the year bar below, and its
+   milestones as a short list instead of labels on the line */
+@media (max-width:860px){
+ .tl{--lw:0px;padding:14px 12px}
+ .gh{grid-template-columns:1fr}.gh>div:first-child{display:none}
+ .ph{padding:6px 4px 8px;font-size:0}.ph b{font-size:11.5px;gap:4px;flex-wrap:wrap}
+ .gmonths{font-size:10px}.gmonths span:not(:nth-child(3n+1)){visibility:hidden}
+ .gcols{right:0}
+ .lane{display:block;min-height:0;padding:12px 0 10px}
+ .llab{background:none;padding:0}
+ .lt{height:30px;margin-top:4px}
+ .ms .ml{display:none}
+ .lms{display:grid;gap:3px;list-style:none;margin-top:2px;font-size:12.5px;color:var(--nv)}
+ .lms li{display:flex;gap:8px;align-items:center}
+ .lms li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg);flex:none}
+ .lms em{font-style:normal;font-size:11px;font-weight:700;color:var(--c);margin-inline-start:auto}
+}
+
+.logic{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.lg{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh);transition:transform .3s}
+.lg:hover{transform:translateY(-3px)}
+.lg>span{font-size:12px;color:var(--tx3)}
+.lg b{display:block;color:var(--nv);font-size:14.5px;margin:2px 0 4px}
+.lg p{font-size:12.5px;color:var(--tx2)}
+
+/* operations */
+.opsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.opc{padding:0}
+.oh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.oh h3{font-size:17px;font-weight:800;color:var(--nv)}.oh small{font-size:12px;color:var(--tx3)}
+.oi{width:40px;height:40px;border-radius:10px;background:var(--c);display:grid;place-items:center;flex:none}
+.oi svg{width:22px;height:22px;stroke:#fff}
+.oc{margin-inline-start:auto;font-size:26px;font-weight:900;color:#cfd8e6}
+.opc ul{list-style:none;padding:6px 18px 12px}
+.opc li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.opc li:last-child{border:0}
+.opc em{font-style:normal;font-size:11.5px;color:var(--tx2);background:#f1f4f9;border-radius:6px;padding:1px 9px;white-space:nowrap}
+
+/* budget */
+.bud{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.bh{font-weight:800;color:var(--nv);margin-bottom:12px}.bh small{font-weight:400;color:var(--tx3);font-size:12px}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;align-items:center;gap:10px;padding:8px 0;font-size:13.5px}
+.bt{position:relative;height:10px;background:#eef2f8;border-radius:5px}
+.bt i{position:absolute;top:0;bottom:0;right:var(--l);width:0;border-radius:5px;background:var(--c);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .15s}
+.panel.show .bt i{width:var(--w)}
+.bv{text-align:left;color:var(--tx2);font-size:12.5px}
+.btot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:13px;color:var(--tx2)}
+.btot b{color:var(--nv);font-size:16px}
+.bi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.bi:last-child{border:0}
+.bi small{display:block;font-size:11px;color:var(--tx3)}
+.bi b{white-space:nowrap;color:var(--nv);font-size:13px}
+/* budget editing */
+.br .bn{font-weight:600}
+body.edit .br{grid-template-columns:110px minmax(0,1fr)}
+.bed{display:flex;align-items:center;gap:6px;min-width:0}
+.bed>span{color:var(--tx3)}
+.in-t.n{width:78px;flex:none;text-align:center;padding-inline:4px}
+.in-s.cur{width:auto;flex:1;min-width:0;font-size:13.5px}
+body.edit .bi{display:block;padding:12px 0}
+.bie{display:grid;gap:6px}
+/* team member title and experience */
+.ptl{display:inline-flex;font-size:12px;font-weight:700;color:var(--rc,var(--bl));background:color-mix(in srgb,var(--rc,var(--bl)) 9%,#fff);border-radius:6px;padding:1px 8px;margin-top:4px}
+.ptl.none{color:var(--tx3);background:#f3f5f9;font-weight:600}
+/* role icon: avatar on the member's card, and a small badge next to their name everywhere else */
+.av.role{background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 65%,#fff));border-radius:15px;box-shadow:0 8px 18px -10px var(--rc)}
+.av.role svg{width:24px;height:24px;stroke:#fff}
+.av.role.none{background:#eef2f8;box-shadow:none}.av.role.none svg{stroke:var(--tx3)}
+.ri{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--rc) 13%,#fff);color:var(--rc);flex:none;font-style:normal}
+.ri svg{width:14px;height:14px}
+.ri.none{background:#f0f3f8;color:#9aa5bb}
+.ri.sm{width:20px;height:20px;border-radius:50%;margin-inline-end:6px}.ri.sm svg{width:12px;height:12px}
+.chip.on .ri{background:#fff}
+.ppl{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.ppl{gap:6px;margin-top:6px}
+.pp2{display:inline-flex;align-items:center;gap:8px;background:#f6f8fc;border:1px solid var(--line);border-radius:99px;padding:4px 14px 4px 4px;font-size:14px;font-weight:700;color:var(--nv);line-height:1.25}
+.pp2 small{display:block;font-size:11px;font-weight:500;color:var(--tx3)}
+.pav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 60%,#fff))}
+.pav svg{width:16px;height:16px;stroke:#fff}
+.pav.ini{background:linear-gradient(135deg,#0b2a6b,#1f6fd6);font-size:14px;font-weight:800}
+.meta .pp2{display:inline-flex;margin:0;font-size:14px;color:var(--nv)}.meta .pp2>span{display:block;margin:0;font-size:14px;font-weight:700;color:var(--nv)}
+.pp2 .ri{width:20px;height:20px;border-radius:50%}
+.pch .ri{width:18px;height:18px;border-radius:50%;margin-inline-end:2px}.pch .ri svg{width:11px;height:11px}
+/* labelled fields in edit mode */
+.fld{display:grid;gap:4px;min-width:0}
+.fld>span{font-size:11px;font-weight:700;color:var(--tx3)}
+.fgrid{display:grid;gap:8px}
+.unit{position:relative;display:block}.unit .in-t{padding-left:46px}
+.unit em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--tx3);pointer-events:none}
+.meta .in-t.ed{margin-top:4px}
+.pxp{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tx2);margin-top:2px}
+.pxp svg{width:14px;height:14px;stroke:var(--tx3);flex:none}
+.pin{display:grid;gap:6px;margin-bottom:6px}
+
+/* managers */
+.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.person{display:flex;gap:14px;align-items:flex-start}
+.av{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:var(--nv)}
+.av.none{background:#fff;color:var(--tx3);border:1.5px dashed var(--tx3)}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plist span{font-size:12px;background:#f3f6fb;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.plist span.sy{background:#f2effa;border-color:#e2daf5;color:#4b2f93}
+.pn{font-size:17px;font-weight:800;color:var(--nv)}
+.pc{font-size:12px;color:var(--tx3)}
+/* people chips (edit) */
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.pch{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line2);border-radius:99px;padding:1px 4px 1px 10px;font-size:12.5px;font-weight:700;color:var(--nv)}
+.pch button,.x{border:0;background:none;color:var(--tx3);font-size:16px;line-height:1;width:22px;height:22px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+.pch button:hover,.x:hover{background:#a3123f14;color:#a3123f}
+.in-s.add{width:auto;min-width:150px;flex:0 1 auto;min-height:34px;padding-block:4px;font-size:13px;font-weight:700;color:var(--bl);border-style:dashed;border-radius:99px;background-color:#f5f9ff}
+/* the facts table styles every span as a block; keep the edit chips inline */
+.meta .pch{display:inline-flex;margin:0;font-size:13.5px;color:var(--nv);padding:3px 4px 3px 12px;gap:7px;background:#f6f8fc}
+.meta .pch .pav{width:26px;height:26px}.meta .pch .pav svg{width:14px;height:14px}.meta .pch .pav.ini{font-size:12.5px}
+.owho{padding:10px 18px 4px;font-size:12.5px}
+.owho>span{display:block;color:var(--tx3);font-size:11px}
+.opc li .in-t{flex:1;min-width:0}.opc li .in-t.fq{flex:0 0 92px}
+/* project documents */
+.docs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+body:not(.edit) .docs.empty-ro{display:none}
+.dh{display:block;color:var(--tx3);font-size:11px;margin-bottom:4px}
+.docs ul{list-style:none;display:grid;gap:4px}
+.docs li{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.docs li>svg{width:16px;height:16px;stroke:var(--bl);flex:none}
+.docs a{color:var(--nv);font-weight:700;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs a:hover{color:var(--bl);text-decoration:underline}
+.docs>.btn{margin-top:8px}
+.docf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.docf .in-t{flex:1 1 140px;min-width:0}
+.docf .or{font-size:12px;color:var(--tx3)}
+.up.busy{opacity:.6;pointer-events:none}
+.up.busy::after{content:"جارٍ الرفع…"}
+/* Academy flower that trails behind the normal mouse pointer (mouse devices only); it opens up over clickable things */
+.trail{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;z-index:90;opacity:0;transition:opacity .35s}
+.trail.on{opacity:.9}
+.trail svg{width:100%;height:100%;display:block;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:spin 9s linear infinite}
+.trail.big svg{transform:scale(1.6)}
+@keyframes spin{to{rotate:360deg}}
+
+/* analysis */
+.swot{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.sw{border-top:3px solid var(--c)}
+.sw h3{font-size:16px;font-weight:800;color:var(--nv);margin-bottom:8px}
+.sw ul{padding-inline-start:18px;font-size:13.5px;color:var(--tx2)}
+.sw li{margin:4px 0}.sw li::marker{color:var(--c)}
+.dec{display:grid;gap:8px}
+.dc{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 16px;box-shadow:var(--sh)}
+.dc>span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef2f8;color:var(--nv);font-weight:800;font-size:13px;flex:none}
+.dc b{font-size:14.5px;color:var(--nv)}
+.dc em{font-style:normal;margin-inline-start:auto;font-size:12px;color:var(--tx2);background:#f3f6fb;border-radius:6px;padding:2px 10px;white-space:nowrap}
+.gov{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.gv{display:flex;flex-direction:column}
+.gv b{display:block;color:var(--nv)}.gv>span{font-size:13px;color:var(--bl)}.gv small{display:block;font-size:12px;color:var(--tx3)}
+/* the approved template attached to each follow-up item */
+.gvt{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);margin-top:14px;display:grid;gap:6px}
+.gvt em{font-style:normal;font-size:11px;font-weight:700;color:var(--tx3)}
+.tpl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#f8fafd;color:var(--nv);font-size:12.5px;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.tpl span{flex:1;min-width:0}.tpl>svg{width:14px;height:14px;color:var(--tx3)}
+.about{margin-top:12px;display:grid;gap:4px}.about>span{font-size:11px;font-weight:700;color:var(--tx3)}
+.about p{margin:0;font-size:13.5px;line-height:1.75;color:var(--tx2)}.about p.none{color:#9aa5bb;font-size:12.5px}
+textarea.in-t{resize:vertical;line-height:1.7;min-height:76px}
+.logo.img{display:grid;place-items:center;background:#fff;border:1px solid var(--line);overflow:hidden;padding:5px;width:46px;height:46px;border-radius:13px}
+.logo.img img{width:100%;height:100%;object-fit:contain}
+.oi.img{background:#fff!important;border:1px solid var(--line);padding:3px 6px;overflow:hidden;width:auto!important;min-width:48px;max-width:110px}.oi.img img{height:38px;width:auto;max-width:96px;object-fit:contain;display:block}.logo.img.full{padding:0;border:0;background:none}
+.tpl:hover{border-color:var(--bl);background:#fff;transform:translateY(-1px)}
+.fx{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:11px;font-weight:900;color:#fff;flex:none}
+.fx.docx{background:#2b579a}.fx.pptx{background:#c43e1c}
+.tpk{grid-column:1/-1;display:block;text-decoration:none;color:inherit;background:linear-gradient(135deg,#0b2a6b,#1f6fd6);color:#fff;border:0}
+.tpk-h{display:flex;align-items:center;gap:12px}
+.tpk-i{width:44px;height:44px;border-radius:13px;background:#ffffff22;display:grid;place-items:center;flex:none}.tpk-i svg{width:22px;height:22px;stroke:#fff}
+.tpk-h>div{flex:1}.tpk b{color:#fff;font-size:16px}.tpk small{display:block;color:#ffffffb8;font-size:12px}
+.tpk-go{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--nv);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:800;white-space:nowrap}.tpk-go svg{width:14px;height:14px}
+.tpk-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tpk-l span{display:inline-flex;align-items:center;gap:6px;background:#ffffff1a;border-radius:99px;padding:3px 10px 3px 4px;font-size:12px}
+.tpk-l .fx{width:18px;height:18px;font-size:9.5px;border-radius:50%}
+.tpk:hover .tpk-go{background:#eaf2ff}
+@media (max-width:600px){.tpk-h{flex-wrap:wrap}.tpk-go{width:100%;justify-content:center}}
+
+footer{border-top:1px solid var(--line);background:#fff;color:var(--tx3);font-size:12px;text-align:center;padding:22px 20px}
+footer .logos{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:10px}
+footer img{height:40px;width:auto}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .ttl small,.state span{display:none}
+ .brand img{height:30px}
+ .bud{grid-template-columns:1fr}
+ .br{grid-template-columns:90px minmax(0,1fr) 60px}
+}
+@media (max-width:560px){.ttl{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.sar{display:inline-block;width:.82em;height:.92em;vertical-align:-.1em;margin-inline:.12em}
+/* project icon tile */
+.pico{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;flex:none;color:var(--pc);background:color-mix(in srgb,var(--pc) 11%,#fff);border:1px solid color-mix(in srgb,var(--pc) 18%,#fff);transition:transform .3s}
+.pico svg{width:24px;height:24px}
+.card:hover .pico{transform:rotate(-6deg) scale(1.05)}
+.pico.sm{width:34px;height:34px;border-radius:10px}.pico.sm svg{width:18px;height:18px}
+.logo.img.sm{width:34px;height:34px;border-radius:10px;padding:3px}
+.logo.img.xs{width:20px;height:20px;border-radius:6px;padding:1px;display:inline-grid;border-color:#e6eaf1}
+.pico.xs{width:18px;height:18px;border-radius:5px;border:0;display:inline-grid}.pico.xs svg{width:11px;height:11px}
+/* team page */
+.tstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.ts{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
+.tsi{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}.tsi svg{width:21px;height:21px}
+.ts b{font-size:24px;font-weight:900;color:var(--nv);line-height:1.1}.ts small{font-size:12px;color:var(--tx3)}
+@media (max-width:760px){.tstat{grid-template-columns:1fr 1fr}}
+.mgr{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.person{padding:20px;gap:16px;border-top:3px solid var(--rc,var(--line))}
+.person .av.role{width:56px;height:56px;border-radius:17px}
+.person .pn{font-size:18px;line-height:1.35}
+.person .pc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
+.plist{gap:6px}
+.plist span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--nv);background:#f6f8fc;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 4px}
+.plist span.sy{padding-inline-start:8px}.plist span.sy svg{width:13px;height:13px}
+.plist.empty{display:block;font-size:12px;color:#a3adc2;border:0;background:none;padding:0;min-height:0;box-shadow:none}
+/* delivered platforms that keep getting new releases */
+.badge{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.devb{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#1f6fd6;background:#eaf2ff;border:1px solid #cfe0fb;border-radius:99px;padding:1px 9px}
+.devb svg{width:12px;height:12px}
+.esec{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--tx3);background:#fff;border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
+/* ===== polish pass: calmer cards, readable paragraphs ===== */
+:root{--r:16px;--sh:0 1px 2px #0b2a6b0a,0 10px 28px -18px #0b2a6b38}
+body{line-height:1.7}
+.sub{display:flex;align-items:center;gap:10px;font-size:18px;margin:40px 0 14px}
+.sub::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--bl),var(--nv))}
+.grid{gap:20px}
+/* project cards: one column of content, steps pinned to the bottom */
+#p-plan .card{display:flex;flex-direction:column;padding:22px 22px 18px}
+#p-plan .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px #0b2a6b66}
+.ctop{margin-bottom:16px}
+.ctop h3{font-size:19px}
+.ctop small{margin-top:2px;font-size:13px;color:var(--tx3)}
+/* facts as a tidy two-column table instead of separate boxes */
+.meta{gap:1px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+.meta>div{background:#fff;border:0;border-radius:0;padding:10px 14px}
+.meta span{font-size:11px;font-weight:600;letter-spacing:.1px;margin-bottom:2px}
+.meta b{font-size:14px;color:var(--nv)}
+.risk{border:0;border-inline-start:3px solid #e0a43a;border-radius:8px;background:#fdf7ea;font-size:12.5px;line-height:1.7;padding:9px 12px;margin-top:12px}
+.about{margin-top:14px}
+.about>span{font-size:11px;letter-spacing:.2px}
+.about p{font-size:14px;line-height:1.9;color:var(--tx)}
+.about p.none{font-style:normal;color:#a3adc2}
+#p-plan .card .steps{margin-top:auto;padding-top:18px}
+.steps{gap:4px}.steps i{height:6px;border-radius:99px;background:#e9edf4}
+.stepl{font-size:11.5px;margin-top:7px}
+/* operational systems */
+#g-ops{align-items:start}
+.opc{border-radius:18px}
+.oh{padding:16px 20px;background:linear-gradient(to left,color-mix(in srgb,var(--c) 7%,#fff),#fff 75%)}
+.oi{width:44px;height:44px;border-radius:12px;box-shadow:0 8px 16px -10px var(--c)}
+.oi.img{box-shadow:none;height:44px}
+.oc{display:grid;justify-items:center;line-height:1;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.oc::after{content:"مهام";font-size:10.5px;font-weight:700;color:var(--tx3);margin-top:4px}
+.opc ul{padding:6px 12px 12px}
+.opc li{padding:10px 8px;border-radius:9px;border-bottom:1px solid #eef1f6;font-size:14.5px;transition:background .2s}
+.opc li:hover{background:#f7f9fc}
+.opc em{background:color-mix(in srgb,var(--c) 9%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);font-weight:700;border-radius:99px;padding:2px 11px}
+/* employee of the month */
+.eom{position:relative;display:flex;align-items:center;gap:20px;padding:22px 26px;margin:0 0 22px;border-radius:20px;overflow:hidden;color:#3b2a00;background:radial-gradient(120% 140% at 100% 0%,#fff6d6 0%,#ffe9a8 45%,#f5c94c 100%);border:1px solid #efc757;box-shadow:0 18px 40px -22px #b8860b}
+.eom::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 30% 80%,#fff8 0 1.5px,transparent 2.5px),radial-gradient(circle at 70% 20%,#fff9 0 1.5px,transparent 2.5px),radial-gradient(circle at 88% 75%,#fff8 0 2px,transparent 3px);pointer-events:none}
+.eomstar{flex:none;width:74px;height:74px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#ffd54a,#e0a100);box-shadow:0 0 0 6px #fff7, 0 10px 24px -8px #b8860b;animation:eomspin 6s ease-in-out infinite}
+.eomstar svg{width:40px;height:40px;fill:#fff;stroke:#fff;stroke-width:1}
+@keyframes eomspin{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
+.eomb{flex:1;min-width:0;position:relative}
+.eomb small{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#8a6100;letter-spacing:.2px}
+.eomb small svg{width:14px;height:14px;fill:#d39a00;stroke:#d39a00}
+.eomb h3{margin:4px 0 2px;font-size:26px;color:#2d2000;line-height:1.25}
+.eomt{display:inline-block;font-size:12.5px;font-weight:700;background:#fff9;border-radius:99px;padding:2px 10px;color:#6b4c00}
+.eomb p{margin:8px 0 0;font-size:14px;line-height:1.8;color:#4a3700}
+.eomw{position:relative;flex:none;display:flex;align-items:center;gap:10px;background:#fffd;border:1px dashed #d9a520;border-radius:14px;padding:10px 14px;max-width:260px}
+.eomw svg{width:26px;height:26px;stroke:#c08600;flex:none}
+.eomw small{display:block;font-size:11px;color:#8a6100;font-weight:700}.eomw b{font-size:14px;color:#2d2000}
+.eom:not(.big){margin:0 0 26px}
+@media (max-width:640px){.eom{flex-wrap:wrap;padding:18px;gap:14px}.eomstar{width:56px;height:56px}.eomstar svg{width:30px;height:30px}.eomb h3{font-size:21px}.eomw{max-width:none;flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.eomstar{animation:none}}
+.person.star{border-color:#efc757;box-shadow:0 0 0 2px #f5c94c55,var(--sh);background:linear-gradient(180deg,#fffaf0,#fff 40%)}
+.stb{display:inline-flex;margin-bottom:6px;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#7a5500;background:linear-gradient(135deg,#ffe28a,#f5c94c);border-radius:99px;padding:3px 10px;z-index:2}
+.stb svg{width:12px;height:12px;fill:#7a5500;stroke:#7a5500}
+.starbtn svg{width:14px;height:14px;stroke:#c08600}.starbtn{margin-top:4px;border-color:#efc757;color:#8a6100}
+.eomed{display:grid;gap:10px;margin-top:8px;padding:14px;border:1px solid #f0d27a;border-radius:14px;background:linear-gradient(180deg,#fff8e6,#fffdf7)}
+.eomed .fld>span{color:#8a6100}
+.eomed .in-t,.eomed .in-s{background-color:#fff;border-color:#f0dfa8}
+.eomdt{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.eomoff{justify-self:start;border:0;background:none;color:#a3123f;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.eomoff:hover{color:#7a0d2f}
+.starbtn{width:100%;justify-content:center;background:linear-gradient(180deg,#fffaf0,#fff3d6)}
+.eomed>b{display:flex;align-items:center;gap:6px;color:#8a6100;font-size:13px}.eomed>b svg{width:14px;height:14px;fill:#d39a00;stroke:#d39a00}
+/* stat cards: tinted, with a solid icon tile, gradient number and a large watermark icon */
+.stat:not(.wide){background:linear-gradient(155deg,color-mix(in srgb,var(--a) 11%,#fff) 0%,#fff 58%);border-color:color-mix(in srgb,var(--a) 20%,#fff);padding:18px 20px 16px;box-shadow:0 1px 2px #0b2a6b0d,0 14px 30px -22px color-mix(in srgb,var(--a) 70%,transparent)}
+.stat:not(.wide)::before{transform:none;height:4px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 35%,#fff))}
+.stat:not(.wide) .si{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--a),color-mix(in srgb,var(--a) 65%,#000));color:#fff;box-shadow:0 8px 16px -8px var(--a)}
+.stat:not(.wide) .si svg{width:22px;height:22px}
+.stat:not(.wide) .sh .l{font-size:14px;color:var(--nv);font-weight:800}
+.stat:not(.wide) .v{font-size:50px;background:linear-gradient(135deg,var(--nv) 30%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.stat .wm{position:absolute;inset-inline-start:-14px;bottom:-18px;width:120px;height:120px;color:var(--a);opacity:.07;transform:rotate(-12deg);pointer-events:none;transition:transform .5s,opacity .5s}
+.stat .wm svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.4}
+.stat:hover .wm{transform:rotate(0) scale(1.08);opacity:.12}
+.stat:not(.wide) .sf{border-top:1px dashed color-mix(in srgb,var(--a) 25%,#fff);font-size:12px;position:relative}
+.stat:not(.wide) .viz{position:relative}
+.stat.wide{position:relative;box-shadow:0 22px 40px -24px #0b2a6b}
+.stat.wide::after{content:"";position:absolute;inset-inline-start:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%);pointer-events:none}
+.stat.wide .wm{color:#fff;opacity:.08;width:150px;height:150px;bottom:-30px}
+.stat.wide .si{background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff33}
+@media (prefers-reduced-motion:reduce){.stat .wm{transition:none}}
+/* budget card: distribution of the upper estimate across plan projects */
+.bsh{grid-column:1/-1;margin-top:16px;position:relative;z-index:1}
+.bsh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#cfe0ff;font-weight:700;margin-bottom:8px}
+.bmm{display:flex;gap:8px}.bmm em{font-style:normal;background:#ffffff1a;border:1px solid #ffffff26;border-radius:99px;padding:2px 10px;font-size:11.5px;color:#dbe7ff}.bmm b{color:#fff;margin-inline-start:3px}
+.bbar{display:flex;gap:3px;height:14px;border-radius:99px;overflow:hidden;background:#ffffff1a;padding:2px}
+.bbar i{width:0;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 1px 0 #ffffff55;transition:width 1s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--k)*.12s)}
+.rv.in .bbar i{width:var(--w)}
+.blg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.blg span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#dbe7ff}
+.blg i{width:9px;height:9px;border-radius:3px;background:var(--c);box-shadow:0 0 0 2px #ffffff30}
+.blg b{color:#fff;font-weight:800}
+@media (prefers-reduced-motion:reduce){.bbar i{transition:none;width:var(--w)}}
+/* budget card sits in the hero, under the phases and the next milestone */
+/* hero: both columns share one height; the budget card closes the text column level with the stat cards */
+.hero{align-items:stretch}
+.hero>.rv:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.hero>.rv:first-child>*{max-width:100%}
+.hero .hph{width:100%;max-width:none}
+#hbud{margin-top:auto;padding-top:18px;width:100%;max-width:none}
+.stats{grid-auto-rows:1fr}
+.stat:not(.wide) .sf{margin-top:auto}
+.stat:not(.wide) .viz{margin-bottom:10px}
+#sfP{display:flex;flex-wrap:wrap;gap:2px 10px}
+.sfi{white-space:nowrap}.sfi i{margin-inline:0 4px!important}
+/* plan glance: as many columns as fit, so a sixth project never sits alone */
+.glance{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#hbud .stat.wide{display:grid}
+@media (max-width:900px){#hbud{max-width:none}}
+/* team groups */
+.tgh{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:14px 0 -4px;font-size:16px;font-weight:800;color:var(--nv)}
+.tgh:first-child{margin-top:0}
+.tgh svg{width:18px;height:18px;stroke:var(--bl)}
+.tgh .num{font-size:12px;font-weight:800;color:var(--bl);background:#e8f0fd;border-radius:99px;padding:1px 9px}
+/* ecosystem tab */
+.ecohero{position:relative;overflow:hidden;border-radius:20px;padding:28px 30px;color:#fff;background:radial-gradient(500px 220px at 0 100%,#1f6fd655,transparent),linear-gradient(120deg,#0b1d45,#0b2a6b 55%,#163f94);box-shadow:0 22px 40px -26px #0b2a6b}
+.ecohero small{display:block;font-size:12.5px;color:#9fb9e8;font-weight:700}
+.ecohero b{display:block;font-size:clamp(22px,3vw,30px);margin:6px 0 8px;line-height:1.4}
+.ecohero p{color:#cfdcf5;font-size:14.5px;line-height:1.9;max-width:760px}
+.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pl{display:flex;flex-direction:column;gap:6px;padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 60%);border:1px solid color-mix(in srgb,var(--c) 20%,#fff);border-radius:16px;box-shadow:var(--sh)}
+.pl b{font-size:14.5px;color:var(--nv)}.pl small{font-size:12.5px;color:var(--tx2);line-height:1.6}
+.pli{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));color:#fff;flex:none;box-shadow:0 8px 16px -8px var(--c)}
+.pli svg{width:21px;height:21px;stroke:#fff}
+.chn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.chn span{font-size:13px;font-weight:700;color:var(--nv);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.chn i{width:18px;height:2px;background:linear-gradient(to left,var(--bl),transparent);border-radius:2px}
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pf{position:relative;padding:18px 18px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.pf::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.pf b{font-size:17px;color:var(--nv)}.pf p{font-size:13px;color:var(--tx2);line-height:1.8;margin:6px 0 10px}
+.tg{display:flex;flex-wrap:wrap;gap:5px}.tg span{font-size:11px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;padding:2px 8px;direction:ltr}
+.trk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tk{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.tkh{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(to left,color-mix(in srgb,var(--c) 9%,#fff),#fff 80%);border-bottom:1px solid var(--line)}
+.tkh b{display:block;font-size:16px;color:var(--nv)}.tkh small{font-size:10.5px;letter-spacing:.6px;color:var(--tx3);font-weight:700}
+.tkn{margin-inline-start:auto;font-size:24px;font-weight:900;color:color-mix(in srgb,var(--c) 50%,#fff)}
+.tk ul{list-style:none;margin:0;padding:6px 18px 12px}
+.tk li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tk li:last-child{border-bottom:0}
+.tk li b{font-size:14px;color:var(--nv)}.tk li p{font-size:12.5px;color:var(--tx2);line-height:1.75;margin-top:3px}
+.tk li em{flex:none;font-style:normal;font-size:11.5px;font-weight:800;color:var(--s);background:color-mix(in srgb,var(--s) 9%,#fff);border:1px solid color-mix(in srgb,var(--s) 25%,#fff);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.svc span{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:700;color:var(--nv);box-shadow:var(--sh)}
+.svc svg{width:18px;height:18px;stroke:#0a8f7a;flex:none}
+.svc em{margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:800;color:#0a8f7a;background:#e6f6f2;border-radius:99px;padding:2px 9px}
+@media (max-width:600px){.tk li{flex-direction:column;gap:6px}.ecohero{padding:22px}}
+/* ===== department identity (itdept.aol.edu.sa): deep navy, steel blue, soft paper, large radii ===== */
+:root{--bg:#f5f7fa;--line:#dfe5ec;--line2:#c9d3de;--tx:#172235;--tx2:#667085;--tx3:#8a94a6;--nv:#071321;--nv2:#0d1c2d;--nv3:#14263a;--bl:#2f6f9f;--bls:#eaf2f8;--mg:#4f8fbf;--r:22px;--sh:0 1px 2px rgba(7,19,33,.04),0 18px 50px -26px rgba(7,19,33,.22)}
+.bgfx{background-image:linear-gradient(#e6ebf1 1px,transparent 1px),linear-gradient(90deg,#e6ebf1 1px,transparent 1px)}
+/* header: dark bar with a white logo, like the department site */
+header{background:rgba(7,19,33,.94);border-bottom:1px solid #ffffff12}
+.brand img{filter:brightness(0) invert(1)}
+.state{color:#9fb0c4}.state.on i{background:#5fd0a5}
+header .btn{background:transparent;border-color:#ffffff40;color:#fff}
+header .btn:hover{background:#ffffff14}
+header .btn.pri{background:#fff;color:var(--nv);border-color:#fff}
+.tab{color:#a9b6c6}.tab:hover,.tab[aria-selected=true]{color:#fff}
+.tab[aria-selected=true]::after{background:#6fa8d6}
+.filters{border-top-color:#ffffff12}.flabel{color:#9fb0c4}
+.banner{background:#2f6f9f}
+/* buttons */
+.btn{border-radius:12px;border-color:var(--nv);color:var(--nv)}
+.btn.pri{background:var(--nv)}.btn.pri:hover{background:var(--nv3)}
+.chip.on{background:var(--bl);border-color:var(--bl)}
+/* home hero on a dark panel */
+.hero{background:radial-gradient(600px 300px at 85% 0%,#2f6f9f33,transparent 70%),linear-gradient(145deg,#071321 0%,#0b1b2c 56%,#102841 100%);border-radius:28px;padding:34px;box-shadow:0 30px 70px -36px rgba(7,19,33,.7)}
+.hero h1{color:#fff}
+.hero h1 .y .hw{color:#8cc0e8}
+.hero h1 .y::after{background:linear-gradient(to left,#6fa8d6,#cfe3f3)}
+.hph b{color:#fff}.hph div{color:#9fb0c4}
+.nxt{background:#ffffff0f;border-color:#ffffff24;color:#fff;box-shadow:none}
+.nxt b{color:#fff}.nxt small{color:#9fb0c4}
+.nxt em{background:#6fa8d633;color:#cfe3f3}
+.hero .stat:not(.wide){box-shadow:0 18px 40px -24px #000}
+.stat.wide{background:linear-gradient(130deg,#14263a,#1f4e79 60%,#2f6f9f);border:1px solid #ffffff1a}
+/* section headings like the department site: eyebrow bar in steel blue */
+.ph-h h2{color:var(--nv);letter-spacing:-.3px}
+.sub::before{background:var(--bl)!important}
+/* cards: larger radius, soft long shadow */
+.card,.gl,.pf,.tk,.pl,.svc span,.ts,.goal{border-radius:var(--r)}
+.gl{border-radius:18px}
+.st{border-radius:99px}
+/* ecosystem header and team chips in the department palette */
+.ecohero{background:radial-gradient(500px 220px at 0 100%,#2f6f9f44,transparent),linear-gradient(145deg,#071321,#0b1b2c 56%,#102841)}
+.tgh svg{stroke:var(--bl)}.tgh .num{background:var(--bls);color:var(--bl)}
+/* footer: navy like the department site's closing band */
+footer{background:var(--nv);color:#9fb0c4;border-top:0}
+footer img{filter:brightness(0) invert(1)}
+@media (max-width:640px){.hero{padding:22px;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header>
+ <div class="banner">وضع التعديل: كل تغيير يُحفظ مباشرة ويظهر للجميع <span class="saved" id="saved">تم الحفظ</span></div>
+ <div class="bar">
+  <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"></div>
+  <div class="tools">
+   <span class="state" id="state"><i></i><span>نسخة للعرض</span></span>
+   <button class="btn hidden" id="editBtn" type="button" aria-pressed="false"></button>
+  </div>
+ </div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام الخطة"></nav>
+</header>
+
+<main>
+ <section class="panel" id="p-home" role="tabpanel">
+  <div class="hero">
+   <div class="rv">
+    <h1 aria-label="خطة أعمال ٢٠٢٧"><span class="hwrap"><span class="hw" style="--dur:2s;--dl:.35s">خطة أعمال</span></span> <span class="hwrap y" style="--ul:3.2s"><span class="hw" style="--dur:.9s;--dl:2.3s">٢٠٢٧</span></span><canvas id="hcv" aria-hidden="true"></canvas></h1>
+    <div class="hph" id="hph"></div>
+    <a class="nxt" id="nxt" href="#road"></a>
+    <div id="hbud"></div>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div id="eom-h"></div>
+  <div class="ph-h"><div><h2>مشاريع الخطة</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
+  <div class="glance" id="glance"></div>
+  <div class="ph-h" style="margin-top:34px"><div><h2>في الإنتاج</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
+  <div class="glance live" id="glance2"></div>
+  <div class="ph-h" style="margin-top:34px"><div><h2>الأهداف</h2></div><button class="btn sm ed" type="button" data-act="add-goal">+ إضافة هدف</button></div>
+  <div class="goals" id="g-goals"></div>
+ </section>
+
+ <section class="panel" id="p-road" role="tabpanel">
+  <div class="ph-h"><div><h2>خارطة الطريق</h2></div></div>
+  <div class="tl rv" id="tl">
+   <div class="gscroll"><div class="gt">
+    <div class="gh"><div></div><div class="gphases" id="phases"></div></div>
+    <div class="gh"><div>المشروع</div><div class="gmonths" id="months"></div></div>
+    <div class="gbody" id="track"></div>
+   </div></div>
+   <div class="glegend"><span><i class="k1"></i>محطة رئيسية</span><span><i class="k2"></i>مدة العمل في المشروع</span><span><i class="k3"></i>خطوة تنفيذية</span></div>
+  </div>
+ </section>
+
+ <section class="panel" id="p-plan" role="tabpanel">
+  <div class="ph-h"><div><h2>المشاريع</h2></div></div>
+  <div class="fbar rv" role="group" aria-label="تصفية المشاريع">
+   <div class="stg" id="fp" aria-label="مرحلة المشروع"></div>
+   <label class="fsearch"><span id="fqi"></span><input id="fq" type="search" placeholder="ابحث باسم المشروع أو وصفه" aria-label="ابحث في المشاريع"></label>
+   <div class="frow"><span class="flabel">الحالة</span><div class="fg" id="fs"></div></div>
+   <div class="frow"><span class="flabel">الفريق</span><div class="fg" id="fm"></div></div>
+  </div>
+  <div class="psec" data-ph="plan"><h3 class="sub">مخطط له · خطة ٢٠٢٧</h3><div class="grid" id="g-plan"></div></div>
+  <div class="psec" data-ph="cur"><h3 class="sub">قيد التطوير</h3><div class="grid" id="g-now"></div></div>
+  <div class="psec" data-ph="done"><h3 class="sub">في الإنتاج</h3><div class="grid" id="g-past"></div></div>
+  <div class="empty hidden" id="pempty">لا مشاريع تطابق التصفية <button class="btn sm" type="button" id="freset">إلغاء التصفية</button></div>
+ </section>
+
+ <section class="panel" id="p-eco" role="tabpanel">
+  <div class="ph-h"><div><h2>المنظومة والمبادرات</h2></div><a class="more" href="https://itdept.aol.edu.sa/" target="_blank" rel="noopener">موقع إدارة تقنية المعلومات ↗</a></div>
+  <div class="ecohero rv"><small>إدارة تقنية المعلومات — أكاديمية التعلم</small><b>نقود رحلة التحول الرقمي في أكاديمية التعلم</b><p>منظومة رقمية مترابطة تجمع التطبيقات المؤسسية، وخدمة العملاء، والذكاء الاصطناعي، والأمن السيبراني، والبيانات؛ لدعم النمو والاستدامة.</p></div>
+  <h3 class="sub">الرؤية التقنية</h3><div class="pil" id="g-pil"></div>
+  <h3 class="sub">المنظومة · من التواصل إلى التنفيذ</h3><div class="chn" id="g-chn"></div><div class="plat" id="g-plat"></div>
+  <h3 class="sub">المبادرات الاستراتيجية</h3><div class="trk" id="g-trk"></div>
+  <h3 class="sub">الخدمات الرقمية المتاحة</h3><div class="svc" id="g-svc"></div>
+ </section>
+
+ <section class="panel" id="p-ops" role="tabpanel">
+  <div class="ph-h"><div><h2>الأنظمة التشغيلية</h2></div></div>
+  <div class="opsg" id="g-ops"></div>
+ </section>
+
+ <section class="panel" id="p-budget" role="tabpanel">
+  <div class="ph-h"><div><h2>الميزانية</h2></div></div>
+  <div class="bud">
+   <div class="card rv"><div class="bh">نطاق كل مشروع <small>بالآلاف</small></div><div id="g-bars"></div></div>
+   <div class="card rv" style="--i:1"><div class="bh">البنود <small>بالآلاف</small></div><div id="g-bud"></div></div>
+  </div>
+ </section>
+
+
+ <section class="panel" id="p-mgr" role="tabpanel">
+  <div class="ph-h"><div><h2>الفريق</h2></div></div>
+  <div class="tstat" id="tstat"></div>
+  <div id="eom"></div>
+  <div class="mgr" id="g-mgr"></div>
+ </section>
+
+ <section class="panel" id="p-swot" role="tabpanel">
+  <div class="ph-h"><div><h2>التحليل والحوكمة</h2></div></div>
+  <div class="swot" id="g-swot"></div>
+  <h3 class="sub">قرارات مطلوبة</h3>
+  <div class="dec" id="g-dec"></div>
+  <h3 class="sub">المتابعة</h3>
+  <div class="gov" id="g-gov"></div>
+ </section>
+</main>
+<footer>
+ <div class="logos"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"><img src="data:image/png;base64,__AOL__" alt="أكاديمية التعلم"></div>
+ قسم تقنية المعلومات · خطة أعمال 2027 · الأرقام تقديرية حتى اعتماد الميزانية
+</footer>
+
+<script>
+{
+/* ===== base data (plan-app/src/data.ts). Edits live in the artifact db and override these by id. ===== */
+const STATUS={g:["على المسار","#0a8f7a"],y:["يحتاج متابعة","#b06f00"],r:["متعثر","#c0262d"],n:["لم يبدأ","#6b7794"],cur:["قيد التطوير","#1f6fd6"],done:["في الإنتاج","#5b3fb3"]};
+/* job titles, each with the icon and colour of its specialty; any other title gets the plain person icon */
+const ROLES=[["أخصائية التحول الرقمي","spark","#1f6fd6"],["أخصائي التحول الرقمي","spark","#1f6fd6"],["أخصائي تقنية معلومات","server","#0e7f74"],["مطور واجهات ونظم","layout","#c8146a"],["مطور واجهات","layout","#d0337a"],["مطور نظم","code","#6a3fc4"],["محلل نظم الأعمال","chart","#0a8f7a"],["أخصائي شبكات","network","#0086cc"],["أخصائي أمن سيبراني","shield","#c0262d"],["أخصائي أمن التطوير والتشغيل","shield","#b4235a"],["أخصائية ذكاء اصطناعي","p_ai","#7c3aed"],["أخصائي دعم فني","headset","#5b2ea6"],["مدير قسم تقنية المعلومات","brief","#0b2a6b"],["مدير مشاريع تقنية","clip","#1f6fd6"],["مطوّر برمجيات","code","#6a3fc4"],["مطوّر واجهات وتجربة مستخدم","layout","#c8146a"],["مختص أمن سيبراني","shield","#c0262d"],["مهندس شبكات","network","#0086cc"],["مدير أنظمة وخوادم","server","#0e7f74"],["مختص قواعد بيانات","db","#b06f00"],["محلل أنظمة وبيانات","chart","#0a8f7a"],["مختص تعلّم إلكتروني","cap","#2459a9"],["دعم فني","headset","#5b2ea6"],["مختص حلول تقنية","p_bulb","#d97706"],["أخصائي ذكاء اصطناعي","p_ai","#7c3aed"]];
+const PLAN_ST=["n","g","y","r"];
+/* the team as listed on itdept.aol.edu.sa: name, job title, group. ids m1..m10 keep their order so saved edits still match */
+const TGROUPS=[["tr","التحول والأنظمة والتكاملات","spark"],["dev","التطوير والواجهات","code"],["data","البيانات وتحليل الأعمال","chart"],["infra","البنية التحتية والشبكات","network"],["sec","الأمن والذكاء الاصطناعي","shield"],["sup","الدعم الفني","headset"]];
+const TEAM=[["خالد الشمراني","أخصائي تقنية معلومات","infra"],["خالد شريفي","أخصائي شبكات","infra"],["أحمد بلحمر","أخصائي دعم فني","sup"],["هند الغامدي","أخصائي أمن التطوير والتشغيل","sec"],["حنان الميموني","أخصائية التحول الرقمي","tr"],["أثير الحربي","محلل نظم الأعمال","data"],["إيلاف القرني","أخصائية التحول الرقمي","tr"],["حصة الخميس","أخصائي أمن سيبراني","sec"],["علي الناصر","مطور واجهات","dev"],["عبدالله عبدالكريم","مطور نظم","dev"],["محمد القضاع","أخصائي تقنية معلومات","tr"],["يوسف المدلله","مطور واجهات ونظم","dev"],["جود الضويحي","أخصائية ذكاء اصطناعي","sec"]];
+const BASE=[
+ {id:"plat",ph:"plan",s:"المنصات",n:"ثلاث منصات داخلية تعمل مع أكاديميتي",date:"إطلاق ديسمبر",st:"g",mgr:"حنان",kpi:"تشغيل المنصات الثلاث",lo:19,hi:55,risk:"ثلاث منصات في سنة واحدة ضغط كبير على الفريق",c:"#1f6fd6"},
+ {id:"hack",ph:"plan",s:"الهاكثون",n:"الذكاء الاصطناعي والأمن السيبراني",date:"النهائي مايو",st:"y",mgr:"",kpi:"40 فريقًا أو أكثر",lo:155,hi:370,risk:"الوقت قصير على التحضير وإجراءات الشراء",c:"#c8146a"},
+ {id:"awards",ph:"plan",s:"الجوائز التقنية",n:"ترشيح أكاديميتي وطموحي لجائزة الابتكار في التعليم والتدريب الإلكتروني (المركز الوطني للتعليم الإلكتروني)",date:"حسب موعد الدورة",st:"n",mgr:"",kpi:"3 ترشيحات على الأقل",lo:0,hi:15,risk:"أرقام الأثر عندنا ما زالت قليلة",c:"#6a3fc4"},
+ {id:"gitex",ph:"plan",s:"جيتكس",n:"زيارة معرض جيتكس في دبي",date:"6–9 ديسمبر",st:"n",mgr:"",kpi:"شراكات أو لقاءات موثقة",lo:28,hi:90,risk:"إذا تأخر اعتماد الميزانية تأخر الحجز",c:"#0086cc"},
+ {id:"app",ph:"plan",s:"تطبيق أكاديميتي",n:"تطبيق جوال لأكاديميتي، يُطلق في 2028",date:"المتطلبات أكتوبر",st:"n",mgr:"",kpi:"وثيقة متطلبات معتمدة",lo:0,hi:0,risk:"لا يبدأ قبل أن يكتمل ربط المنصات",c:"#0e8f80"},
+ {id:"akademiti",ph:"done",s:"أكاديميتي",n:"منصة تعمل ومُسلَّمة، ونطوّرها باستمرار",st:"done",dev:1,mgr:"",c:"#2459a9"},
+ {id:"tamoohi",ph:"done",s:"طموحي",n:"منصة تعمل ومُسلَّمة، ونطوّرها باستمرار",st:"done",dev:1,mgr:"",c:"#5b2ea6"},
+ {id:"tamkeen",ph:"done",s:"تمكين",n:"مشروع الوزارة · تم تسليمه",st:"done",mgr:""},
+ {id:"ann",ph:"done",s:"جدولة آن الذكية",n:"",st:"done",mgr:""},
+ {id:"maint",ph:"done",s:"منصة الصيانة",n:"",st:"done",mgr:""},
+];
+const BASE_GOALS=[
+ {id:"g1",p:"plat",n:"رقمنة العمليات الداخلية",t:"ثلاث منصات تعمل بحساب دخول واحد",o:1},
+ {id:"g2",p:"app",n:"تميّز أكاديميتي",t:"فصل حسابات الموظفين، وتجهيز متطلبات التطبيق",o:2},
+ {id:"g3",p:"hack",n:"بناء القدرات التقنية",t:"40 فريقًا، ورضا المشاركين 85% فأكثر",o:3},
+ {id:"g4",p:"awards",n:"الحضور والسمعة",t:"3 ترشيحات، وقائمة قصيرة واحدة على الأقل",o:4},
+ {id:"g5",p:"",n:"استقرار الخدمات وأمنها",t:"نحدده بعد قياس أرقام 2026",o:5},
+];
+const STEPS=[[1,"all"],[1,"hack"],[1,"plat"],[1,"awards"],[2,"awards"],[2,"hack"],[2,"gitex"],[3,"awards"],[3,"hack"],[3,"plat"],[3,"gitex"],[4,"hack"],[4,"awards"],[5,"hack"],[5,"plat"],[6,"hack"],[6,"awards"],[6,"all"],[7,"plat"],[7,"gitex"],[9,"plat"],[9,"awards"],[10,"app"],[11,"plat"],[11,"app"],[12,"plat"],[12,"gitex"],[12,"app"],[12,"all"]];
+const PHASES=[["الانطلاق",1,3,"الاعتماد والشراء وملف الترشيح"],["التنفيذ الأول",4,6,"نهائي الهاكثون وأول منصة"],["التوسّع",7,9,"منصتا الموظفين والتأهيل"],["الإطلاق والتقييم",10,12,"الأمن والإطلاق وجيتكس"]];
+const ROAD=[[0.5,"all","اعتماد الخطة والميزانية","يناير"],[2.4,"awards","تجهيز ملف الترشيح للجائزة","مارس"],[4.25,"hack","نهائي الهاكثون","مايو"],[4.95,"plat","منصة إدارة المشاريع","نهاية مايو"],[6.5,"plat","منصة الموظفين","يوليو"],[8.5,"plat","منصة التأهيل الوظيفي","سبتمبر"],[9.5,"app","تجربة تطبيق أكاديميتي","أكتوبر"],[10.4,"plat","المراجعة الأمنية","نوفمبر"],[11.15,"gitex","جيتكس دبي","6–9 ديسمبر"],[11.9,"all","الإطلاق والتقرير الختامي","ديسمبر"]];
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const LOGIC=[["الاعتماد أولًا","لا نشتري ولا نحجز قبل اعتماد الميزانية في يناير."],["ملف الترشيح مبكرًا","نجهّز ملف جائزة المركز الوطني للتعليم الإلكتروني في الربع الأول، ونرسله حين يُفتح باب الدورة."],["الربط قبل المنصات","الدخول الموحد أولًا، ثم المنصات، ثم التطبيق."],["الفحص قبل الإطلاق","اختبار أمني في نوفمبر، وإطلاق في ديسمبر."],["توزيع الضغط","الهاكثون في النصف الأول، والمنصات في الثاني."]];
+const SYS_IMG={ak:"akademiti",tm:"tamoohi"};   // operational systems that have a real platform logo
+const OPS_GROUPS=[["ak","أكاديميتي","منصة التدريب في كل الفروع","#2459a9","cap"],["tm","طموحي","منصة التدريب المهني","#5b2ea6","spark"],["sh","البنية والأمن","تخدم المنصتين معًا","#0e7f74","server"]];
+const OPS=[["ak","الدعم الفني","يومي"],["ak","تهيئة الربع","كل ربع"],["ak","دورة الاختبارات","كل ربع"],["ak","الإفادات والسجلات","مستمر"],["ak","التحديثات","نصف سنوي"],["tm","الدعم الفني","يومي"],["tm","الدورات والمجموعات","مستمر"],["tm","التحديثات","نصف سنوي"],["sh","النسخ الاحتياطي","يومي"],["sh","الأمن السيبراني","ربع سنوي"],["sh","الامتثال","سنوي"]];
+const BUD=[["استضافة المنصات","المنصات","12–25 ألف"],["تراخيص وأدوات تطوير","المنصات","7–30 ألف"],["المراجعة الأمنية واختبار الاختراق","المنصات","عرض سعر"],["جوائز الفائزين والضيافة","الهاكثون","105–220 ألف"],["منصة التحديات والمحكّمون","الهاكثون","50–150 ألف"],["الجناح أو التذاكر","جيتكس","3–45 ألف"],["السفر والسكن (5 أفراد)","جيتكس","25–45 ألف"],["رسوم الترشح والمواد المرئية","الجوائز التقنية","0–15 ألف"],["تدريب الفريق وشهاداته","التشغيل","عرض سعر"],["تراخيص التشغيل والأمن","التشغيل","العقود الحالية"]];
+const SWOT=[["نقاط القوة","#0a8f7a",["منصة تدريب ناضجة في كل الفروع","فريق يطوّر داخليًا"]],["نقاط الضعف","#c0262d",["حسابات الموظفين مع المتدربين","مشاريع تُدار ورقيًا","حجم الفريق مقابل 3 منصات"]],["الفرص","#1f6fd6",["جوائز للتعليم الرقمي","شراكات من جيتكس"]],["المخاطر","#b06f00",["تزاحم المشاريع على الفريق","تهديدات أمنية للمنصات الجديدة"]]];
+const DECISIONS=[["اعتماد الخطة والميزانية","قبل يناير"],["موعد نهائي الهاكثون وبدء الشراء","يناير"],["بناء المنصات بأدوات جاهزة","يناير"],["اعتماد ملف الترشيح للجائزة","فبراير"],["جيتكس: زوّار أم جناح؟","نهاية فبراير"]];
+const TPL_URL="https://aol365-my.sharepoint.com/:f:/r/personal/hanan_aol_edu_sa/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhanan%5Faol%5Fedu%5Fsa%2FDocuments%2F%D9%82%D9%88%D8%A7%D9%84%D8%A8%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&share=cgqSdYKzVmlcQJq8G7XQgmkoEgUDup9pMDzPhkuYKcUtrxyWLg";   // shared OneDrive folder «قوالب تقنية المعلومات»
+// the department's templates, as named in that folder: [file, kind, short label]
+const TPL={rep:["04_قالب التقارير.docx","docx","قالب التقارير"],pres:["01_قالب العروض التقديمية.pptx","pptx","قالب العروض التقديمية"],plan:["03_قالب الخطط والتوثيق.docx","docx","قالب الخطط والتوثيق"],guide:["02_قالب الأدلة الإرشادية.pptx","pptx","قالب الأدلة الإرشادية"],info:["06_قالب الإنفوجرافيك.pptx","pptx","قالب الإنفوجرافيك"],appr:["نموذج طلب الاعتماد.docx","docx","نموذج طلب الاعتماد"]};
+const GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
+const NO_MGR="لم يُحدَّد";
+/* content of the department site (itdept.aol.edu.sa), shown in the ecosystem tab */
+const PILLARS=[["p_ai","الذكاء الاصطناعي","خدمات ذكية وتحليلات مساندة","#7c3aed"],["shield","الأمن السيبراني","حماية وضوابط واستمرارية","#c0262d"],["server","البنية السحابية","استضافة مرنة وقابلة للتوسع","#0e7f74"],["network","التكاملات المؤسسية","ربط الأنظمة وتوحيد الرحلات","#0086cc"],["db","حوكمة البيانات والتحليلات","جودة وموثوقية ومؤشرات قرار","#b06f00"],["spark","الأتمتة","رفع الكفاءة وتقليل العمل اليدوي","#1f6fd6"]];
+const CHANNELS=["الموقع الإلكتروني","البريد والرسائل","القنوات الاجتماعية","المكالمات","خدمة الواتساب الرسمي"];
+const PLATS=[["Emarsys","إدارة الحملات والقنوات الرقمية وتنسيق رحلة التواصل عبر الرسائل والبريد والقنوات الاجتماعية.",["Campaigns","Journeys","Email","Social"],"#c8146a"],["Smart Customer Service","منصة موحدة لإدارة المكالمات، والمساعد الصوتي الذكي، والمحادثات، والاستفسارات، وربط قنوات خدمة العملاء.",["Voice AI","Contact Center","Omnichannel","AI Assistant"],"#7c3aed"],["EMS","إدارة رحلة التسجيل كاملة: رفع المستندات، متابعة الدفعات، الترفيع، إرسال التذكيرات، ومتابعة الإجراءات الأكاديمية والمالية.",["Registration","Documents","Payments","Reminders","Progression"],"#0a8f7a"],["SAP S/4HANA","إدارة العمليات المالية والإدارية والموارد البشرية والمشتريات والمشاريع ضمن منصة مؤسسية موحدة.",["Finance","HR","Procurement","Projects"],"#1f6fd6"]];
+const TRACKS=[["التأسيس والحوكمة","TECHNOLOGY FOUNDATION","server","#0e7f74",[["البنية التحتية وتوطين البيانات","إعادة هيكلة بيئات الاستضافة ونقل الأنظمة والبيانات إلى بيئات داخل المملكة.","جارٍ التنفيذ"],["تهيئة وتوحيد البيانات","تنظيف ومطابقة ورفع جودة البيانات استعدادًا للتكامل والترحيل بين الأنظمة.","مرحلة متقدمة"],["الأتمتة وتحسين الكفاءة","تقليل الإجراءات اليدوية وتسريع الطلبات ورفع دقة التنفيذ والمتابعة.","تطوير مستمر"],["الأمن السيبراني","تعزيز حماية الهوية والبريد والأنظمة والبنية التقنية ورفع الجاهزية.","تحسين مستمر"]]],
+["التطبيقات المؤسسية","ENTERPRISE APPLICATIONS","layout","#1f6fd6",[["التحول إلى SAP","المنصة المؤسسية لإدارة العمليات المالية والإدارية والموارد البشرية والمشتريات والمشاريع.","المرحلة الأولى"],["نظام EMS","إدارة رحلة المتدرب من التسجيل ورفع المستندات إلى الدفعات والتذكيرات والترفيع والمتابعة الأكاديمية.","جارٍ التطوير والتكامل"],["منصة التعلم LMS","منصة تعلم جديدة ومرنة وقابلة للتوسع، تدعم التكاملات المؤسسية وتخدم المتدربين والمدربين، ومدعّمة بقدرات الذكاء الاصطناعي والتحليلات المتقدمة.","جارٍ التطوير"],["منصة آن للجدولة","منصة ذكية لأتمتة إعداد الجداول الأكاديمية، وإدارة القاعات والمدربين والمواعيد، وتقليل التعارضات وتحسين كفاءة توزيع الموارد.","جارٍ التطوير"],["تطوير أداة تقييم الجمعيات","أداة تقييم رقمية داخل منصة وزارة الموارد البشرية والتنمية الاجتماعية، لدعم عمليات تقييم الجمعيات واستكمال متطلبات الربط والتكامل.","قيد الاستكمال"]]],
+["خدمة العملاء والقنوات الرقمية","CUSTOMER EXPERIENCE","headset","#c8146a",[["Emarsys","إدارة الحملات والقنوات الرقمية وتوحيد رحلة التواصل عبر البريد والرسائل والقنوات الاجتماعية.","جارٍ الإعداد والتكامل"],["خدمة العملاء الذكية","منصة موحدة للمكالمات والمساعد الصوتي الذكي والمحادثات وإدارة القنوات.","جارٍ التنفيذ"],["خدمة الواتساب الرسمي","قناة رسمية مفعّلة للتواصل مع العملاء وإرسال الإشعارات والخدمات، ويجري ربطها تدريجيًا بمنظومة خدمة العملاء.","مفعّلة — والتكامل جارٍ"]]],
+["الابتكار المستقبلي","FUTURE INNOVATION","p_bulb","#d97706",[["الهوية الرقمية للطالب","بطاقة طالب رقمية تدعم Apple Wallet وGoogle Wallet، وتتيح إثبات الهوية واستقبال الإشعارات والخدمات.","ضمن مسار الابتكار"],["تطبيق أكاديمية التعلم","خدمة جوال موحدة للوصول إلى الخدمات الأكاديمية والإشعارات والهوية الرقمية.","مرحلة مستقبلية"],["منصة فكرة","إدارة الأفكار وتصنيفها ومتابعة تحويلها إلى مبادرات ومشاريع قابلة للقياس.","مرحلة مستقبلية"]]]];
+const SERVICES=["الموقع الإلكتروني","منصة طموحي","أكاديموس","خدمة الدفع","خدمة التهنئة","خدمة الواتساب الرسمي"];
+/* status wording on the department site, mapped to a colour */
+const ecoSt=s=>/مفعّلة|متاح/.test(s)?"#0a8f7a":/مستقبلية|الابتكار/.test(s)?"#8a6100":/مستمر/.test(s)?"#5b3fb3":/متقدمة|الأولى|الاستكمال/.test(s)?"#0086cc":"#1f6fd6";
+function renderEco(){
+ $("#g-pil").innerHTML=PILLARS.map(([ic,n,d,c],i)=>`<div class="pl rv" style="--i:${i};--c:${c}"><span class="pli">${ico(ic)}</span><b>${n}</b><small>${d}</small></div>`).join("");
+ $("#g-chn").innerHTML=CHANNELS.map(c=>`<span>${c}</span>`).join(`<i aria-hidden="true"></i>`);
+ $("#g-plat").innerHTML=PLATS.map(([n,d,tags,c],i)=>`<div class="pf rv" style="--i:${i};--c:${c}"><b>${n}</b><p>${d}</p><div class="tg">${tags.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
+ $("#g-trk").innerHTML=TRACKS.map(([n,en,ic,c,items],i)=>`<div class="tk rv" style="--i:${i};--c:${c}"><div class="tkh"><span class="pli">${ico(ic)}</span><div><b>${n}</b><small>${en}</small></div><span class="num tkn">${items.length}</span></div><ul>${items.map(([a,d,s])=>`<li><div><b>${a}</b><p>${d}</p></div><em style="--s:${ecoSt(s)}">${s}</em></li>`).join("")}</ul></div>`).join("");
+ $("#g-svc").innerHTML=SERVICES.map(s=>`<span>${ico("check")}${s}<em>متاح</em></span>`).join("");
+}
+const TABS=[["home","الملخص والأهداف"],["eco","المنظومة والمبادرات"],["plan","المشاريع"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
+/* project stages, named the technical way: planned → in development → in production */
+const PHASE_F=[["all","كل المشاريع","grid","#0b2a6b","كل المراحل"],["plan","مخطط له","compass","#1f6fd6","خطة ٢٠٢٧"],["cur","قيد التطوير","code","#d97706","يُبنى الآن"],["done","في الإنتاج","rocket","#0a8f7a","يعمل ومُسلَّم"]];
+/* budget: amounts are in thousands; each amount carries its own currency (no conversion is made) */
+// the Saudi riyal sign (SAMA, 2025), drawn as an inline glyph so it works without font support for U+20C1
+const RIYAL=`<svg class="sar" viewBox="0 0 100 112" role="img" aria-label="ريال سعودي"><path fill="currentColor" d="M30 6l12-6v80l-12 6zM58 18l12-6v58c0 8-4 12-12 16zM4 52l92-22v13L4 65zM4 78l60-14v13L4 91zM70 72l26-6v13l-26 6z"/></svg>`;
+const curSym=c=>c==="SAR"?RIYAL:CUR[c][1];     // short sign next to an amount
+const curName=c=>c==="SAR"?RIYAL:CUR[c][0];    // in totals the sign replaces the word «ريال»
+const CUR={SAR:["ريال","ر.س"],AED:["درهم","د.إ"],USD:["دولار","$"],EUR:["يورو","€"],GBP:["جنيه إسترليني","£"]};
+const BASE_BUD=BUD.map((b,i)=>{const m=b[2].match(/^(\d+)–(\d+)/);return{id:"b"+(i+1),n:b[0],p:b[1],lo:m?+m[1]:null,hi:m?+m[2]:null,cur:"SAR",note:m?"":b[2],o:i}});
+const SYS_COLORS=["#2459a9","#5b2ea6","#0e7f74","#c8146a","#0086cc","#b06f00"];
+
+/* ===== marks ===== */
+const GRAD={akademiti:["#1d4f9e","#3b82d6"],tamoohi:["#4b1f99","#8b5cf6"],plat:["#0b2a6b","#1f6fd6"],hack:["#d81b8c","#6a2cb8"],awards:["#5b2db0","#9b6bff"],gitex:["#0096e6","#0b2a6b"],app:["#0e9f8e","#1f6fd6"]};
+const S='fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+const GL={
+ akademiti:`<path d="M9 27l23-11 23 11-23 11z" ${S}/><path d="M19 32v9c7 5.5 19 5.5 26 0v-9 M55 27v12" ${S}/>`,
+ tamoohi:`<path d="M32 11l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" ${S}/><circle cx="48" cy="47" r="3.2" fill="#fff"/><circle cx="17" cy="16" r="2.4" fill="#ffd1ea"/>`,
+ plat:`<rect x="26" y="11" width="12" height="11" rx="3" fill="#fff"/><path d="M32 22v7M19 29h26M19 29v8M32 29v8M45 29v8" ${S} stroke-width="2.8"/><rect x="13" y="37" width="12" height="11" rx="3" fill="#fff"/><rect x="26" y="37" width="12" height="11" rx="3" fill="#ffd1ea"/><rect x="39" y="37" width="12" height="11" rx="3" fill="#bfe3ff"/>`,
+ hack:`<path d="M32 9l17 6.5v13.2c0 11-7.3 18.6-17 22.3-9.7-3.7-17-11.3-17-22.3V15.5z" ${S}/><path d="M27 25l-5 5 5 5M37 25l5 5-5 5M34 22.5l-4 15" ${S} stroke-width="2.8"/>`,
+ awards:`<path d="M23 9l6 15M41 9l-6 15" ${S} stroke-width="4"/><circle cx="32" cy="37" r="13" ${S}/><path d="M32 29.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z" fill="#fff"/>`,
+ gitex:`<circle cx="32" cy="32" r="15" ${S}/><ellipse cx="32" cy="32" rx="6.5" ry="15" ${S} stroke-width="2.4"/><path d="M17.5 27h29M17.5 37h29" ${S} stroke-width="2.4"/><path d="M10 40c4 8 32 1 44-14" ${S} stroke-width="2.4" stroke="#ffd1ea"/><circle cx="54" cy="26" r="3" fill="#ffd1ea"/>`,
+ app:`<rect x="19" y="9" width="26" height="46" rx="7" ${S}/><path d="M32 27c-3-2-7-2.5-9-2v13c2-.5 6 0 9 2 3-2 7-2.5 9-2V25c-2-.5-6 0-9 2zM32 27v13" ${S} stroke-width="2.4"/><path d="M28.5 49.5h7" ${S} stroke-width="2.6"/>`
+};
+/* each mark gets its own gradient id: a shared id inside a hidden tab blanks every other copy */
+let lgN=0;
+const IMG={akademiti:"data:image/png;base64,__AKAD__",tamoohi:"data:image/png;base64,__TAMO__",ann:"data:image/svg+xml;base64,__AAN__",tamkeen:"data:image/svg+xml;base64,__TAMK__"};
+const logo=id=>{if(IMG[id])return `<span class="logo img${id==="tamkeen"?" full":""}"><img src="${IMG[id]}" alt=""></span>`;if(!GRAD[id])return "";const u="lg-"+id+"-"+(++lgN);return `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GRAD[id][0]}"/><stop offset="1" stop-color="${GRAD[id][1]}"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#${u})"/><circle cx="12" cy="8" r="26" fill="#fff" fill-opacity=".09"/>${GL[id]}</svg>`};
+/* Academy of Learning six-petal flower: petals at 60° steps, colours as in the mark */
+const PETALS=[[-90,"#f5a623"],[-30,"#d1145a"],[30,"#e8501c"],[90,"#2ab4e8"],[150,"#d1145a"],[210,"#7d3c98"]];
+const petal=a=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),p=(d,w)=>[(50+c*d-s*w).toFixed(1),(50+s*d+c*w).toFixed(1)].join(",");return `M${p(13,0)}L${p(30,8)}L${p(47,0)}L${p(30,-8)}Z`};
+const FLOWER_PATHS=PETALS.map(([a,col])=>`<path d="${petal(a)}" fill="${col}"/>`).join("");
+/* flower trail: follows the pointer with a soft lag so it always sits just behind it */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const tr=document.createElement("div");tr.className="trail";tr.setAttribute("aria-hidden","true");
+ tr.innerHTML=`<svg viewBox="4 4 92 92">${FLOWER_PATHS}</svg>`;document.body.appendChild(tr);
+ let mx=-99,my=-99,x=-99,y=-99,run=false;
+ const step=()=>{x+=(mx-x)*.16;y+=(my-y)*.16;tr.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  if(Math.abs(mx-x)+Math.abs(my-y)>.3)requestAnimationFrame(step);else run=false};
+ addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;
+  /* only over cards and a few chosen elements; elsewhere the plain pointer stays alone */
+  const over=e.target.closest(".card,.stat,.dc,.gv,.rs,.tab,.addbtn,.gl,.nxt");
+  if(x<-90||!tr.classList.contains("on")){x=mx;y=my}
+  tr.classList.toggle("on",!!over);
+  tr.classList.toggle("big",!!(over&&e.target.closest("a,button,select,label,.tab,.chip,[data-act]")));
+  if(!run){run=true;requestAnimationFrame(step)}},{passive:true});
+ document.documentElement.addEventListener("mouseleave",()=>tr.classList.remove("on"));
+}
+const flower=(cls="fl")=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${FLOWER_PATHS}</svg>`;
+const IC={star:'<path d="M12 2.8l2.85 5.8 6.4.93-4.63 4.5 1.1 6.37L12 17.4l-5.72 3 1.1-6.37-4.63-4.5 6.4-.93z"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/>',box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/>',steps:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v8a2 2 0 01-2 2H3z M3 7l12-4v4 M17 13h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cap:'<path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5 M22 9v6"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01 M7 16.5h.01"/>',alert:'<path d="M12 3l10 18H2z M12 10v5 M12 18h.01"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/>',file:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z M14 3v5h5 M9 13h6 M9 17h4"/>',upload:'<path d="M12 16V4 M7 9l5-5 5 5 M5 20h14"/>',done:'<path d="M5 12l5 5 9-10"/>',
+ p_layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ p_bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ p_trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+ p_globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ p_phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ p_wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ p_folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ p_ai:'<rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 14.5l1.5-5 1.5 5M10 13h2M14.5 9.5v5M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+ p_users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.4 0 4.3 1.4 5 4"/>',
+ p_check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+ rocket:'<path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z M12 10h.01 M9 16l-2.5 3.5 M15 16l2.5 3.5 M10.5 20h3"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+ layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/>',
+ network:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6 M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ chart:'<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1 M9 10h6M9 14h6M9 18h3"/>',
+ headset:'<path d="M4 15v-3a8 8 0 0116 0v3 M4 15h3v5H5a1 1 0 01-1-1z M20 15h-3v5h2a1 1 0 001-1z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2 M3 13h18"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+/* ===== state ===== */
+let db=null, assets=null, editing=false, fP="all", fS="all", fM="all", fQ="", tab="home", otherT=null;
+const over={projects:{},goals:{},team:{},systems:{},budget:{}};   // db docs by id, per collection
+const shown=new Set();                // panels already revealed once
+const merged=(base,col,blank)=>{
+ const m=new Map(base.map(x=>[x.id,{...x}]));
+ Object.entries(over[col]).forEach(([id,d])=>m.set(id,{...(m.get(id)||{id,...blank}),...d,id}));
+ return [...m.values()].filter(x=>!x.del);
+};
+/* team: base names get stable ids m1…m10; projects and systems point at these ids */
+const BASE_TEAM=TEAM.map(([n,t,g],i)=>({id:"m"+(i+1),n,t,g,o:i}));
+const members=()=>merged(BASE_TEAM,"team",{n:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
+const memberName=id=>{const m=members().find(x=>x.id===id);return m?m.n:(/^m\d+$/.test(id)?"":id)};
+/* a member's role: [title, icon, colour] from ROLES, the plain person icon for any other title, null when unset */
+const roleOf=t=>{t=(t||"").trim();if(!t)return null;return ROLES.find(r=>r[0]===t)||[t,"user","#4a5a7f"]};
+const memberRole=id=>{const m=members().find(x=>x.id===id);return m?roleOf(m.t):null};
+const roleIco=(r,cls="ri")=>`<i class="${cls}${r?"":" none"}" style="--rc:${r?r[2]:"#8a96b0"}" title="${esc(r?r[0]:"لم يُحدَّد المسمى")}">${ico(r?r[1]:"user")}</i>`;
+/* experience in years, read the Arabic way: سنة / سنتان / 3–10 سنوات / 11+ سنة */
+const years=n=>n===1?"سنة واحدة":n===2?"سنتان":n>=3&&n<=10?n+" سنوات":n+" سنة";
+const expText=x=>{x=String(x??"").trim();if(!x)return "";return /^\d+(\.\d+)?$/.test(x)?"خبرة "+years(Math.round(+x)):x};
+const idOfName=n=>{const m=BASE_TEAM.find(x=>x.n===n)||BASE_TEAM.find(x=>x.n.split(" ")[0]===n);return m?m.id:n};
+const whoOf=x=>(Array.isArray(x.who)?x.who:(x.mgr?[idOfName(x.mgr)]:[])).filter(id=>memberName(id));
+const projects=()=>merged(BASE,"projects",{ph:"cur",st:"cur",s:"",n:""}).map(p=>({...p,who:whoOf(p),docs:Array.isArray(p.docs)?p.docs:[]}));
+const goals=()=>merged(BASE_GOALS,"goals",{p:"",n:"",t:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
+/* operational systems: the three base groups with their recurring tasks; more can be added */
+const BASE_SYS=OPS_GROUPS.map((g,i)=>({id:g[0],n:g[1],d:g[2],c:g[3],ic:g[4],o:i,tasks:OPS.filter(o=>o[0]===g[0]).map(o=>({n:o[1],f:o[2]})),who:[]}));
+const systems=()=>merged(BASE_SYS,"systems",{n:"",d:"",c:"#0b2a6b",ic:"server",o:0,tasks:[],who:[]}).map(s=>({...s,who:whoOf(s),tasks:Array.isArray(s.tasks)?s.tasks:[]})).sort((a,b)=>(a.o||0)-(b.o||0));
+// an icon that says what each project is; projects with their own logo keep the logo
+const PICON={plat:"p_layers",hack:"p_bulb",awards:"p_trophy",gitex:"p_globe",app:"p_phone",maint:"p_wrench"};
+const picon=(p,cls="pico")=>IMG[p.id]?logo(p.id).replace('class="logo img',`class="logo img ${cls.replace("pico","").trim()}`):`<span class="${cls}" style="--pc:${p.c||pc(p.id)}" aria-hidden="true">${ico(PICON[p.id]||(p.ph==="done"?"rocket":p.ph==="cur"?"code":"p_folder"))}</span>`;
+const pc=id=>(BASE.find(p=>p.id===id)||{c:"#0b2a6b"}).c||"#0b2a6b";
+
+/* ===== saving ===== */
+let savedT;
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const KEYS={projects:["ph","s","n","st","who","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
+const budItems=()=>merged(BASE_BUD,"budget",{n:"",p:"",lo:null,hi:null,cur:"SAR",note:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
+const LIST={projects,goals,team:members,systems,budget:budItems};
+/* money helpers */
+const curOf=x=>CUR[x.cur]?x.cur:"SAR";
+const hasAmt=x=>x.lo!=null&&x.lo!==""&&!isNaN(x.lo);
+const amt=x=>{if(!hasAmt(x))return esc(x.note)||"—";const lo=+x.lo,hi=x.hi==null||x.hi===""?lo:+x.hi;return `${lo===hi?lo:lo+"–"+hi} ألف ${curSym(curOf(x))}`};
+const totals=list=>{const t={};list.filter(hasAmt).forEach(x=>{const c=curOf(x),r=t[c]||(t[c]=[0,0]);r[0]+=+x.lo;r[1]+=x.hi==null||x.hi===""?+x.lo:+x.hi});return t};
+const curSel=(cur,attr)=>`<select class="in-s cur" ${attr} aria-label="العملة">${Object.entries(CUR).map(([k,v])=>opt(k,`${v[1]} ${v[0]}`,cur)).join("")}</select>`;
+const numIn=(v,attr,label)=>`<input class="in-t n" type="number" inputmode="decimal" min="0" step="any" ${attr} value="${v==null?"":esc(v)}" aria-label="${label}" placeholder="${label}">`;
+async function save(col,id,patch){
+ if(!db)return;
+ const cur=LIST[col]().find(x=>x.id===id)||{};
+ const doc={};KEYS[col].forEach(k=>{const v=k in patch?patch[k]:cur[k];if(v!==undefined)doc[k]=v});
+ over[col][id]={...(over[col][id]||{}),...doc};
+ try{await db.doc(col+"/"+id).set(doc);const s=$("#saved");s.classList.add("on");clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove("on"),1600)}
+ catch(e){alertBox("لم يُحفظ التعديل. تأكد من صلاحية التعديل ثم أعد المحاولة.")}
+}
+function alertBox(t){const s=$("#saved");s.textContent=t;s.style.color="#ffd0d6";s.classList.add("on");setTimeout(()=>{s.classList.remove("on");s.textContent="تم الحفظ";s.style.color=""},3500)}
+
+/* ===== tabs ===== */
+$("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" data-tab="${k}" type="button">${flower("tf")}${l}</button>`).join("");
+function showTab(k,push){
+ if(k==="now"||k==="past"){fP=k==="now"?"cur":"done";k="plan";push=true;render()}   /* old links to the merged tabs */
+ if(!TABS.some(t=>t[0]===k))k="home";
+ tab=k;
+ $$(".tab").forEach(b=>{const on=b.dataset.tab===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})});
+ $$(".panel").forEach(p=>p.classList.toggle("show",p.id==="p-"+k));
+ if(push&&location.hash!=="#"+k)history.replaceState(null,"","#"+k);
+ reveal($("#p-"+k));
+ window.scrollTo({top:0});
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.tab,true)});
+$("#tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const i=TABS.findIndex(t=>t[0]===tab),d=e.key==="ArrowLeft"?1:-1,n=TABS[(i+d+TABS.length)%TABS.length][0];showTab(n,true);$("#t-"+n).focus()});
+addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
+
+/* ===== reveal + counters ===== */
+function count(el){const to=+el.dataset.n,t0=performance.now(),d=1200;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0)}
+/* handwritten title, written with a pen. The pen's path is worked out from the glyphs themselves:
+   it walks each line in writing order (the words right to left, the digits left to right as they are
+   written by hand), following the stroke it is on and running up and down tall letters like ا ل ط.
+   The ink only shows where the font has ink, so the letters keep their true calligraphic shape.
+   The dots and anything the pen skipped settle in at the end, as a writer adds dots last. */
+let penRun=0;
+async function handTitle(){
+ const h1=$(".hero h1"),cv=$("#hcv");
+ if(!cv||!cv.getContext||!h1.offsetWidth)return;
+ const cs=getComputedStyle(h1),F=parseFloat(cs.fontSize),font=`700 ${F}px ${cs.fontFamily}`;
+ try{await document.fonts.load(font,"خطة أعمال ٢٠٢٧")}catch(e){}
+ const run=++penRun,dpr=Math.min(2,devicePixelRatio||1),root=getComputedStyle(document.documentElement);
+ const lines=[["خطة أعمال","#ffffff",-1,2.3],["٢٠٢٧","#8cc0e8",1,1.1]];   // the hero sits on a dark panel
+ const m=document.createElement("canvas").getContext("2d");m.font=font;
+ /* one line: the words on the right, the year after them on the left, same baseline */
+ const pad=Math.round(F*.12),LH=F*1.3,widths=lines.map(l=>m.measureText(l[0]).width),gap=F*.3;
+ const W=Math.ceil(widths[0]+gap+widths[1]+pad*2),H=Math.ceil(LH+pad*1.6),base=()=>pad+LH*.78;
+ const xr=[W-pad,W-pad-widths[0]-gap];
+ const layer=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.font=font;x.direction="rtl";x.textAlign="right";return [c,x]};
+ const sw=F*.17;
+ /* pen path for one line, from its glyph pixels */
+ const trace=(i)=>{
+  const [c,x]=layer();x.fillText(lines[i][0],xr[i],base());
+  const a=x.getImageData(0,0,W,H).data,subs=[];let cur=null,py=null;
+  const xs=[];for(let cx=0;cx<W;cx+=2)xs.push(cx);if(lines[i][2]<0)xs.reverse();
+  for(const cx of xs){
+   const runs=[];let s=-1;
+   for(let y=0;y<H;y++){const on=a[(y*W+cx)*4+3]>70;if(on&&s<0)s=y;if(!on&&s>=0){runs.push([s,y-1]);s=-1}}
+   if(s>=0)runs.push([s,H-1]);
+   const rr=runs.filter(r=>r[1]-r[0]>=2);
+   if(!rr.length){cur=null;continue}
+   const big=rr.reduce((b,r)=>r[1]-r[0]>b[1]-b[0]?r:b);
+   const r=cur&&py!=null?rr.reduce((b,r)=>Math.abs((r[0]+r[1])/2-py)<Math.abs((b[0]+b[1])/2-py)?r:b):big;
+   const mid=(r[0]+r[1])/2;
+   if(cur&&Math.abs(mid-py)>sw*1.6)cur=null;          // a jump: lift the pen
+   if(!cur){cur=[];subs.push(cur)}
+   if(r[1]-r[0]>sw*.85){const t=r[0]+sw*.42,b=r[1]-sw*.42;cur.push([cx,t],[cx,b]);py=b}   // tall stroke: down from the top
+   else{cur.push([cx,mid]);py=mid}
+  }
+  return {subs,len:subs.reduce((s,p)=>s+p.reduce((q,pt,k)=>k?q+Math.hypot(pt[0]-p[k-1][0],pt[1]-p[k-1][1]):q,0),0)};
+ };
+ const paths=lines.map((_,i)=>trace(i));
+ const ink=lines.map((l,i)=>{const [c,x]=layer();x.fillStyle=l[1];x.fillText(l[0],xr[i],base());return c});
+ cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";
+ const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+ const [mk,mx]=layer();
+ const ulW=widths[1]*1.05,ulY=base()+F*.16,ulR=xr[1]+F*.02;
+ const drawUL=t=>{if(t<=0)return;const gr=g.createLinearGradient(ulR,0,ulR-ulW,0);gr.addColorStop(0,"#6fa8d6");gr.addColorStop(1,"#cfe3f3");g.strokeStyle=gr;g.lineCap="round";g.lineWidth=F*.055;g.beginPath();g.moveTo(ulR,ulY);g.lineTo(ulR-ulW*t,ulY);g.stroke()};
+ h1.classList.add("pen");
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const T=[[.3,lines[0][3]],[.3+lines[0][3]+.25,lines[1][3]]],tUL=T[1][0]+T[1][1]+.05,tEnd=tUL+.7;
+ const t0=performance.now();
+ const frame=now=>{
+  if(run!==penRun)return;
+  const t=still?99:(now-t0)/1000;
+  g.clearRect(0,0,W,H);
+  lines.forEach((_,i)=>{
+   const p=Math.max(0,Math.min(1,(t-T[i][0])/T[i][1])),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;   // ease in-out, like a hand
+   if(p<=0)return;
+   let left=e*paths[i].len;
+   mx.clearRect(0,0,W,H);mx.globalCompositeOperation="source-over";mx.lineCap=mx.lineJoin="round";mx.lineWidth=sw*1.25;mx.strokeStyle="#000";
+   for(const s of paths[i].subs){if(left<=0)break;mx.beginPath();mx.moveTo(...s[0]);
+    for(let k=1;k<s.length;k++){const d=Math.hypot(s[k][0]-s[k-1][0],s[k][1]-s[k-1][1]);if(d>left){const f=left/d;mx.lineTo(s[k-1][0]+(s[k][0]-s[k-1][0])*f,s[k-1][1]+(s[k][1]-s[k-1][1])*f);left=0;break}mx.lineTo(...s[k]);left-=d}
+    if(s.length===1)mx.lineTo(s[0][0]+.1,s[0][1]);mx.stroke()}
+   mx.globalCompositeOperation="source-in";mx.drawImage(ink[i],0,0);
+   g.drawImage(mk,0,0);
+   const dots=Math.max(0,Math.min(1,(t-(T[i][0]+T[i][1]-.05))/.45));   // dots and missed bits settle in
+   if(dots>0){g.globalAlpha=dots;g.drawImage(ink[i],0,0);g.globalAlpha=1}
+  });
+  drawUL(Math.max(0,Math.min(1,(t-tUL)/.6)));
+  if(t<tEnd)requestAnimationFrame(frame);
+ };
+ requestAnimationFrame(frame);
+}
+window.handTitle=handTitle;   // lets the title be replayed from the console
+let penRs;addEventListener("resize",()=>{clearTimeout(penRs);penRs=setTimeout(()=>{if($("#hcv")&&$(".hero h1").classList.contains("pen"))handTitle()},250)});
+function reveal(panel){
+ if(!panel)return;
+ const first=!shown.has(panel.id);shown.add(panel.id);
+ requestAnimationFrame(()=>{
+  panel.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+  if(first)panel.querySelectorAll("[data-n]").forEach(count);
+  else panel.querySelectorAll(".hw,.y").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""});
+  if(panel.id==="p-home")handTitle();
+  const tl=panel.querySelector("#tl");if(tl)playRoad(tl);
+ });
+}
+/* replay the roadmap each time its tab opens; phases light as the line enters them */
+let phT=[];
+function playRoad(tl){
+ phT.forEach(clearTimeout);phT=[];
+ tl.classList.remove("go");tl.querySelectorAll("[data-pi]").forEach(p=>p.classList.remove("lit"));
+ void tl.offsetWidth;
+ tl.classList.add("go");
+ const D=parseFloat(getComputedStyle(tl).getPropertyValue("--D"))*1000||3400;
+ tl.querySelectorAll("[data-pi]").forEach(p=>phT.push(setTimeout(()=>p.classList.add("lit"),(PHASES[+p.dataset.pi][1]-1)/12*D)));
+}
+const rvCls=id=>shown.has(id)?"rv in":"rv";
+
+/* ===== static panels ===== */
+/* key figures, each with a small picture drawn from the same data */
+const PLAN_IDS=BASE.filter(p=>p.ph==="plan").map(p=>p.id);
+const perMonth=MON.map((_,k)=>STEPS.filter(s=>s[0]===k+1).length),maxPM=Math.max(...perMonth);
+const vizBars=(arr,on)=>`<div class="viz">${arr.map((h,k)=>`<i class="${on(k)?"on":""}" style="--k:${k};height:${h}%"></i>`).join("")}</div>`;
+/* each card: icon + label, the number, a small picture of it, and one line that says what's inside */
+const peakM=MON.filter((_,k)=>perMonth[k]===maxPM);
+const andJoin=a=>a.length<2?a[0]:a.slice(0,-1).join("، ")+" و"+a[a.length-1];
+const stats=[
+ ["box",PLAN_IDS.length,"مشاريع الخطة","#2f6f9f",`<div class="viz dots">${PLAN_IDS.map((id,k)=>`<i style="--k:${k};--c:${pc(id)}" title="${esc(BASE.find(p=>p.id===id).s)}"></i>`).join("")}</div>`,`<span id="sfP"></span>`],
+ ["steps",STEPS.length,"خطوة تنفيذية","#1f4e79",vizBars(perMonth.map(n=>Math.max(14,n/maxPM*100)),k=>perMonth[k]>0),`الأكثر ازدحامًا: <b>${andJoin(peakM)}</b> (<span class="num">${maxPM}</span> لكل شهر)`],
+ ["flag",PHASES.length,"مراحل","#4f86b3",vizBars(PHASES.map(()=>100),()=>true),`من <b>${PHASES[0][0]}</b> إلى <b>${PHASES[PHASES.length-1][0]}</b>`],
+ ["cal",12,"شهرًا","#0f3b5f",vizBars(MON.map((_,k)=>k%3===2?100:55),k=>k%3===2),`<b>${MON[0]} – ${MON[11]} ٢٠٢٧</b> · أربعة أرباع`]];
+$("#stats").innerHTML=stats.map((s,i)=>`<div class="stat rv" style="--i:${i};--a:${s[3]}"><span class="wm" aria-hidden="true">${ico(s[0])}</span><div class="sh"><span class="si">${ico(s[0])}</span><span class="l">${s[2]}</span></div><div class="v num" data-n="${s[1]}">0</div>${s[4]}<div class="sf">${s[5]}</div></div>`).join("");
+$("#hbud").innerHTML=`<div class="stat wide rv" style="--i:4" id="statBud"></div>`;
+const PHASE_C=["#1f6fd6","#c8146a","#6a3fc4","#0e8f80"];
+/* hero: the four phases as a small strip, and the next milestone on the roadmap (by today's date) */
+$("#hph").innerHTML=PHASES.map((p,i)=>`<div style="--pc:${PHASE_C[i]};--k:${i}"><b>${p[0]}</b>${MON[p[1]-1]} – ${MON[p[2]-1]}</div>`).join("");
+{const now=new Date(),y=now.getFullYear(),pos=now.getMonth()+now.getDate()/31;
+ const r=y<2027?ROAD[0]:y>2027?ROAD[ROAD.length-1]:(ROAD.find(x=>x[0]>=pos)||ROAD[ROAD.length-1]);
+ $("#nxt").innerHTML=`${IMG[r[1]]?logo(r[1]):`<span class="flag stn-flag">${ico("flag")}</span>`}<span><small>${y<2027?"أول محطة في الخطة":"المحطة القادمة"}</small><b>${r[2]}</b><em>${r[3]}</em></span>`;}
+$("#phases").innerHTML=PHASES.map((p,i)=>`<div class="ph" data-pi="${i}" style="grid-column:${p[1]}/${p[2]+1};--pc:${PHASE_C[i]}"><b><span class="pn2 num">0${i+1}</span>${p[0]}</b>${p[3]}</div>`).join("");
+$("#months").innerHTML=MON.map(m=>`<span>${m}</span>`).join("");
+/* lanes: the plan as a whole first, then each plan project. A lane's span runs from its first to its
+   last step month; its milestones come from ROAD, labels alternating above and below the line */
+{const pct=v=>(v/12*100).toFixed(2)+"%";
+ const lanes=[["all","الخطة كاملة","الاعتماد والإطلاق والتقرير"],...BASE.filter(p=>p.ph==="plan").map(p=>[p.id,p.s,p.date])];
+ const now=new Date(),tpos=now.getFullYear()===2027?now.getMonth()+now.getDate()/31:null;
+ $("#track").innerHTML=`<div class="gcols">${PHASES.map((p,i)=>`<div class="band" data-pi="${i}" style="right:${pct(p[1]-1)};width:${pct(p[2]-p[1]+1)};--pc:${PHASE_C[i]}"></div>`).join("")}
+  <span class="gscan"></span>${tpos!=null?`<span class="gtoday" style="right:${pct(tpos)}"><span>اليوم</span></span>`:""}</div>`+
+  lanes.map(([id,name,sub])=>{
+   const c=id==="all"?"#0b2a6b":pc(id),ms=STEPS.filter(s=>s[1]===id).map(s=>s[0]),a=Math.min(...ms),b=Math.max(...ms);
+   const mst=ROAD.filter(r=>r[1]===id);
+   return `<div class="lane" style="--c:${c}">
+    <div class="llab">${id==="all"?`<span class="flag">${ico("flag")}</span>`:picon(BASE.find(x=>x.id===id)||{id},"pico sm")}<span><b>${esc(name)}</b><small>${esc(sub)}</small></span></div>
+    <div class="lt">${ms.length?`<i class="lbar" style="right:${pct(a-1)};width:${pct(b-a+1)};--d:calc(var(--D) * ${((a-1)/12).toFixed(3)})"></i>`:""}
+     ${[...new Set(ms)].map(m=>`<i class="ltk" style="right:${pct(m-.5)};--d:calc(var(--D) * ${((m-.5)/12).toFixed(3)})"></i>`).join("")}
+     ${mst.map((r,k)=>`<div class="ms ${k%2?"dn":"up"}${r[0]<1?" s":r[0]>10.8?" e":""}" style="right:${pct(r[0])};--d:calc(var(--D) * ${(r[0]/12).toFixed(3)})"><span class="dia"></span><span class="ml"><b>${r[2]}</b><em>${r[3]}</em></span></div>`).join("")}</div>
+    ${mst.length?`<ul class="lms">${mst.map(r=>`<li><b>${r[2]}</b><em>${r[3]}</em></li>`).join("")}</ul>`:""}
+   </div>`}).join("");}
+$("#g-swot").innerHTML=SWOT.map((s,i)=>`<article class="card sw rv" style="--i:${i};--c:${s[1]}">${flower()}<h3>${s[0]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+$("#g-dec").innerHTML=DECISIONS.map((d,i)=>`<div class="dc rv" style="--i:${i}">${flower()}<span class="num">${i+1}</span><b>${d[0]}</b><em>${d[1]}</em></div>`).join("");
+const tplA=(k,cls)=>{const f=TPL[k];return `<a class="${cls}" href="${TPL_URL}" target="_blank" rel="noopener noreferrer" title="${esc(f[0])}"><i class="fx ${f[1]}">${f[1]==="docx"?"W":"P"}</i><span>${f[2]}</span>${ico("ext")}</a>`};
+$("#g-gov").innerHTML=GOV.map((g,i)=>`<div class="card gv rv" style="--i:${i}">${flower()}<b>${g[0]}</b><span>${g[1]}</span><small>${g[2]}</small><div class="gvt"><em>النموذج المعتمد</em>${tplA(g[3],"tpl")}</div></div>`).join("")
+ +`<a class="card tpk rv" style="--i:4" href="${TPL_URL}" target="_blank" rel="noopener noreferrer">${flower()}<div class="tpk-h"><span class="tpk-i">${ico("file")}</span><div><b>قوالب تقنية المعلومات</b><small>المجلد الموحّد للقسم على OneDrive · ${Object.keys(TPL).length} قوالب وشعارات القسم</small></div><span class="tpk-go">فتح المجلد ${ico("ext")}</span></div><div class="tpk-l">${Object.values(TPL).map(f=>`<span><i class="fx ${f[1]}">${f[1]==="docx"?"W":"P"}</i>${f[2]}</span>`).join("")}</div></a>`;
+
+/* ===== dynamic panels ===== */
+const stHtml=k=>`<span class="st" style="--c:${(STATUS[k]||STATUS.n)[1]}">${(STATUS[k]||STATUS.n)[0]}</span>`;
+const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}</option>`;
+let confirmDel=null, docOpen=null;
+/* people on a project or system: names when reading; removable chips plus an "add" list when editing */
+// a person chip: role icon when the title is set, otherwise the first letter of the name
+const pav=id=>{const r=memberRole(id),n=memberName(id)||"؟";return r?`<i class="pav" style="--rc:${r[2]}" title="${esc(r[0])}">${ico(r[1])}</i>`:`<i class="pav ini">${esc(n.trim().charAt(0))}</i>`};
+const whoRo=list=>list.length?`<div class="ppl ro">${list.map(id=>`<span class="pp2">${pav(id)}<span>${esc(memberName(id))}${memberRole(id)?`<small>${esc(memberRole(id)[0])}</small>`:""}</span></span>`).join("")}</div>`:`<b class="ro none">${NO_MGR}</b>`;
+const whoEd=list=>`<div class="who ed">${list.map(id=>`<span class="pch">${pav(id)}${esc(memberName(id))}<button type="button" data-act="who-rm" data-m="${esc(id)}" aria-label="إزالة ${esc(memberName(id))}">×</button></span>`).join("")}${members().some(m=>!list.includes(m.id))?`<select class="in-s add" data-who="1" aria-label="إضافة موظف">${opt("","+ إضافة موظف","")}${members().filter(m=>!list.includes(m.id)).map(m=>opt(m.id,m.n,"")).join("")}</select>`:""}</div>`;
+const docHref=d=>d.a?"/_blob/"+encodeURIComponent(d.a):(/^https:\/\//i.test(d.u||"")?d.u:"");
+function docsHtml(p){
+ const list=p.docs.map((d,k)=>{const h=docHref(d);return `<li>${ico("file")}${h?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(d.t||"مستند")}</a>`:`<span>${esc(d.t||"مستند")}</span>`}<button class="x ed" type="button" data-act="doc-rm" data-k="${k}" aria-label="حذف المستند">×</button></li>`}).join("");
+ const form=docOpen===p.id?`<div class="docf ed">
+   ${assets?`<label class="btn sm up">${ico("upload")}رفع ملف<input type="file" data-up="1" hidden></label><span class="or">أو</span>`:""}
+   <input class="in-t" data-dl="t" placeholder="اسم المستند" aria-label="اسم المستند"><input class="in-t" data-dl="u" dir="ltr" placeholder="https://" aria-label="رابط المستند">
+   <button class="btn sm pri" type="button" data-act="doc-link">إضافة</button><button class="btn sm" type="button" data-act="doc-close">إلغاء</button></div>`
+  :`<button class="btn sm ed" type="button" data-act="doc-open">${ico("plus")}مستند</button>`;
+ return `<div class="docs ${p.docs.length?"":"empty-ro"}"><span class="dh">المستندات</span>${list?`<ul>${list}</ul>`:""}${form}</div>`;
+}
+function card(p,i,panelId){
+ const steps=STEPS.filter(s=>s[1]===p.id).map(s=>s[0]);
+ const base=BASE.some(b=>b.id===p.id);
+ const mark=picon(p);
+ /* the plan's own projects keep plan statuses; projects added here can also move to development or production */
+ const stOpts=p.ph==="plan"&&base?PLAN_ST:[...PLAN_ST,"cur","done"];
+ const free=!base||p.ph!=="plan";   // only the plan's own five projects keep a fixed name
+ const fld=(l,html,wide)=>`<label class="fld"${wide?' style="grid-column:span 2"':""}><span>${l}</span>${html}</label>`;
+ return `<article class="card ${rvCls(panelId)}" style="--i:${i%3}" data-id="${esc(p.id)}" data-st="${esc(p.st)}" data-who=" ${esc(p.who.join(" ")||"none")} " data-q="${esc((p.s+" "+(p.n||"")).toLowerCase())}">${flower()}
+  <div class="badge ro">${stHtml(p.st)}${p.dev&&p.st==="done"?`<span class="devb" title="في الإنتاج ويستمر تطويره">${ico("code")}تطوير مستمر</span>`:""}</div>
+  <div class="ctop">${mark}<h3 class="ro">${esc(p.s)}${(free||p.ph!=="plan")&&p.n?`<small>${esc(p.n)}</small>`:""}</h3>
+   ${free?`<div class="ed fgrid" style="flex:1">${fld("اسم المشروع",`<input class="in-t h" data-f="s" value="${esc(p.s)}" placeholder="مثال: بوابة الخدمات">`,1)}${fld("وصف قصير",`<input class="in-t" data-f="n" value="${esc(p.n)}" placeholder="سطر واحد عن المشروع">`,1)}</div>`:`<h3 class="ed">${esc(p.s)}</h3>`}
+  </div>
+  <div class="meta">
+   <div style="grid-column:span 2"><span>فريق المشروع</span>${whoRo(p.who)}${whoEd(p.who)}</div>
+   <div${p.ph!=="plan"?' style="grid-column:span 2"':""}><span>الحالة</span><b class="ro">${(STATUS[p.st]||STATUS.n)[0]}</b><select class="in-s ed" data-f="st" aria-label="الحالة">${stOpts.map(k=>opt(k,STATUS[k][0],p.st)).join("")}</select></div>
+   ${p.ph==="plan"?`<div><span>الموعد</span><b class="${free?"ro":""}">${esc(p.date)||`<span class="none">—</span>`}</b>${free?`<input class="in-t ed" data-f="date" value="${esc(p.date||"")}" aria-label="الموعد" placeholder="مثال: الربع الثالث">`:""}</div>
+    <div><span>الميزانية</span><b class="num">${+p.hi||+p.lo?amt(p):(free?"تُحدَّد في الميزانية":"لا تكلفة في 2027")}</b></div>
+    <div><span>المؤشر</span><b class="${free?"ro":""}">${esc(p.kpi)||`<span class="none">—</span>`}</b>${free?`<input class="in-t ed" data-f="kpi" value="${esc(p.kpi||"")}" aria-label="المؤشر" placeholder="كيف نقيس النجاح؟">`:""}</div>`:""}
+  </div>
+  ${p.risk?`<div class="risk">${ico("alert")}<span>${esc(p.risk)}</span></div>`:""}
+  <div class="about"><span>نبذة عن المشروع</span>${p.ab?`<p class="ro">${esc(p.ab)}</p>`:`<p class="ro none">لم تُكتب نبذة بعد</p>`}<textarea class="in-t ed" data-f="ab" rows="3" placeholder="اكتب نبذة قصيرة: ماذا يقدّم المشروع ولمن؟">${esc(p.ab||"")}</textarea></div>
+  ${docsHtml(p)}
+  ${p.ph==="plan"&&base?`<div class="steps">${MON.map((m,k)=>`<i class="${steps.includes(k+1)?"on":""}" title="${m}"></i>`).join("")}</div><div class="stepl"><span class="num">${steps.length} خطوات</span><span>${steps.length?MON[Math.min(...steps)-1]+" ← "+MON[Math.max(...steps)-1]:""}</span></div>`:""}
+  ${free?`<div class="erow ed">${confirmDel===p.id?`<span class="confirm">حذف هذا المشروع؟</span><button class="btn sm del" type="button" data-act="del-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="del">حذف</button>`}</div>`:""}
+ </article>`;
+}
+const addTile=(act,l)=>`<button class="addbtn ed" type="button" data-act="${act}">${ico("plus")}${l}</button>`;
+function goalCard(g,i){
+ const c=g.p?pc(g.p):"";
+ return `<article class="card goal ${rvCls("p-home")}" style="--i:${i}${c?";--gc:"+c:""}" data-gid="${esc(g.id)}">${flower()}
+  <div class="gi">${g.p&&IMG[g.p]?logo(g.p):`<span class="ghost">${ico("target")}</span>`}<span class="gnum num">${String(i+1).padStart(2,"0")}</span></div>
+  <b class="ro">${esc(g.n)}</b>${g.t?`<p class="ro">${ico("target")}<span>${esc(g.t)}</span></p>`:""}
+  <div class="ed pin"><label class="fld"><span>الهدف</span><input class="in-t h" data-g="n" value="${esc(g.n)}" placeholder="اسم الهدف"></label>
+   <label class="fld"><span>المستهدف</span><input class="in-t" data-g="t" value="${esc(g.t)}" placeholder="رقم أو نتيجة يمكن قياسها"></label>
+   <label class="fld"><span>المشروع المرتبط</span><select class="in-s" data-g="p">${opt("","هدف عام",g.p||"")}${projects().filter(p=>p.ph==="plan").map(p=>opt(p.id,p.s,g.p||"")).join("")}</select></label>
+   <div class="erow">${confirmDel==="g:"+g.id?`<span class="confirm">حذف هذا الهدف؟</span><button class="btn sm del" type="button" data-act="gdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="gdel">حذف</button>`}</div></div>
+ </article>`;
+}
+function render(){
+ const act=document.activeElement;
+ if(act&&act.matches("main input,main select")){pending=true;return}
+ pending=false;
+ const P=projects();
+ $("#g-goals").innerHTML=goals().map(goalCard).join("")+addTile("add-goal","إضافة هدف");
+ $("#glance").innerHTML=P.filter(p=>p.ph==="plan").map(p=>`<a class="gl" href="#plan" style="--c:${pc(p.id)}">${picon(p,"pico sm")}<b>${esc(p.s)}</b><span class="d">${ico("cal")}${esc(p.date)}</span>${+p.hi||+p.lo?`<span class="d">${ico("wallet")}${amt(p)}</span>`:""}<span class="gf">${stHtml(p.st)}${p.who.length?`<span class="gw">${p.who.slice(0,3).map(pav).join("")}</span>`:""}</span></a>`).join("");
+ $("#glance2").innerHTML=P.filter(p=>p.ph==="done").map(p=>`<a class="gl" href="#plan" style="--c:${p.c||pc(p.id)}">${picon(p,"pico sm")}<b>${esc(p.s)}</b><span class="gf">${stHtml(p.st)}${p.dev?`<span class="devb">${ico("code")}تطوير مستمر</span>`:""}</span></a>`).join("");
+ $("#g-plan").innerHTML=P.filter(p=>p.ph==="plan").map((p,i)=>card(p,i,"p-plan")).join("")+addTile("add-plan","إضافة مشروع مخطط له");
+ $("#g-now").innerHTML=(P.some(p=>p.ph==="cur")?"":`<p class="esec ro">لا يوجد مشروع قيد التطوير الآن؛ المنصات المُسلَّمة التي نطوّرها باستمرار تجدها في «في الإنتاج».</p>`)+P.filter(p=>p.ph==="cur").map((p,i)=>card(p,i,"p-plan")).join("")+addTile("add-cur","إضافة مشروع قيد التطوير");
+ $("#g-past").innerHTML=P.filter(p=>p.ph==="done").map((p,i)=>card(p,i,"p-plan")).join("")+addTile("add-done","إضافة مشروع في الإنتاج");
+ renderBudget(P);
+ const S=systems(),M=members();
+ /* operational systems: each with its responsible people and recurring tasks */
+ $("#g-ops").innerHTML=S.map((s,i)=>`<article class="card opc ${rvCls("p-ops")}" style="--i:${i%3};--c:${esc(s.c)}" data-sid="${esc(s.id)}">${flower()}
+  <div class="oh">${SYS_IMG[s.id]?`<span class="oi img"><img src="${IMG[SYS_IMG[s.id]]}" alt=""></span>`:`<span class="oi">${ico(IC[s.ic]?s.ic:"server")}</span>`}<div class="ro"><h3>${esc(s.n)}</h3>${s.d?`<small>${esc(s.d)}</small>`:""}</div>
+   <div class="ed pin" style="flex:1"><label class="fld"><span>اسم النظام</span><input class="in-t h" data-s="n" value="${esc(s.n)}" placeholder="مثال: البريد الإلكتروني"></label><label class="fld"><span>وصف قصير</span><input class="in-t" data-s="d" value="${esc(s.d)}" placeholder="ماذا يخدم هذا النظام؟"></label></div>
+   <span class="oc num ro">${s.tasks.length}</span></div>
+  <div class="owho"><span>المسؤولون</span>${whoRo(s.who)}${whoEd(s.who)}</div>
+  <ul>${s.tasks.map((t,k)=>`<li><span class="ro">${esc(t.n)}</span><em class="ro">${esc(t.f)}</em><input class="in-t ed" data-t="${k}" data-tf="n" value="${esc(t.n)}" aria-label="المهمة" placeholder="المهمة"><input class="in-t ed fq" data-t="${k}" data-tf="f" value="${esc(t.f)}" aria-label="التكرار" placeholder="التكرار"><button class="x ed" type="button" data-act="task-rm" data-k="${k}" aria-label="حذف المهمة">×</button></li>`).join("")}</ul>
+  <div class="erow ed" style="padding:0 18px 14px">${confirmDel==="s:"+s.id?`<span class="confirm">حذف هذا النظام؟</span><button class="btn sm del" type="button" data-act="sdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm" type="button" data-act="task-add">${ico("plus")}مهمة</button><button class="btn sm del" type="button" data-act="sdel">حذف النظام</button>`}</div>
+ </article>`).join("")+addTile("sys-add","إضافة نظام");
+ /* team overview: size, titles set, people on projects, projects still without a team */
+ {const withT=M.filter(m=>m.t).length,onP=M.filter(m=>P.some(p=>p.who.includes(m.id))).length,noTeam=P.filter(p=>!p.who.length).length;
+  $("#tstat").innerHTML=[["p_users",M.length,"أعضاء الفريق","#1f6fd6"],["brief",withT,"مسمى وظيفي محدد","#6a3fc4"],["p_check",onP,"مُسنَدون لمشاريع","#0a8f7a"],["p_folder",noTeam,"مشاريع بلا فريق","#b06f00"]].map(([ic,n,l,c])=>`<div class="ts" style="--c:${c}"><span class="tsi">${ico(ic)}</span><b class="num">${n}</b><small>${l}</small></div>`).join("")}
+ /* employee of the month: one member, shown as a featured gold card */
+ {const s=M.find(m=>m.sm),r=s&&roleOf(s.t);
+  const card=(cls)=>s?`<section class="eom ${cls}" aria-label="موظف الشهر"><div class="eomstar" aria-hidden="true">${ico("star")}</div>
+   <div class="eomb"><small>${ico("star")}موظف الشهر · ${esc(s.sm)}</small><h3>${esc(s.n)}</h3>${r?`<span class="eomt">${esc(r[0])}</span>`:""}${s.sr?`<p>${esc(s.sr)}</p>`:""}</div>
+   ${s.sw?`<div class="eomw">${ico("gift")}<span><small>المكافأة</small><b>${esc(s.sw)}</b></span></div>`:""}</section>`:"";
+  $("#eom").innerHTML=card("big");$("#eom-h").innerHTML=card("")}
+ /* team: every member with the projects and systems they are on */
+ const none=P.filter(p=>!p.who.length);
+ const gi=m=>{const k=TGROUPS.findIndex(g=>g[0]===m.g);return k<0?99:k},MG=[...M].sort((a,b)=>gi(a)-gi(b)||(a.o||0)-(b.o||0));
+ $("#g-mgr").innerHTML=MG.map((m,i)=>{const g=TGROUPS[gi(m)],head=(i===0||gi(MG[i-1])!==gi(m))?`<h3 class="tgh">${ico(g?g[2]:"p_users")}${g?g[1]:"أعضاء آخرون"}<span class="num">${MG.filter(x=>gi(x)===gi(m)).length}</span></h3>`:"";const mp=P.filter(p=>p.who.includes(m.id)),ms=S.filter(s=>s.who.includes(m.id));
+  const r=roleOf(m.t),known=!m.t||ROLES.some(x=>x[0]===m.t),other=otherT===m.id||!known,xn=/^\d+$/.test(String(m.x||"").trim());
+  return head+`<article class="card person${m.sm?" star":""} ${rvCls("p-mgr")}" style="--i:${i%3};--rc:${r?r[2]:"#8a96b0"}" data-mid="${esc(m.id)}">${flower()}
+  <div class="av role${r?"":" none"}" title="${esc(r?r[0]:"لم يُحدَّد المسمى")}">${ico(r?r[1]:"user")}</div>
+  <div style="flex:1;min-width:0">${m.sm?`<span class="stb" title="موظف الشهر">${ico("star")}موظف الشهر · ${esc(m.sm)}</span>`:""}<h3 class="ro pn">${esc(m.n)}</h3>
+  <div class="ro ptl${r?"":" none"}">${r?esc(r[0]):"لم يُحدَّد المسمى الوظيفي"}</div>${m.x?`<div class="ro pxp">${ico("clock")}<span>${esc(expText(m.x))}</span></div>`:""}
+  <div class="ed pin">
+   <label class="fld"><span>الاسم</span><input class="in-t h" data-mf="n" value="${esc(m.n)}" placeholder="اسم الموظف"></label>
+   <label class="fld"><span>المسمى الوظيفي</span><select class="in-s" data-mf="t" data-role="1">${opt("","اختر المسمى…",known?m.t||"":"__other")}${ROLES.map(x=>opt(x[0],x[0],m.t||"")).join("")}${opt("__other","مسمى آخر…",other&&m.t&&!known?"__other":"")}</select></label>
+   ${other?`<label class="fld"><span>اكتب المسمى</span><input class="in-t" data-mf="t" value="${esc(known?"":m.t)}" placeholder="مثال: مختص حوسبة سحابية"></label>`:""}
+   <label class="fld"><span>سنوات الخبرة</span><span class="unit"><input class="in-t" type="number" min="0" max="45" step="1" inputmode="numeric" data-mf="x" value="${xn?esc(m.x):""}" placeholder="${!xn&&m.x?esc(m.x):"0"}"><em>سنة</em></span></label>
+   ${m.sm?`<div class="eomed"><b>${ico("star")}موظف الشهر</b>
+    ${(()=>{const [sm0,sy0]=String(m.sm).split(" "),yn=new Date().getFullYear();return `<div class="eomdt"><label class="fld"><span>الشهر</span><select class="in-s" data-sm="m">${MONTHS.map(x=>opt(x,x,sm0)).join("")}</select></label><label class="fld"><span>السنة</span><select class="in-s" data-sm="y">${[yn-1,yn,yn+1].map(y=>opt(String(y),String(y),sy0)).join("")}</select></label></div>`})()}
+    <label class="fld"><span>سبب التكريم</span><input class="in-t" data-mf="sr" value="${esc(m.sr||"")}" placeholder="اختياري"></label>
+    <label class="fld"><span>المكافأة</span><input class="in-t" data-mf="sw" value="${esc(m.sw||"")}" placeholder="اختياري — مثال: قسيمة 500 ريال أو يوم إجازة"></label>
+    <button class="eomoff" type="button" data-act="star-off">إلغاء اللقب</button></div>`:`<button class="btn sm starbtn" type="button" data-act="star-on">${ico("star")}اختيار موظف الشهر</button>`}</div>
+  <div class="pc"><span class="num">${mp.length}</span> ${mp.length>2&&mp.length<11?"مشاريع":"مشروع"} · <span class="num">${ms.length}</span> ${ms.length>2&&ms.length<11?"أنظمة":"نظام"}</div>
+  ${mp.length||ms.length?`<div class="plist">${mp.map(p=>`<span>${picon(p,"pico xs")}${esc(p.s)}</span>`).join("")}${ms.map(s=>`<span class="sy">${ico("server")}${esc(s.n)}</span>`).join("")}</div>`:`<div class="plist empty">لم يُسنَد إلى مشروع بعد</div>`}
+  <div class="erow ed">${confirmDel==="m:"+m.id?`<span class="confirm">حذف ${esc(m.n)} من الفريق؟</span><button class="btn sm del" type="button" data-act="mdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="mdel">حذف</button>`}</div></div></article>`}).join("")+
+  (none.length?`<article class="card person ${rvCls("p-mgr")}" data-mid="none">${flower()}<div class="av none">؟</div><div><h3 class="pn">${NO_MGR}</h3><div class="pc"><span class="num">${none.length}</span> ${none.length>2&&none.length<11?"مشاريع":"مشروع"} بلا فريق</div><div class="plist">${none.map(p=>`<span>${picon(p,"pico xs")}${esc(p.s)}</span>`).join("")}</div></div></article>`:"")+
+  addTile("mem-add","إضافة موظف");
+ /* project filters: phase (segmented), status and team (chips with counts) */
+ const used=[...new Set(P.map(p=>p.st))];
+ const fms=M.filter(m=>P.some(p=>p.who.includes(m.id))).map(m=>[m.id,m.n]).concat(none.length?[["none",NO_MGR]]:[]);
+ if(fS!=="all"&&!used.includes(fS))fS="all";
+ if(fM!=="all"&&!fms.some(x=>x[0]===fM))fM="all";
+ const cnt=f=>`<span class="cn num">${P.filter(f).length}</span>`;
+ /* stage tiles: icon, name, a short hint and the count; the chosen one fills with its colour */
+ $("#fp").innerHTML=PHASE_F.map(([k,l,ic,c,hint])=>{const n=P.filter(p=>k==="all"||p.ph===k).length;
+  return `<button class="sg ${k===fP?"on":""}" type="button" data-k="${k}" aria-pressed="${k===fP}" style="--c:${c}"><span class="sgi">${ico(ic)}</span><span class="sgt"><b>${l}</b><small>${hint}</small></span><span class="sgn num">${n}</span></button>`}).join("");
+ $("#fs").innerHTML=[["all","الكل"]].concat(Object.keys(STATUS).filter(k=>used.includes(k)).map(k=>[k,STATUS[k][0]])).map(([k,l])=>`<button class="chip ${k===fS?"on":""}" type="button" data-k="${k}" aria-pressed="${k===fS}">${k!=="all"?`<span class="d" style="background:${STATUS[k][1]}"></span>`:""}${l}${k!=="all"?cnt(p=>p.st===k):""}</button>`).join("");
+ $("#fm").innerHTML=[["all","الكل"]].concat(fms).map(([k,l])=>`<button class="chip pp ${k===fM?"on":""}" type="button" data-k="${esc(k)}" aria-pressed="${k===fM}">${k==="none"?`<i class="mini none">؟</i>`:k!=="all"?roleIco(memberRole(k),"ri sm"):""}${esc(l)}${k!=="all"?cnt(p=>k==="none"?!p.who.length:p.who.includes(k)):""}</button>`).join("");
+ statBudget(P);
+ renderEco();
+ {const PL=P.filter(p=>p.ph==="plan"),ks=[...new Set(PL.map(p=>p.st))];
+  $("#sfP").innerHTML=ks.map(k=>`<span class="sfi"><i style="background:${(STATUS[k]||STATUS.n)[1]}"></i><span class="num">${PL.filter(p=>p.st===k).length}</span> ${(STATUS[k]||STATUS.n)[0]}</span>`).join("")}
+ applyFilters();
+}
+let pending=false;
+function applyFilters(){
+ const q=fQ.trim().toLowerCase();
+ $$("#g-plan .card,#g-now .card,#g-past .card").forEach(c=>c.classList.toggle("hidden",!((fS==="all"||c.dataset.st===fS)&&(fM==="all"||c.dataset.who.includes(" "+fM+" "))&&(!q||c.dataset.q.includes(q)))));
+ let anyAll=false;
+ $$(".psec").forEach(s=>{const inPh=fP==="all"||s.dataset.ph===fP;const any=[...s.querySelectorAll(".card")].some(c=>!c.classList.contains("hidden"));
+  s.classList.toggle("hidden",!inPh||(!any&&!editing));s.querySelector(".sub").classList.toggle("hidden",fP!=="all");if(inPh&&any)anyAll=true});
+ $("#pempty").classList.toggle("hidden",anyAll||editing);
+}
+function bindChips(id,set,sel=".chip"){$(id).addEventListener("click",e=>{const b=e.target.closest(sel);if(!b)return;set(b.dataset.k);$(id).querySelectorAll(sel).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});applyFilters()})}
+bindChips("#fp",k=>fP=k,".sg");bindChips("#fs",k=>fS=k);bindChips("#fm",k=>fM=k);
+$("#fqi").innerHTML=ico("search");
+$("#fq").addEventListener("input",e=>{fQ=e.target.value;applyFilters()});
+$("#freset").addEventListener("click",()=>{fP="all";fS="all";fM="all";fQ="";$("#fq").value="";render()});
+/* home budget figure: totals of plan projects, per currency */
+let budFirst=true;
+function statBudget(P){
+ const t=totals(P.filter(p=>p.ph==="plan")),cs=Object.keys(t),main=t.SAR?"SAR":cs[0];
+ const el=$("#statBud");if(!main){el.innerHTML=`<span class="si">${ico("wallet")}</span><div class="v">—</div><div class="l">الميزانية التقديرية</div>`;return}
+ const [lo,hi]=t[main],others=cs.filter(c=>c!==main);
+ el.innerHTML=`<span class="si">${ico("wallet")}</span><div class="v num">${budFirst?`<span data-n="${lo}">0</span>–<span data-n="${hi}">0</span>`:`${lo}–${hi}`}</div><div class="l">ألف ${curName(main)} · الميزانية التقديرية لمشاريع الخطة</div>
+  ${others.length?`<div class="bnote" style="grid-column:2">إضافة إلى ${others.map(c=>`${t[c][0]}–${t[c][1]} ألف ${curName(c)}`).join("، ")}</div>`:""}
+  ${(()=>{/* share of each plan project in the upper estimate, in the main currency */
+   const ps=P.filter(p=>p.ph==="plan"&&(p.cur||"SAR")===main&&(+p.hi||+p.lo)).map(p=>({p,v:+p.hi||+p.lo})),sum=ps.reduce((a,x)=>a+x.v,0)||1;
+   return `<div class="bsh"><div class="bsh-h"><span>توزيع الحد الأعلى على المشاريع</span><span class="bmm"><em>الأدنى <b class="num">${lo}</b></em><em>الأعلى <b class="num">${hi}</b></em></span></div>
+   <div class="bbar" role="img" aria-label="توزيع الميزانية على المشاريع">${ps.map((x,k)=>`<i style="--w:${(x.v/sum*100).toFixed(1)}%;--c:${x.p.c||pc(x.p.id)};--k:${k}" title="${esc(x.p.s)}: ${esc(String(x.p.lo||0))}–${esc(String(x.p.hi||0))} ألف"></i>`).join("")}</div>
+   <div class="blg">${ps.map(x=>`<span style="--c:${x.p.c||pc(x.p.id)}"><i></i>${esc(x.p.s)} <b class="num">${Math.round(x.v/sum*100)}٪</b></span>`).join("")}</div></div>`})()}`;
+ if(!budFirst&&shown.has("p-home"))el.classList.add("in");
+ budFirst=false;
+}
+/* budget tab: project ranges (bars) and line items; editable, each with its own currency */
+function renderBudget(P){
+ const PL=P.filter(p=>p.ph==="plan");
+ const byCur={};PL.forEach(p=>{const c=curOf(p);byCur[c]=Math.max(byCur[c]||0,+p.hi||+p.lo||0)});
+ $("#g-bars").innerHTML=PL.map(p=>{const c=curOf(p),mx=byCur[c]||1,lo=+p.lo||0,hi=+p.hi||lo;
+  return `<div class="br" data-id="${esc(p.id)}"><span class="bn">${esc(p.s)}</span>
+   <div class="bt ro"><i style="--c:${pc(p.id)};--l:${(lo/mx*100).toFixed(1)}%;--w:${hi?((hi-lo)/mx*100).toFixed(1):0}%"></i></div>
+   <span class="bv num ro">${hi||lo?amt(p):"—"}</span>
+   <div class="bed ed">${numIn(p.lo,'data-b="lo"',"من")}<span>–</span>${numIn(p.hi,'data-b="hi"',"إلى")}${curSel(curOf(p),'data-b="cur"')}</div></div>`}).join("")+
+  `<div class="btot"><span>الإجمالي التقديري</span><b class="num">${Object.entries(totals(PL)).map(([c,[lo,hi]])=>`${lo}–${hi} ألف ${curName(c)}`).join(" + ")||"—"}</b></div>`;
+ const B=budItems(),cats=[...new Set([...PL.map(p=>p.s),"التشغيل","عام",...B.map(b=>b.p).filter(Boolean)])];
+ $("#g-bud").innerHTML=B.map(b=>`<div class="bi" data-bid="${esc(b.id)}">
+   <span class="ro">${esc(b.n)}<small>${esc(b.p)}</small></span><b class="num ro">${amt(b)}</b>
+   <div class="bie ed"><input class="in-t" data-bf="n" value="${esc(b.n)}" aria-label="البند" placeholder="البند">
+    <select class="in-s" data-bf="p" aria-label="يتبع">${cats.map(c=>opt(c,c,b.p)).join("")}</select>
+    <div class="bed">${numIn(b.lo,'data-bf="lo"',"من")}<span>–</span>${numIn(b.hi,'data-bf="hi"',"إلى")}${curSel(curOf(b),'data-bf="cur"')}</div>
+    <input class="in-t" data-bf="note" value="${esc(b.note||"")}" aria-label="ملاحظة بدل المبلغ" placeholder="ملاحظة بدل المبلغ (مثل: عرض سعر)">
+    <div class="erow" style="margin:0">${confirmDel==="b:"+b.id?`<span class="confirm">حذف هذا البند؟</span><button class="btn sm del" type="button" data-act="bdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="bdel">حذف</button>`}</div></div></div>`).join("")+
+  `<div class="btot"><span>مجموع البنود المسعّرة</span><b class="num">${Object.entries(totals(B)).map(([c,[lo,hi]])=>`${lo}–${hi} ألف ${curName(c)}`).join(" + ")||"—"}</b></div>`+
+  `<button class="btn sm ed" type="button" data-act="bud-add" style="margin-top:10px">${ico("plus")}إضافة بند</button>`;
+}
+
+/* ===== edit interactions ===== */
+document.addEventListener("change",e=>{
+ const el=e.target;if(!editing)return;
+ const card=el.closest("[data-id]"),gc=el.closest("[data-gid]"),sc=el.closest("[data-sid]"),mc=el.closest("[data-mid]");
+ const host=hostOf(el);
+ if(el.dataset.who&&host&&el.value){const cur=host.get();el.blur();save(host.col,host.id,{who:[...cur.who,el.value]}).then(render)}
+ else if(el.dataset.up&&card&&el.files[0])uploadDoc(card.dataset.id,el);
+ else if(card&&el.dataset.f){const f=el.dataset.f,v=el.value.trim();const patch={[f]:v};if(f==="st")patch.ph=(v==="cur"||v==="done")?v:"plan";save("projects",card.dataset.id,patch)}
+ else if(gc&&el.dataset.g){save("goals",gc.dataset.gid,{[el.dataset.g]:el.value.trim()})}
+ else if(sc&&el.dataset.s){save("systems",sc.dataset.sid,{[el.dataset.s]:el.value.trim()})}
+ else if(sc&&el.dataset.t){const s=systems().find(x=>x.id===sc.dataset.sid),tasks=s.tasks.map(t=>({...t}));tasks[+el.dataset.t][el.dataset.tf]=el.value.trim();save("systems",s.id,{tasks})}
+ else if(mc&&el.dataset.role&&el.value==="__other"){otherT=mc.dataset.mid;el.blur();render();const inp=$(`[data-mid="${mc.dataset.mid}"] input[data-mf="t"]`);if(inp)inp.focus()}
+ else if(mc&&el.dataset.sm){const v=["m","y"].map(k=>mc.querySelector(`[data-sm="${k}"]`).value).join(" ");el.blur();save("team",mc.dataset.mid,{sm:v}).then(render)}
+ else if(mc&&el.dataset.mf&&(el.dataset.mf!=="n"||el.value.trim())){if(el.dataset.role)otherT=null;el.blur();save("team",mc.dataset.mid,{[el.dataset.mf]:el.value.trim()}).then(render)}
+ else if(card&&el.dataset.b){save("projects",card.dataset.id,{[el.dataset.b]:moneyVal(el)})}
+ else if(el.dataset.bf){const bi=el.closest("[data-bid]");if(bi)save("budget",bi.dataset.bid,{[el.dataset.bf]:moneyVal(el)})}
+});
+/* numbers from number inputs (empty → no amount); everything else as trimmed text */
+const moneyVal=el=>el.type==="number"?(el.value===""?null:Math.max(0,+el.value)):el.value.trim();
+/* the project or system an edit control belongs to */
+function hostOf(el){
+ const c=el.closest("[data-id]");if(c)return{col:"projects",id:c.dataset.id,get:()=>projects().find(p=>p.id===c.dataset.id)};
+ const s=el.closest("[data-sid]");if(s)return{col:"systems",id:s.dataset.sid,get:()=>systems().find(x=>x.id===s.dataset.sid)};
+ return null;
+}
+async function uploadDoc(pid,input){
+ const f=input.files[0];input.blur();
+ if(f.size>32*1024*1024){alertBox("حجم الملف أكبر من 32 ميغابايت.");return}
+ const lab=input.closest("label");if(lab){lab.classList.add("busy");lab.lastChild.textContent=""}
+ try{const r=await assets.upload(f);const p=projects().find(x=>x.id===pid);docOpen=null;await save("projects",pid,{docs:[...p.docs,{t:f.name,a:r.id}]});render()}
+ catch(e){alertBox(e&&e.code==="unsupported_type"&&e.message?e.message:"لم يُرفع الملف. حاول مرة أخرى.");render()}
+}
+document.addEventListener("focusout",()=>{if(pending)setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("main input,main select"))render()},0)});
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-act]");if(!b||!editing)return;
+ const a=b.dataset.act,card=b.closest("[data-id]"),gc=b.closest("[data-gid]"),sc=b.closest("[data-sid]"),mc=b.closest("[data-mid]");
+ const focusNew=sel=>{render();const inp=$(sel);if(inp){inp.focus();inp.select()}};
+ if(a==="add-cur"||a==="add-done"||a==="add-plan"){const ph=a.slice(4),id="p"+Date.now();await save("projects",id,{ph,st:ph==="plan"?"n":ph,s:"مشروع جديد",n:"",who:[],docs:[],...(ph==="plan"?{date:"",kpi:""}:{})});focusNew(`[data-id="${id}"] [data-f="s"]`)}
+ else if(a==="who-rm"){const h=hostOf(b);await save(h.col,h.id,{who:h.get().who.filter(x=>x!==b.dataset.m)});render()}
+ else if(a==="doc-open"){docOpen=card.dataset.id;focusNew(`[data-id="${card.dataset.id}"] [data-dl="t"]`)}
+ else if(a==="doc-close"){docOpen=null;render()}
+ else if(a==="doc-link"){const t=card.querySelector('[data-dl="t"]').value.trim(),u=card.querySelector('[data-dl="u"]').value.trim();
+  if(!/^https:\/\/\S+$/i.test(u)){alertBox("اكتب رابطًا يبدأ بـ https://");return}
+  const p=projects().find(x=>x.id===card.dataset.id);docOpen=null;document.activeElement.blur();await save("projects",p.id,{docs:[...p.docs,{t:t||u.replace(/^https:\/\//i,"").split("/")[0],u}]});render()}
+ else if(a==="doc-rm"){const p=projects().find(x=>x.id===card.dataset.id);await save("projects",p.id,{docs:p.docs.filter((_,k)=>k!==+b.dataset.k)});render()}
+ else if(a==="sys-add"){const id="s"+Date.now(),n=systems().length;await save("systems",id,{n:"نظام جديد",d:"",c:SYS_COLORS[n%SYS_COLORS.length],ic:"server",o:Date.now(),tasks:[],who:[]});focusNew(`[data-sid="${id}"] [data-s="n"]`)}
+ else if(a==="task-add"){const s=systems().find(x=>x.id===sc.dataset.sid);await save("systems",s.id,{tasks:[...s.tasks,{n:"",f:""}]});focusNew(`[data-sid="${s.id}"] li:last-child [data-tf="n"]`)}
+ else if(a==="task-rm"){const s=systems().find(x=>x.id===sc.dataset.sid);await save("systems",s.id,{tasks:s.tasks.filter((_,k)=>k!==+b.dataset.k)});render()}
+ else if(a==="sdel"){confirmDel="s:"+sc.dataset.sid;render()}
+ else if(a==="sdel-yes"){confirmDel=null;await save("systems",sc.dataset.sid,{del:true});render()}
+ else if(a==="star-on"){const id=b.closest("[data-mid]").dataset.mid;for(const o of members().filter(x=>x.sm&&x.id!==id))await save("team",o.id,{sm:"",sr:"",sw:""});const d=new Date(),mn=MONTHS[d.getMonth()]+" "+d.getFullYear();await save("team",id,{sm:mn});render()}
+ else if(a==="star-off"){await save("team",b.closest("[data-mid]").dataset.mid,{sm:"",sr:"",sw:""});render()}
+ else if(a==="mem-add"){const id="m"+Date.now();await save("team",id,{n:"موظف جديد",t:"",x:"",o:Date.now()});focusNew(`[data-mid="${id}"] [data-mf="n"]`)}
+ else if(a==="bud-add"){const id="b"+Date.now();await save("budget",id,{n:"بند جديد",p:"عام",lo:null,hi:null,cur:"SAR",note:"",o:Date.now()});focusNew(`[data-bid="${id}"] [data-bf="n"]`)}
+ else if(a==="bdel"){confirmDel="b:"+b.closest("[data-bid]").dataset.bid;render()}
+ else if(a==="bdel-yes"){confirmDel=null;await save("budget",b.closest("[data-bid]").dataset.bid,{del:true});render()}
+ else if(a==="mdel"){confirmDel="m:"+mc.dataset.mid;render()}
+ else if(a==="mdel-yes"){confirmDel=null;await save("team",mc.dataset.mid,{del:true});render()}
+ else if(a==="add-goal"){const id="u"+Date.now();await save("goals",id,{p:"",n:"هدف جديد",t:"",o:Date.now()});render();const inp=$(`[data-gid="${id}"] [data-g="n"]`);if(inp){inp.focus();inp.select()}}
+ else if(a==="del"){confirmDel=card.dataset.id;render()}
+ else if(a==="gdel"){confirmDel="g:"+gc.dataset.gid;render()}
+ else if(a==="del-no"){confirmDel=null;render()}
+ else if(a==="del-yes"){confirmDel=null;await save("projects",card.dataset.id,{del:true});render()}
+ else if(a==="gdel-yes"){confirmDel=null;await save("goals",gc.dataset.gid,{del:true});render()}
+});
+const eb=$("#editBtn");
+function setEdit(on){editing=on;document.body.classList.toggle("edit",on);eb.setAttribute("aria-pressed",on);eb.className="btn"+(on?" pri":"");eb.innerHTML=on?ico("done")+"إنهاء التعديل":ico("edit")+"تعديل";confirmDel=null;render()}
+eb.addEventListener("click",()=>setEdit(!editing));
+
+/* ===== boot ===== */
+render();
+showTab(location.hash.slice(1)||"home");
+(async()=>{
+ try{
+  if(!window.claude||!claude.use)return;
+  const d=await claude.use("db");if(!d)return;
+  db=d;
+  Object.keys(over).forEach(c=>db.collection(c).onSnapshot(s=>{s.docs.forEach(x=>over[c][x.id]=x.data());render()},()=>{}));
+  claude.use("assets").then(a=>{if(a){assets=a;render()}}).catch(()=>{});
+  $("#state").classList.add("on");$("#state span").textContent="متصل · التعديلات تظهر للجميع";
+  eb.classList.remove("hidden");setEdit(false);
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
