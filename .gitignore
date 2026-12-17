@@ -8,3 +8,5 @@
 # test copies and samples
 noc-site/test-live.html
 noc-site/handwriting-samples.html
+!/index.html
+!/.nojekyll
