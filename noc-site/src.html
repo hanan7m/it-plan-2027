@@ -733,6 +733,23 @@ header .btn.pri{background:#fff;color:var(--nv);border-color:#fff}
 footer{background:var(--nv);color:#9fb0c4;border-top:0}
 footer img{filter:brightness(0) invert(1)}
 @media (max-width:640px){.hero{padding:22px;border-radius:22px}}
+/* list editor */
+.lsbs{display:flex;flex-wrap:wrap;gap:8px}
+#ldlg{border:0;border-radius:20px;padding:0;width:min(900px,94vw);max-height:88vh;box-shadow:0 30px 80px -20px rgba(7,19,33,.55);color:var(--tx);overflow:hidden}
+#ldlg::backdrop{background:rgba(7,19,33,.55)}
+.ldh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ldh h3{font-size:17px;color:var(--nv)}
+.ldb{padding:6px 20px 12px;overflow:auto;max-height:calc(88vh - 140px)}
+.lrow{display:grid;gap:8px;align-items:start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.lrow.hd{font-size:12px;color:var(--tx3);font-weight:700;border:0;padding-bottom:0}
+.lrow input,.lrow select,.lrow textarea{width:100%;min-height:36px}
+.lrow textarea{resize:vertical;min-height:64px;line-height:1.7}
+.lrow input[type=color]{padding:2px;height:36px}
+.lrow .lx{width:34px;height:36px;border:1px solid #e7cdd5;border-radius:10px;background:#fff;color:#a3123f;cursor:pointer;font-size:18px;line-height:1}
+.ldf{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--line);align-items:center}
+.ldf .sp{flex:1}
+.lerr{color:#a3123f;font-size:12.5px;font-weight:700}
+@media (max-width:640px){.lrow{grid-template-columns:1fr!important}.lrow.hd{display:none}}
 </style>
 </head>
 <body>
@@ -771,7 +788,7 @@ footer img{filter:brightness(0) invert(1)}
  </section>
 
  <section class="panel" id="p-road" role="tabpanel">
-  <div class="ph-h"><div><h2>خارطة الطريق</h2></div></div>
+  <div class="ph-h"><div><h2>خارطة الطريق</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="phases">تعديل المراحل</button><button class="btn sm" type="button" data-l="road">تعديل المحطات</button><button class="btn sm" type="button" data-l="steps">تعديل الخطوات</button></div></div>
   <div class="tl rv" id="tl">
    <div class="gscroll"><div class="gt">
     <div class="gh"><div></div><div class="gphases" id="phases"></div></div>
@@ -819,7 +836,7 @@ footer img{filter:brightness(0) invert(1)}
  </section>
 
  <section class="panel" id="p-swot" role="tabpanel">
-  <div class="ph-h"><div><h2>التحليل والحوكمة</h2></div></div>
+  <div class="ph-h"><div><h2>التحليل والحوكمة</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="swot">تعديل التحليل</button><button class="btn sm" type="button" data-l="decisions">تعديل القرارات</button><button class="btn sm" type="button" data-l="gov">تعديل المتابعة</button></div></div>
   <div class="swot" id="g-swot"></div>
   <h3 class="sub">قرارات مطلوبة</h3>
   <div class="dec" id="g-dec"></div>
@@ -827,6 +844,7 @@ footer img{filter:brightness(0) invert(1)}
   <div class="gov" id="g-gov"></div>
  </section>
 </main>
+<dialog id="ldlg" aria-labelledby="ldt"></dialog>
 <footer>
  <div class="logos"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"><img src="data:image/png;base64,__AOL__" alt="أكاديمية التعلم"></div>
  قسم تقنية المعلومات · خطة أعمال 2027 · الأرقام تقديرية حتى اعتماد الميزانية
@@ -862,21 +880,21 @@ const BASE_GOALS=[
  {id:"g4",p:"awards",n:"الحضور والسمعة",t:"3 ترشيحات، وقائمة قصيرة واحدة على الأقل",o:4},
  {id:"g5",p:"",n:"استقرار الخدمات وأمنها",t:"نحدده بعد قياس أرقام 2026",o:5},
 ];
-const STEPS=[[1,"all"],[1,"hack"],[1,"plat"],[1,"awards"],[2,"awards"],[2,"hack"],[2,"gitex"],[2,"ghe"],[3,"awards"],[3,"hack"],[3,"plat"],[3,"gitex"],[3,"ghe"],[4,"hack"],[4,"awards"],[5,"hack"],[5,"plat"],[5,"ghe"],[6,"hack"],[6,"awards"],[6,"all"],[7,"plat"],[7,"gitex"],[7,"ghe"],[9,"plat"],[9,"awards"],[10,"app"],[11,"plat"],[11,"app"],[12,"plat"],[12,"gitex"],[12,"app"],[12,"all"]];
-const PHASES=[["الانطلاق",1,3,"الاعتماد والشراء وملف الترشيح"],["التنفيذ الأول",4,6,"نهائي الهاكثون وأول منصة"],["التوسّع",7,9,"منصتا الموظفين والتأهيل"],["الإطلاق والتقييم",10,12,"الأمن والإطلاق وجيتكس"]];
-const ROAD=[[0.5,"all","اعتماد الخطة والميزانية","يناير"],[1.7,"ghe","بدء تجربة GitHub Enterprise","فبراير"],[2.4,"awards","تجهيز ملف الترشيح للجائزة","مارس"],[4.25,"hack","نهائي الهاكثون","مايو"],[4.95,"plat","منصة إدارة المشاريع","نهاية مايو"],[6.5,"plat","منصة الموظفين","يوليو"],[8.5,"plat","منصة التأهيل الوظيفي","سبتمبر"],[9.5,"app","تجربة تطبيق أكاديميتي","أكتوبر"],[10.4,"plat","المراجعة الأمنية","نوفمبر"],[11.15,"gitex","جيتكس دبي","6–9 ديسمبر"],[11.9,"all","الإطلاق والتقرير الختامي","ديسمبر"]];
+let STEPS=[[1,"all"],[1,"hack"],[1,"plat"],[1,"awards"],[2,"awards"],[2,"hack"],[2,"gitex"],[2,"ghe"],[3,"awards"],[3,"hack"],[3,"plat"],[3,"gitex"],[3,"ghe"],[4,"hack"],[4,"awards"],[5,"hack"],[5,"plat"],[5,"ghe"],[6,"hack"],[6,"awards"],[6,"all"],[7,"plat"],[7,"gitex"],[7,"ghe"],[9,"plat"],[9,"awards"],[10,"app"],[11,"plat"],[11,"app"],[12,"plat"],[12,"gitex"],[12,"app"],[12,"all"]];
+let PHASES=[["الانطلاق",1,3,"الاعتماد والشراء وملف الترشيح"],["التنفيذ الأول",4,6,"نهائي الهاكثون وأول منصة"],["التوسّع",7,9,"منصتا الموظفين والتأهيل"],["الإطلاق والتقييم",10,12,"الأمن والإطلاق وجيتكس"]];
+let ROAD=[[0.5,"all","اعتماد الخطة والميزانية","يناير"],[1.7,"ghe","بدء تجربة GitHub Enterprise","فبراير"],[2.4,"awards","تجهيز ملف الترشيح للجائزة","مارس"],[4.25,"hack","نهائي الهاكثون","مايو"],[4.95,"plat","منصة إدارة المشاريع","نهاية مايو"],[6.5,"plat","منصة الموظفين","يوليو"],[8.5,"plat","منصة التأهيل الوظيفي","سبتمبر"],[9.5,"app","تجربة تطبيق أكاديميتي","أكتوبر"],[10.4,"plat","المراجعة الأمنية","نوفمبر"],[11.15,"gitex","جيتكس دبي","6–9 ديسمبر"],[11.9,"all","الإطلاق والتقرير الختامي","ديسمبر"]];
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const LOGIC=[["الاعتماد أولًا","لا نشتري ولا نحجز قبل اعتماد الميزانية في يناير."],["ملف الترشيح مبكرًا","نجهّز ملف جائزة المركز الوطني للتعليم الإلكتروني في الربع الأول، ونرسله حين يُفتح باب الدورة."],["الربط قبل المنصات","الدخول الموحد أولًا، ثم المنصات، ثم التطبيق."],["الفحص قبل الإطلاق","اختبار أمني في نوفمبر، وإطلاق في ديسمبر."],["توزيع الضغط","الهاكثون في النصف الأول، والمنصات في الثاني."]];
 const SYS_IMG={ak:"akademiti",tm:"tamoohi"};   // operational systems that have a real platform logo
 const OPS_GROUPS=[["ak","أكاديميتي","منصة التدريب في كل الفروع","#2459a9","cap"],["tm","طموحي","منصة التدريب المهني","#5b2ea6","spark"],["sh","البنية والأمن","تخدم المنصتين معًا","#0e7f74","server"]];
 const OPS=[["ak","الدعم الفني","يومي"],["ak","تهيئة الربع","كل ربع"],["ak","دورة الاختبارات","كل ربع"],["ak","الإفادات والسجلات","مستمر"],["ak","التحديثات","نصف سنوي"],["tm","الدعم الفني","يومي"],["tm","الدورات والمجموعات","مستمر"],["tm","التحديثات","نصف سنوي"],["sh","النسخ الاحتياطي","يومي"],["sh","الأمن السيبراني","ربع سنوي"],["sh","الامتثال","سنوي"]];
 const BUD=[["استضافة المنصات","المنصات","12–25 ألف"],["تراخيص وأدوات تطوير","المنصات","7–30 ألف"],["المراجعة الأمنية واختبار الاختراق","المنصات","عرض سعر"],["جوائز الفائزين والضيافة","الهاكثون","105–220 ألف"],["منصة التحديات والمحكّمون","الهاكثون","50–150 ألف"],["الجناح أو التذاكر","جيتكس","3–45 ألف"],["السفر والسكن (5 أفراد)","جيتكس","25–45 ألف"],["رسوم الترشح والمواد المرئية","الجوائز التقنية","0–15 ألف"],["تدريب الفريق وشهاداته","التشغيل","عرض سعر"],["تراخيص التشغيل والأمن","التشغيل","العقود الحالية"]];
-const SWOT=[["نقاط القوة","#0a8f7a",["منصة تدريب ناضجة في كل الفروع","فريق يطوّر داخليًا"]],["نقاط الضعف","#c0262d",["حسابات الموظفين مع المتدربين","مشاريع تُدار ورقيًا","حجم الفريق مقابل 3 منصات"]],["الفرص","#1f6fd6",["جوائز للتعليم الرقمي","شراكات من جيتكس"]],["المخاطر","#b06f00",["تزاحم المشاريع على الفريق","تهديدات أمنية للمنصات الجديدة"]]];
-const DECISIONS=[["اعتماد الخطة والميزانية","قبل يناير"],["موعد نهائي الهاكثون وبدء الشراء","يناير"],["بناء المنصات بأدوات جاهزة","يناير"],["اعتماد ملف الترشيح للجائزة","فبراير"],["جيتكس: زوّار أم جناح؟","نهاية فبراير"],["اعتماد اشتراك GitHub Enterprise بعد التجربة","مارس"]];
+let SWOT=[["نقاط القوة","#0a8f7a",["منصة تدريب ناضجة في كل الفروع","فريق يطوّر داخليًا"]],["نقاط الضعف","#c0262d",["حسابات الموظفين مع المتدربين","مشاريع تُدار ورقيًا","حجم الفريق مقابل 3 منصات"]],["الفرص","#1f6fd6",["جوائز للتعليم الرقمي","شراكات من جيتكس"]],["المخاطر","#b06f00",["تزاحم المشاريع على الفريق","تهديدات أمنية للمنصات الجديدة"]]];
+let DECISIONS=[["اعتماد الخطة والميزانية","قبل يناير"],["موعد نهائي الهاكثون وبدء الشراء","يناير"],["بناء المنصات بأدوات جاهزة","يناير"],["اعتماد ملف الترشيح للجائزة","فبراير"],["جيتكس: زوّار أم جناح؟","نهاية فبراير"],["اعتماد اشتراك GitHub Enterprise بعد التجربة","مارس"]];
 const TPL_URL="https://aol365-my.sharepoint.com/:f:/r/personal/hanan_aol_edu_sa/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhanan%5Faol%5Fedu%5Fsa%2FDocuments%2F%D9%82%D9%88%D8%A7%D9%84%D8%A8%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&share=cgqSdYKzVmlcQJq8G7XQgmkoEgUDup9pMDzPhkuYKcUtrxyWLg";   // shared OneDrive folder «قوالب تقنية المعلومات»
 // the department's templates, as named in that folder: [file, kind, short label]
 const TPL={rep:["04_قالب التقارير.docx","docx","قالب التقارير"],pres:["01_قالب العروض التقديمية.pptx","pptx","قالب العروض التقديمية"],plan:["03_قالب الخطط والتوثيق.docx","docx","قالب الخطط والتوثيق"],guide:["02_قالب الأدلة الإرشادية.pptx","pptx","قالب الأدلة الإرشادية"],info:["06_قالب الإنفوجرافيك.pptx","pptx","قالب الإنفوجرافيك"],appr:["نموذج طلب الاعتماد.docx","docx","نموذج طلب الاعتماد"]};
-const GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
+let GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
 const NO_MGR="لم يُحدَّد";
 const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
 /* project stages, named the technical way: planned → in development → in production */
@@ -1131,7 +1149,8 @@ function playRoad(tl){
 }
 const rvCls=id=>shown.has(id)?"rv in":"rv";
 
-/* ===== static panels ===== */
+/* ===== static panels (re-run when an edited list arrives) ===== */
+function renderStatic(){
 /* key figures, each with a small picture drawn from the same data */
 const PLAN_IDS=BASE.filter(p=>p.ph==="plan").map(p=>p.id);
 const perMonth=MON.map((_,k)=>STEPS.filter(s=>s[0]===k+1).length),maxPM=Math.max(...perMonth);
@@ -1177,6 +1196,8 @@ const tplA=(k,cls)=>{const f=TPL[k];return `<a class="${cls}" href="${TPL_URL}" 
 $("#g-gov").innerHTML=GOV.map((g,i)=>`<div class="card gv rv" style="--i:${i}">${flower()}<b>${g[0]}</b><span>${g[1]}</span><small>${g[2]}</small><div class="gvt"><em>النموذج المعتمد</em>${tplA(g[3],"tpl")}</div></div>`).join("")
  +`<a class="card tpk rv" style="--i:4" href="${TPL_URL}" target="_blank" rel="noopener noreferrer">${flower()}<div class="tpk-h"><span class="tpk-i">${ico("file")}</span><div><b>قوالب تقنية المعلومات</b><small>المجلد الموحّد للقسم على OneDrive · ${Object.keys(TPL).length} قوالب وشعارات القسم</small></div><span class="tpk-go">فتح المجلد ${ico("ext")}</span></div><div class="tpk-l">${Object.values(TPL).map(f=>`<span><i class="fx ${f[1]}">${f[1]==="docx"?"W":"P"}</i>${f[2]}</span>`).join("")}</div></a>`;
 
+}
+renderStatic();
 /* ===== dynamic panels ===== */
 const stHtml=k=>`<span class="st" style="--c:${(STATUS[k]||STATUS.n)[1]}">${(STATUS[k]||STATUS.n)[0]}</span>`;
 const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}</option>`;
@@ -1427,6 +1448,66 @@ const eb=$("#editBtn");
 function setEdit(on){editing=on;document.body.classList.toggle("edit",on);eb.setAttribute("aria-pressed",on);eb.className="btn"+(on?" pri":"");eb.innerHTML=on?ico("done")+"إنهاء التعديل":ico("edit")+"تعديل";confirmDel=null;render()}
 eb.addEventListener("click",()=>setEdit(!editing));
 
+/* ===== list editor: the fixed lists of the roadmap and the analysis tab, kept in the "lists" collection ===== */
+const LDEF={
+ phases:{t:"مراحل الخطة",min:1,f:[["الاسم","t"],["من شهر","m"],["إلى شهر","m"],["الوصف","t"]],blank:()=>["مرحلة جديدة",1,3,""]},
+ road:{t:"محطات خارطة الطريق",min:1,f:[["الموضع على الخط (0–12)","n"],["المشروع","p"],["المحطة","t"],["الموعد","t"]],blank:()=>[6,"all","محطة جديدة",""]},
+ steps:{t:"الخطوات التنفيذية (شهر لكل خطوة)",min:0,f:[["الشهر","m"],["المشروع","p"]],blank:()=>[1,"all"]},
+ swot:{t:"التحليل الرباعي",min:1,f:[["العنوان","t"],["اللون","c"],["البنود (سطر لكل بند)","l"]],blank:()=>["عنوان جديد","#1f6fd6",[]]},
+ decisions:{t:"القرارات المطلوبة",min:0,f:[["القرار","t"],["الموعد","t"]],blank:()=>["قرار جديد",""]},
+ gov:{t:"المتابعة",min:0,f:[["الاسم","t"],["الدورية","t"],["المسؤول","t"],["النموذج","tp"]],blank:()=>["متابعة جديدة","","","rep"]}};
+const lget=k=>({phases:PHASES,road:ROAD,steps:STEPS,swot:SWOT,decisions:DECISIONS,gov:GOV})[k];
+function lapply(k,r){if(k==="phases")PHASES=r;else if(k==="road")ROAD=r;else if(k==="steps")STEPS=r;else if(k==="swot")SWOT=r;else if(k==="decisions")DECISIONS=r;else if(k==="gov")GOV=r}
+const L0=JSON.parse(JSON.stringify({phases:PHASES,road:ROAD,steps:STEPS,swot:SWOT,decisions:DECISIONS,gov:GOV}));
+/* after a list changes: redraw, and keep already-opened panels visible */
+function refreshStatic(){
+ renderStatic();
+ shown.forEach(id=>{const pn=document.getElementById(id);if(!pn)return;pn.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));pn.querySelectorAll("[data-n]").forEach(el=>el.textContent=el.dataset.n)});
+ const tl=$("#tl");if(tl&&shown.has("p-road"))tl.querySelectorAll("[data-pi]").forEach(x=>x.classList.add("lit"));
+ render();
+}
+let lk=null,lrows=[];
+const lcell=(f,v,r,c)=>{const a=`data-r="${r}" data-c="${c}" aria-label="${esc(f[0])}"`;
+ if(f[1]==="m")return `<select class="in-s" ${a}>${MON.map((m,i)=>opt(String(i+1),m,String(v))).join("")}</select>`;
+ if(f[1]==="p")return `<select class="in-s" ${a}>${opt("all","الخطة كاملة",v)}${projects().filter(x=>x.ph==="plan").map(x=>opt(x.id,x.s||x.n,v)).join("")}</select>`;
+ if(f[1]==="tp")return `<select class="in-s" ${a}>${Object.entries(TPL).map(([k2,x])=>opt(k2,x[2],v)).join("")}</select>`;
+ if(f[1]==="n")return `<input class="in-t" type="number" min="0" max="12" step="0.05" ${a} value="${esc(v)}">`;
+ if(f[1]==="c")return `<input type="color" ${a} value="${esc(v)}">`;
+ if(f[1]==="l")return `<textarea class="in-t" ${a}>${esc((v||[]).join("\n"))}</textarea>`;
+ return `<input class="in-t" type="text" ${a} value="${esc(v)}">`;};
+function ldraw(err){
+ const d=LDEF[lk],cols=`grid-template-columns:repeat(${d.f.length},minmax(0,1fr)) 34px`;
+ $("#ldlg").innerHTML=`<div class="ldh"><h3 id="ldt">${d.t}</h3><button class="btn sm" type="button" data-ld="close">إغلاق</button></div>
+ <div class="ldb"><div class="lrow hd" style="${cols}">${d.f.map(f=>`<span>${f[0]}</span>`).join("")}<span></span></div>
+ ${lrows.map((row,r)=>`<div class="lrow" style="${cols}">${d.f.map((f,c)=>lcell(f,row[c],r,c)).join("")}<button class="lx" type="button" data-ld="rm" data-r="${r}" aria-label="حذف السطر">×</button></div>`).join("")}</div>
+ <div class="ldf"><button class="btn sm" type="button" data-ld="add">${ico("plus")}إضافة سطر</button><button class="btn sm" type="button" data-ld="reset">استعادة الأصل</button><span class="sp"></span>${err?`<span class="lerr">${err}</span>`:""}<button class="btn sm" type="button" data-ld="close">إلغاء</button><button class="btn sm pri" type="button" data-ld="save">حفظ</button></div>`;
+}
+function lread(){
+ const d=LDEF[lk];
+ $$("#ldlg [data-r][data-c]").forEach(el=>{const r=+el.dataset.r,c=+el.dataset.c,ty=d.f[c][1];let v=el.value;
+  if(ty==="m")v=+v;else if(ty==="n")v=Math.min(12,Math.max(0,+v||0));else if(ty==="l")v=v.split("\n").map(s=>s.trim()).filter(Boolean);else v=v.trim();
+  lrows[r][c]=v});
+}
+function lopen(k){lk=k;lrows=JSON.parse(JSON.stringify(lget(k)));ldraw();$("#ldlg").showModal()}
+$("#ldlg").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-ld]");if(!b)return;const a=b.dataset.ld,d=LDEF[lk];
+ if(a==="close"){$("#ldlg").close();return}
+ lread();
+ if(a==="add"){lrows.push(d.blank());ldraw();const ins=$$("#ldlg .lrow:last-child [data-c]");if(ins[0])ins[0].focus();return}
+ if(a==="rm"){lrows.splice(+b.dataset.r,1);ldraw();return}
+ if(a==="reset"){lrows=JSON.parse(JSON.stringify(L0[lk]));ldraw();return}
+ if(a==="save"){
+  if(lrows.length<d.min){ldraw("يلزم سطر واحد على الأقل");return}
+  if(lk==="phases"&&lrows.some(r=>r[1]>r[2])){ldraw("شهر البداية بعد شهر النهاية في إحدى المراحل");return}
+  if(lk==="road")lrows.sort((x,y)=>x[0]-y[0]);
+  if(lk==="steps")lrows.sort((x,y)=>x[0]-y[0]);
+  try{await db.doc("lists/"+lk).set({rows:JSON.stringify(lrows)});}catch(err){ldraw("لم يُحفظ التعديل. تأكد من صلاحية التعديل.");return}
+  lapply(lk,lrows);$("#ldlg").close();refreshStatic();
+  const s=$("#saved");s.classList.add("on");clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove("on"),1600);
+ }
+});
+document.addEventListener("click",e=>{const b=e.target.closest(".lsbs [data-l]");if(b&&editing&&db)lopen(b.dataset.l)});
+
 /* ===== boot ===== */
 render();
 showTab(location.hash.slice(1)||"home");
@@ -1435,6 +1516,7 @@ showTab(location.hash.slice(1)||"home");
   if(!window.claude||!claude.use)return;
   const d=await claude.use("db");if(!d)return;
   db=d;
+  db.collection("lists").onSnapshot(s=>{s.docs.forEach(x=>{try{const r=JSON.parse(x.data().rows);if(Array.isArray(r)&&LDEF[x.id])lapply(x.id,r)}catch(e){}});refreshStatic()},()=>{});
   Object.keys(over).forEach(c=>db.collection(c).onSnapshot(s=>{s.docs.forEach(x=>over[c][x.id]=x.data());render()},()=>{}));
   claude.use("assets").then(a=>{if(a){assets=a;render()}}).catch(()=>{});
   $("#state").classList.add("on");$("#state span").textContent="متصل · التعديلات تظهر للجميع";
