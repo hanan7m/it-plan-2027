@@ -796,14 +796,6 @@ footer img{filter:brightness(0) invert(1)}
   <div class="empty hidden" id="pempty">لا مشاريع تطابق التصفية <button class="btn sm" type="button" id="freset">إلغاء التصفية</button></div>
  </section>
 
- <section class="panel" id="p-eco" role="tabpanel">
-  <div class="ph-h"><div><h2>المنظومة والمبادرات</h2></div><a class="more" href="https://itdept.aol.edu.sa/" target="_blank" rel="noopener">موقع إدارة تقنية المعلومات ↗</a></div>
-  <div class="ecohero rv"><small>إدارة تقنية المعلومات — أكاديمية التعلم</small><b>نقود رحلة التحول الرقمي في أكاديمية التعلم</b><p>منظومة رقمية مترابطة تجمع التطبيقات المؤسسية، وخدمة العملاء، والذكاء الاصطناعي، والأمن السيبراني، والبيانات؛ لدعم النمو والاستدامة.</p></div>
-  <h3 class="sub">الرؤية التقنية</h3><div class="pil" id="g-pil"></div>
-  <h3 class="sub">المنظومة · من التواصل إلى التنفيذ</h3><div class="chn" id="g-chn"></div><div class="plat" id="g-plat"></div>
-  <h3 class="sub">المبادرات الاستراتيجية</h3><div class="trk" id="g-trk"></div>
-  <h3 class="sub">الخدمات الرقمية المتاحة</h3><div class="svc" id="g-svc"></div>
- </section>
 
  <section class="panel" id="p-ops" role="tabpanel">
   <div class="ph-h"><div><h2>الأنظمة التشغيلية</h2></div></div>
@@ -886,25 +878,7 @@ const TPL_URL="https://aol365-my.sharepoint.com/:f:/r/personal/hanan_aol_edu_sa/
 const TPL={rep:["04_قالب التقارير.docx","docx","قالب التقارير"],pres:["01_قالب العروض التقديمية.pptx","pptx","قالب العروض التقديمية"],plan:["03_قالب الخطط والتوثيق.docx","docx","قالب الخطط والتوثيق"],guide:["02_قالب الأدلة الإرشادية.pptx","pptx","قالب الأدلة الإرشادية"],info:["06_قالب الإنفوجرافيك.pptx","pptx","قالب الإنفوجرافيك"],appr:["نموذج طلب الاعتماد.docx","docx","نموذج طلب الاعتماد"]};
 const GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
 const NO_MGR="لم يُحدَّد";
-/* content of the department site (itdept.aol.edu.sa), shown in the ecosystem tab */
-const PILLARS=[["p_ai","الذكاء الاصطناعي","خدمات ذكية وتحليلات مساندة","#7c3aed"],["shield","الأمن السيبراني","حماية وضوابط واستمرارية","#c0262d"],["server","البنية السحابية","استضافة مرنة وقابلة للتوسع","#0e7f74"],["network","التكاملات المؤسسية","ربط الأنظمة وتوحيد الرحلات","#0086cc"],["db","حوكمة البيانات والتحليلات","جودة وموثوقية ومؤشرات قرار","#b06f00"],["spark","الأتمتة","رفع الكفاءة وتقليل العمل اليدوي","#1f6fd6"]];
-const CHANNELS=["الموقع الإلكتروني","البريد والرسائل","القنوات الاجتماعية","المكالمات","خدمة الواتساب الرسمي"];
-const PLATS=[["Emarsys","إدارة الحملات والقنوات الرقمية وتنسيق رحلة التواصل عبر الرسائل والبريد والقنوات الاجتماعية.",["Campaigns","Journeys","Email","Social"],"#c8146a"],["Smart Customer Service","منصة موحدة لإدارة المكالمات، والمساعد الصوتي الذكي، والمحادثات، والاستفسارات، وربط قنوات خدمة العملاء.",["Voice AI","Contact Center","Omnichannel","AI Assistant"],"#7c3aed"],["EMS","إدارة رحلة التسجيل كاملة: رفع المستندات، متابعة الدفعات، الترفيع، إرسال التذكيرات، ومتابعة الإجراءات الأكاديمية والمالية.",["Registration","Documents","Payments","Reminders","Progression"],"#0a8f7a"],["SAP S/4HANA","إدارة العمليات المالية والإدارية والموارد البشرية والمشتريات والمشاريع ضمن منصة مؤسسية موحدة.",["Finance","HR","Procurement","Projects"],"#1f6fd6"]];
-const TRACKS=[["التأسيس والحوكمة","TECHNOLOGY FOUNDATION","server","#0e7f74",[["البنية التحتية وتوطين البيانات","إعادة هيكلة بيئات الاستضافة ونقل الأنظمة والبيانات إلى بيئات داخل المملكة.","جارٍ التنفيذ"],["تهيئة وتوحيد البيانات","تنظيف ومطابقة ورفع جودة البيانات استعدادًا للتكامل والترحيل بين الأنظمة.","مرحلة متقدمة"],["الأتمتة وتحسين الكفاءة","تقليل الإجراءات اليدوية وتسريع الطلبات ورفع دقة التنفيذ والمتابعة.","تطوير مستمر"],["الأمن السيبراني","تعزيز حماية الهوية والبريد والأنظمة والبنية التقنية ورفع الجاهزية.","تحسين مستمر"]]],
-["التطبيقات المؤسسية","ENTERPRISE APPLICATIONS","layout","#1f6fd6",[["التحول إلى SAP","المنصة المؤسسية لإدارة العمليات المالية والإدارية والموارد البشرية والمشتريات والمشاريع.","المرحلة الأولى"],["نظام EMS","إدارة رحلة المتدرب من التسجيل ورفع المستندات إلى الدفعات والتذكيرات والترفيع والمتابعة الأكاديمية.","جارٍ التطوير والتكامل"],["منصة التعلم LMS","منصة تعلم جديدة ومرنة وقابلة للتوسع، تدعم التكاملات المؤسسية وتخدم المتدربين والمدربين، ومدعّمة بقدرات الذكاء الاصطناعي والتحليلات المتقدمة.","جارٍ التطوير"],["منصة آن للجدولة","منصة ذكية لأتمتة إعداد الجداول الأكاديمية، وإدارة القاعات والمدربين والمواعيد، وتقليل التعارضات وتحسين كفاءة توزيع الموارد.","جارٍ التطوير"],["تطوير أداة تقييم الجمعيات","أداة تقييم رقمية داخل منصة وزارة الموارد البشرية والتنمية الاجتماعية، لدعم عمليات تقييم الجمعيات واستكمال متطلبات الربط والتكامل.","قيد الاستكمال"]]],
-["خدمة العملاء والقنوات الرقمية","CUSTOMER EXPERIENCE","headset","#c8146a",[["Emarsys","إدارة الحملات والقنوات الرقمية وتوحيد رحلة التواصل عبر البريد والرسائل والقنوات الاجتماعية.","جارٍ الإعداد والتكامل"],["خدمة العملاء الذكية","منصة موحدة للمكالمات والمساعد الصوتي الذكي والمحادثات وإدارة القنوات.","جارٍ التنفيذ"],["خدمة الواتساب الرسمي","قناة رسمية مفعّلة للتواصل مع العملاء وإرسال الإشعارات والخدمات، ويجري ربطها تدريجيًا بمنظومة خدمة العملاء.","مفعّلة — والتكامل جارٍ"]]],
-["الابتكار المستقبلي","FUTURE INNOVATION","p_bulb","#d97706",[["الهوية الرقمية للطالب","بطاقة طالب رقمية تدعم Apple Wallet وGoogle Wallet، وتتيح إثبات الهوية واستقبال الإشعارات والخدمات.","ضمن مسار الابتكار"],["تطبيق أكاديمية التعلم","خدمة جوال موحدة للوصول إلى الخدمات الأكاديمية والإشعارات والهوية الرقمية.","مرحلة مستقبلية"],["منصة فكرة","إدارة الأفكار وتصنيفها ومتابعة تحويلها إلى مبادرات ومشاريع قابلة للقياس.","مرحلة مستقبلية"]]]];
-const SERVICES=["الموقع الإلكتروني","منصة طموحي","أكاديموس","خدمة الدفع","خدمة التهنئة","خدمة الواتساب الرسمي"];
-/* status wording on the department site, mapped to a colour */
-const ecoSt=s=>/مفعّلة|متاح/.test(s)?"#0a8f7a":/مستقبلية|الابتكار/.test(s)?"#8a6100":/مستمر/.test(s)?"#5b3fb3":/متقدمة|الأولى|الاستكمال/.test(s)?"#0086cc":"#1f6fd6";
-function renderEco(){
- $("#g-pil").innerHTML=PILLARS.map(([ic,n,d,c],i)=>`<div class="pl rv" style="--i:${i};--c:${c}"><span class="pli">${ico(ic)}</span><b>${n}</b><small>${d}</small></div>`).join("");
- $("#g-chn").innerHTML=CHANNELS.map(c=>`<span>${c}</span>`).join(`<i aria-hidden="true"></i>`);
- $("#g-plat").innerHTML=PLATS.map(([n,d,tags,c],i)=>`<div class="pf rv" style="--i:${i};--c:${c}"><b>${n}</b><p>${d}</p><div class="tg">${tags.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
- $("#g-trk").innerHTML=TRACKS.map(([n,en,ic,c,items],i)=>`<div class="tk rv" style="--i:${i};--c:${c}"><div class="tkh"><span class="pli">${ico(ic)}</span><div><b>${n}</b><small>${en}</small></div><span class="num tkn">${items.length}</span></div><ul>${items.map(([a,d,s])=>`<li><div><b>${a}</b><p>${d}</p></div><em style="--s:${ecoSt(s)}">${s}</em></li>`).join("")}</ul></div>`).join("");
- $("#g-svc").innerHTML=SERVICES.map(s=>`<span>${ico("check")}${s}<em>متاح</em></span>`).join("");
-}
-const TABS=[["home","الملخص والأهداف"],["eco","المنظومة والمبادرات"],["plan","المشاريع"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
+const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
 /* project stages, named the technical way: planned → in development → in production */
 const PHASE_F=[["all","كل المشاريع","grid","#0b2a6b","كل المراحل"],["plan","مخطط له","compass","#1f6fd6","خطة ٢٠٢٧"],["cur","قيد التطوير","code","#d97706","يُبنى الآن"],["done","في الإنتاج","rocket","#0a8f7a","يعمل ومُسلَّم"]];
 /* budget: amounts are in thousands; each amount carries its own currency (no conversion is made) */
@@ -1328,7 +1302,6 @@ function render(){
  $("#fs").innerHTML=[["all","الكل"]].concat(Object.keys(STATUS).filter(k=>used.includes(k)).map(k=>[k,STATUS[k][0]])).map(([k,l])=>`<button class="chip ${k===fS?"on":""}" type="button" data-k="${k}" aria-pressed="${k===fS}">${k!=="all"?`<span class="d" style="background:${STATUS[k][1]}"></span>`:""}${l}${k!=="all"?cnt(p=>p.st===k):""}</button>`).join("");
  $("#fm").innerHTML=[["all","الكل"]].concat(fms).map(([k,l])=>`<button class="chip pp ${k===fM?"on":""}" type="button" data-k="${esc(k)}" aria-pressed="${k===fM}">${k==="none"?`<i class="mini none">؟</i>`:k!=="all"?roleIco(memberRole(k),"ri sm"):""}${esc(l)}${k!=="all"?cnt(p=>k==="none"?!p.who.length:p.who.includes(k)):""}</button>`).join("");
  statBudget(P);
- renderEco();
  {const PL=P.filter(p=>p.ph==="plan"),ks=[...new Set(PL.map(p=>p.st))];
   $("#sfP").innerHTML=ks.map(k=>`<span class="sfi"><i style="background:${(STATUS[k]||STATUS.n)[1]}"></i><span class="num">${PL.filter(p=>p.st===k).length}</span> ${(STATUS[k]||STATUS.n)[0]}</span>`).join("")}
  applyFilters();
