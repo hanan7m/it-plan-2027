@@ -1,0 +1,80 @@
+/* ===== Tech motion layer (IT department) =====
+   Kept apart from src.html; build.cjs injects it before </head>.
+   Theme: the department as a network. Systems boot, data packets travel between
+   platforms, panels arrive with a scan, sections connect with circuit traces. */
+@property --mx-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--mx-cyan:#5fd4ff;--mx-ease:cubic-bezier(.2,.8,.2,1);--mx-ease-in:cubic-bezier(.6,0,.8,.2)}
+
+/* --- 1. boot screen: shown once per visit, skippable, never on reduced motion --- */
+.mx-boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 40%,#12305a,#071321 70%);color:#cfe3f3;cursor:pointer;
+ transition:clip-path .55s var(--mx-ease-in),opacity .55s;clip-path:circle(150% at 50% 45%)}
+.mx-boot.out{clip-path:circle(0% at 50% 45%);opacity:.6;pointer-events:none}
+.mx-boot .bx{display:grid;justify-items:center;gap:18px;width:min(360px,80vw)}
+.mx-boot svg.circ{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.mx-boot svg.circ path{fill:none;stroke:#2f6f9f;stroke-width:1.2;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:mxdraw 1.1s var(--mx-ease) forwards;animation-delay:var(--d)}
+.mx-boot svg.circ circle{fill:var(--mx-cyan);opacity:0;animation:mxpop .3s forwards;animation-delay:var(--d)}
+.mx-boot img{height:58px;width:auto;filter:brightness(0) invert(1) drop-shadow(0 0 18px #5fd4ff66);animation:mxlogo .7s var(--mx-ease) both}
+.mx-boot .mx-bar{width:100%;height:3px;border-radius:3px;background:#ffffff1a;overflow:hidden}
+.mx-boot .mx-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1f6fd6,var(--mx-cyan));transform:scaleX(0);transform-origin:right;animation:mxload 1.15s var(--mx-ease) .15s forwards}
+.mx-boot ul{list-style:none;display:flex;gap:14px;font-size:12px;color:#8fb2d4;min-height:20px}
+.mx-boot li{opacity:0;animation:mxpop .25s forwards;animation-delay:var(--d)}
+.mx-boot li b{color:#3ddc97;margin-inline-start:4px}
+.mx-boot .skip{position:absolute;bottom:22px;font-size:11px;color:#6d86a3}
+@keyframes mxdraw{to{stroke-dashoffset:0}}
+@keyframes mxpop{to{opacity:1}}
+@keyframes mxlogo{from{opacity:0;transform:scale(.85);filter:brightness(0) invert(1) blur(6px)}}
+@keyframes mxload{to{transform:none}}
+
+/* --- 2. hero network: nodes, links and travelling data packets behind the dark hero --- */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero>canvas.mx-net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.hero>canvas.mx-net.on{opacity:1}
+
+/* --- 3. tabs: one indicator slides between tabs like a packet on a rail --- */
+.tabs{position:relative}
+.tabs.mx-rail .tab[aria-selected=true]::after{opacity:0}
+.mx-ind{position:absolute;bottom:0;left:0;right:auto;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#1f6fd6,var(--mx-cyan));box-shadow:0 0 12px #5fd4ff99;pointer-events:none;
+ transition:transform .45s var(--mx-ease),width .45s var(--mx-ease)}
+.mx-ind::after{content:"";position:absolute;top:-2px;left:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--mx-cyan);opacity:0}
+.mx-ind.move::after{animation:mxpacket .45s var(--mx-ease)}
+@keyframes mxpacket{0%{opacity:1;left:100%}100%{opacity:0;left:0}}
+
+/* --- 4. scroll progress: a data-transfer line under the header --- */
+.mx-prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(270deg,#1f6fd6,var(--mx-cyan) 70%,#fff);transform-origin:right;transform:scaleX(var(--p,0));box-shadow:0 0 8px #5fd4ff88}
+
+/* --- 5. panel change: a scan beam sweeps down and the content arrives in order --- */
+main{position:relative}
+.mx-scan{position:fixed;inset-inline:0;top:0;height:120px;z-index:15;pointer-events:none;opacity:0;
+ background:linear-gradient(180deg,transparent,#5fd4ff1c 70%,#5fd4ff 99%,transparent);}
+.mx-scan.go{animation:mxscan .7s var(--mx-ease) forwards}
+@keyframes mxscan{0%{opacity:1;transform:translateY(0)}85%{opacity:.9}100%{opacity:0;transform:translateY(100vh)}}
+.panel.mx-in>*{animation:mxrise .6s var(--mx-ease) both;animation-delay:calc(var(--mxi,0)*70ms)}
+@keyframes mxrise{from{opacity:0;transform:translateY(14px);filter:blur(3px)}}
+
+/* --- 6. section titles: a circuit trace runs out from each heading and ends in a node --- */
+.ph-h h2{position:relative;display:inline-flex;align-items:center;gap:12px}
+.ph-h h2::after{content:"";height:2px;width:0;border-radius:2px;background:linear-gradient(270deg,var(--bl),transparent);transition:width .9s var(--mx-ease) .15s}
+.ph-h h2::before{content:"";position:absolute;inset-inline-start:calc(100% + 2px);top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--bl);box-shadow:0 0 0 4px #1f6fd622;opacity:0;transform:scale(0);transition:opacity .3s,transform .3s var(--mx-ease)}
+.ph-h.mx-on h2::after{width:clamp(40px,12vw,140px)}
+.ph-h.mx-on h2::before{inset-inline-start:calc(100% + clamp(40px,12vw,140px) + 10px);opacity:1;transform:none;transition-delay:.95s}
+
+/* --- 7. cards: on hover a light runs round the border, like a signal on a circuit --- */
+.gl,.card{position:relative}
+.gl::before,.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+ background:conic-gradient(from var(--mx-ang),transparent 0 70%,var(--c,var(--gc,#1f6fd6)) 85%,var(--mx-cyan) 92%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.gl:hover::before,.card:hover::before{opacity:1;animation:mxorbit 1.8s linear infinite}
+@keyframes mxorbit{to{--mx-ang:360deg}}
+
+/* --- 8. live status dots pulse like a heartbeat monitor --- */
+.state.on i{position:relative}
+.state.on i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:mxbeat 1.6s ease-out infinite}
+@keyframes mxbeat{to{transform:scale(2.6);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+ .mx-boot,.mx-scan,.hero>canvas.mx-net,.mx-ind::after{display:none!important}
+ .panel.mx-in>*{animation:none}
+ .ph-h h2::after{transition:none}
+}
+@media print{.mx-boot,.mx-scan,.mx-prog,.mx-ind,.hero>canvas.mx-net{display:none!important}.panel.mx-in>*{animation:none}}

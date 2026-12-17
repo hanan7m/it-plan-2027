@@ -13,5 +13,11 @@ const html = fs.readFileSync(path.join(here, "src.html"), "utf8")
   .replaceAll("__TAMO__", fs.readFileSync(path.join(here, "assets/tamoohi.png")).toString("base64"))
   .replaceAll("__AAN__", fs.readFileSync(path.join(here, "assets/aan-logo.svg")).toString("base64"))
   .replaceAll("__TAMK__", fs.readFileSync(path.join(here, "assets/tamkeen-icon.svg")).toString("base64"));
-fs.writeFileSync(path.join(here, "index.html"), html);
+// tech motion layer, kept in its own files: styles before </head>, script before </body>
+const opt = p => fs.existsSync(path.join(assets, p)) ? fs.readFileSync(path.join(assets, p), "utf8") : "";
+const mcss = opt("motion.css"), mjs = opt("motion.js");
+const out = html
+  .replace("</head>", () => (mcss ? "<style>" + mcss + "</style>\n" : "") + "</head>")
+  .replace(/<\/body>(?![\s\S]*<\/body>)/, () => (mjs ? "<script>" + mjs.replace(/<\/script/gi, "<\\/script") + "</script>\n" : "") + "</body>");
+fs.writeFileSync(path.resolve(here, process.env.OUT || "index.html"), out);
 console.log("index.html", html.length);

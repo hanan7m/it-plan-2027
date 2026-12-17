@@ -750,6 +750,12 @@ footer img{filter:brightness(0) invert(1)}
 .ldf .sp{flex:1}
 .lerr{color:#a3123f;font-size:12.5px;font-weight:700}
 @media (max-width:640px){.lrow{grid-template-columns:1fr!important}.lrow.hd{display:none}}
+/* editable headings */
+body.edit [data-tk]{outline:1.5px dashed #2f6f9f88;outline-offset:5px;border-radius:6px;cursor:text}
+body.edit [data-tk]:hover{background:#eaf2f8}
+body.edit [data-tk]:focus{outline:2px solid var(--bl);background:#eaf2f8}
+body.edit .ph-h h2[data-tk]{display:block}
+body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:none}
 </style>
 </head>
 <body>
@@ -779,16 +785,16 @@ footer img{filter:brightness(0) invert(1)}
    <div class="stats" id="stats"></div>
   </div>
   <div id="eom-h"></div>
-  <div class="ph-h"><div><h2>مشاريع الخطة</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
+  <div class="ph-h"><div><h2 data-tk="home-plan">مشاريع الخطة</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
   <div class="glance" id="glance"></div>
-  <div class="ph-h" style="margin-top:34px"><div><h2>في الإنتاج</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
+  <div class="ph-h" style="margin-top:34px"><div><h2 data-tk="home-done">في الإنتاج</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
   <div class="glance live" id="glance2"></div>
-  <div class="ph-h" style="margin-top:34px"><div><h2>الأهداف</h2></div><button class="btn sm ed" type="button" data-act="add-goal">+ إضافة هدف</button></div>
+  <div class="ph-h" style="margin-top:34px"><div><h2 data-tk="home-goals">الأهداف</h2></div><button class="btn sm ed" type="button" data-act="add-goal">+ إضافة هدف</button></div>
   <div class="goals" id="g-goals"></div>
  </section>
 
  <section class="panel" id="p-road" role="tabpanel">
-  <div class="ph-h"><div><h2>خارطة الطريق</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="phases">تعديل المراحل</button><button class="btn sm" type="button" data-l="road">تعديل المحطات</button><button class="btn sm" type="button" data-l="steps">تعديل الخطوات</button></div></div>
+  <div class="ph-h"><div><h2 data-tk="road">خارطة الطريق</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="phases">تعديل المراحل</button><button class="btn sm" type="button" data-l="road">تعديل المحطات</button><button class="btn sm" type="button" data-l="steps">تعديل الخطوات</button></div></div>
   <div class="tl rv" id="tl">
    <div class="gscroll"><div class="gt">
     <div class="gh"><div></div><div class="gphases" id="phases"></div></div>
@@ -800,27 +806,27 @@ footer img{filter:brightness(0) invert(1)}
  </section>
 
  <section class="panel" id="p-plan" role="tabpanel">
-  <div class="ph-h"><div><h2>المشاريع</h2></div></div>
+  <div class="ph-h"><div><h2 data-tk="plan">المشاريع</h2></div></div>
   <div class="fbar rv" role="group" aria-label="تصفية المشاريع">
    <div class="stg" id="fp" aria-label="مرحلة المشروع"></div>
    <label class="fsearch"><span id="fqi"></span><input id="fq" type="search" placeholder="ابحث باسم المشروع أو وصفه" aria-label="ابحث في المشاريع"></label>
    <div class="frow"><span class="flabel">الحالة</span><div class="fg" id="fs"></div></div>
    <div class="frow"><span class="flabel">الفريق</span><div class="fg" id="fm"></div></div>
   </div>
-  <div class="psec" data-ph="plan"><h3 class="sub">مخطط له · خطة ٢٠٢٧</h3><div class="grid" id="g-plan"></div></div>
-  <div class="psec" data-ph="cur"><h3 class="sub">قيد التطوير</h3><div class="grid" id="g-now"></div></div>
-  <div class="psec" data-ph="done"><h3 class="sub">في الإنتاج</h3><div class="grid" id="g-past"></div></div>
+  <div class="psec" data-ph="plan"><h3 data-tk="plan-plan" class="sub">مخطط له · خطة ٢٠٢٧</h3><div class="grid" id="g-plan"></div></div>
+  <div class="psec" data-ph="cur"><h3 data-tk="plan-cur" class="sub">قيد التطوير</h3><div class="grid" id="g-now"></div></div>
+  <div class="psec" data-ph="done"><h3 data-tk="plan-done" class="sub">في الإنتاج</h3><div class="grid" id="g-past"></div></div>
   <div class="empty hidden" id="pempty">لا مشاريع تطابق التصفية <button class="btn sm" type="button" id="freset">إلغاء التصفية</button></div>
  </section>
 
 
  <section class="panel" id="p-ops" role="tabpanel">
-  <div class="ph-h"><div><h2>الأنظمة التشغيلية</h2></div></div>
+  <div class="ph-h"><div><h2 data-tk="ops">الأنظمة التشغيلية</h2></div></div>
   <div class="opsg" id="g-ops"></div>
  </section>
 
  <section class="panel" id="p-budget" role="tabpanel">
-  <div class="ph-h"><div><h2>الميزانية</h2></div></div>
+  <div class="ph-h"><div><h2 data-tk="budget">الميزانية</h2></div></div>
   <div class="bud">
    <div class="card rv"><div class="bh">نطاق كل مشروع <small>بالآلاف</small></div><div id="g-bars"></div></div>
    <div class="card rv" style="--i:1"><div class="bh">البنود <small>بالآلاف</small></div><div id="g-bud"></div></div>
@@ -829,18 +835,18 @@ footer img{filter:brightness(0) invert(1)}
 
 
  <section class="panel" id="p-mgr" role="tabpanel">
-  <div class="ph-h"><div><h2>الفريق</h2></div></div>
+  <div class="ph-h"><div><h2 data-tk="mgr">الفريق</h2></div></div>
   <div class="tstat" id="tstat"></div>
   <div id="eom"></div>
   <div class="mgr" id="g-mgr"></div>
  </section>
 
  <section class="panel" id="p-swot" role="tabpanel">
-  <div class="ph-h"><div><h2>التحليل والحوكمة</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="swot">تعديل التحليل</button><button class="btn sm" type="button" data-l="decisions">تعديل القرارات</button><button class="btn sm" type="button" data-l="gov">تعديل المتابعة</button></div></div>
+  <div class="ph-h"><div><h2 data-tk="swot">التحليل والحوكمة</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="swot">تعديل التحليل</button><button class="btn sm" type="button" data-l="decisions">تعديل القرارات</button><button class="btn sm" type="button" data-l="gov">تعديل المتابعة</button></div></div>
   <div class="swot" id="g-swot"></div>
-  <h3 class="sub">قرارات مطلوبة</h3>
+  <h3 data-tk="swot-dec" class="sub">قرارات مطلوبة</h3>
   <div class="dec" id="g-dec"></div>
-  <h3 class="sub">المتابعة</h3>
+  <h3 data-tk="swot-gov" class="sub">المتابعة</h3>
   <div class="gov" id="g-gov"></div>
  </section>
 </main>
@@ -1445,7 +1451,7 @@ document.addEventListener("click",async e=>{
  else if(a==="gdel-yes"){confirmDel=null;await save("goals",gc.dataset.gid,{del:true});render()}
 });
 const eb=$("#editBtn");
-function setEdit(on){editing=on;document.body.classList.toggle("edit",on);eb.setAttribute("aria-pressed",on);eb.className="btn"+(on?" pri":"");eb.innerHTML=on?ico("done")+"إنهاء التعديل":ico("edit")+"تعديل";confirmDel=null;render()}
+function setEdit(on){editing=on;document.body.classList.toggle("edit",on);eb.setAttribute("aria-pressed",on);eb.className="btn"+(on?" pri":"");eb.innerHTML=on?ico("done")+"إنهاء التعديل":ico("edit")+"تعديل";confirmDel=null;titlesEditable(on);render()}
 eb.addEventListener("click",()=>setEdit(!editing));
 
 /* ===== list editor: the fixed lists of the roadmap and the analysis tab, kept in the "lists" collection ===== */
@@ -1508,6 +1514,22 @@ $("#ldlg").addEventListener("click",async e=>{
 });
 document.addEventListener("click",e=>{const b=e.target.closest(".lsbs [data-l]");if(b&&editing&&db)lopen(b.dataset.l)});
 
+/* ===== editable headings: typed in place in edit mode, kept as one doc lists/titles ===== */
+let TT={};const TT0={};
+$$("[data-tk]").forEach(el=>TT0[el.dataset.tk]=el.textContent);
+function applyTitles(){$$("[data-tk]").forEach(el=>{if(document.activeElement!==el)el.textContent=TT[el.dataset.tk]||TT0[el.dataset.tk]})}
+function titlesEditable(on){$$("[data-tk]").forEach(el=>{if(on){el.contentEditable="true";el.spellcheck=false;el.title="اضغط لتعديل العنوان"}else{el.removeAttribute("contenteditable");el.removeAttribute("title")}})}
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest("[data-tk]");if(!el||!editing)return;
+ if(e.key==="Enter"){e.preventDefault();saveTitle(el);el.blur()}else if(e.key==="Escape"){el.textContent=TT[el.dataset.tk]||TT0[el.dataset.tk];el.blur()}});
+document.addEventListener("focusout",e=>{const el=e.target.closest&&e.target.closest("[data-tk]");if(el)saveTitle(el)});
+async function saveTitle(el){if(!editing||!db)return;
+ const k=el.dataset.tk,v=el.textContent.replace(/\s+/g," ").trim(),cur=TT[k]||TT0[k];
+ if(!v){el.textContent=cur;return}el.textContent=v;if(v===cur)return;
+ const nt={...TT};if(v===TT0[k])delete nt[k];else nt[k]=v;
+ try{await db.doc("lists/titles").set({rows:JSON.stringify(nt)});TT=nt;const s=$("#saved");s.classList.add("on");clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove("on"),1600)}
+ catch(err){el.textContent=cur;alertBox("لم يُحفظ التعديل. تأكد من صلاحية التعديل ثم أعد المحاولة.")}}
+document.addEventListener("paste",e=>{const el=e.target.closest&&e.target.closest("[data-tk]");if(!el||!editing)return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))});
+
 /* ===== boot ===== */
 render();
 showTab(location.hash.slice(1)||"home");
@@ -1516,7 +1538,7 @@ showTab(location.hash.slice(1)||"home");
   if(!window.claude||!claude.use)return;
   const d=await claude.use("db");if(!d)return;
   db=d;
-  db.collection("lists").onSnapshot(s=>{s.docs.forEach(x=>{try{const r=JSON.parse(x.data().rows);if(Array.isArray(r)&&LDEF[x.id])lapply(x.id,r)}catch(e){}});refreshStatic()},()=>{});
+  db.collection("lists").onSnapshot(s=>{s.docs.forEach(x=>{try{const r=JSON.parse(x.data().rows);if(x.id==="titles"){if(r&&typeof r==="object"&&!Array.isArray(r))TT=r}else if(Array.isArray(r)&&LDEF[x.id])lapply(x.id,r)}catch(e){}});refreshStatic();applyTitles()},()=>{});
   Object.keys(over).forEach(c=>db.collection(c).onSnapshot(s=>{s.docs.forEach(x=>over[c][x.id]=x.data());render()},()=>{}));
   claude.use("assets").then(a=>{if(a){assets=a;render()}}).catch(()=>{});
   $("#state").classList.add("on");$("#state span").textContent="متصل · التعديلات تظهر للجميع";
