@@ -28,8 +28,7 @@
         `<circle cx="${x}" cy="${y}" r="4" style="--d:${700 + i * 60}ms"/>`).join("")}</svg>
        <div class="bx">${logo ? `<img src="${logo.src}" alt="">` : ""}
         <div class="mx-bar"><i></i></div>
-        <ul>${["أكاديميتي", "طموحي", "الشبكة", "الأمن"].map((t, i) =>
-          `<li style="--d:${350 + i * 220}ms">${t}<b>✓</b></li>`).join("")}</ul></div>
+       </div>
        <span class="skip">اضغط للتخطي</span>`;
     document.body.appendChild(el);
     let done = false;

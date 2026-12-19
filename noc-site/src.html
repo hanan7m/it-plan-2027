@@ -436,7 +436,7 @@ body.edit .bi{display:block;padding:12px 0}
 .opc li .in-t{flex:1;min-width:0}.opc li .in-t.fq{flex:0 0 92px}
 /* project documents */
 .docs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-body:not(.edit) .docs.empty-ro{display:none}
+body:not(.edit) .docs.empty-ro,body:not(.edit) .about.empty-ro{display:none}
 .dh{display:block;color:var(--tx3);font-size:11px;margin-bottom:4px}
 .docs ul{list-style:none;display:grid;gap:4px}
 .docs li{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
@@ -703,7 +703,48 @@ header .btn.pri{background:#fff;color:var(--nv);border-color:#fff}
 .tab{color:#a9b6c6}.tab:hover,.tab[aria-selected=true]{color:#fff}
 .tab[aria-selected=true]::after{background:#6fa8d6}
 .filters{border-top-color:#ffffff12}.flabel{color:#9fb0c4}
-.banner{background:#2f6f9f}
+/* save confirmation: a small floating notice instead of the edit-mode banner */
+.saved{position:fixed;inset-inline-start:50%;bottom:22px;transform:translate(50%,12px);z-index:90;background:#0f2a1f;color:#bff0da;font-size:13px;font-weight:700;padding:9px 18px;border-radius:99px;box-shadow:0 8px 24px #0003;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}
+.saved.on{opacity:1;transform:translate(50%,0)}
+@media (prefers-reduced-motion:reduce){.saved{transition:none}}
+/* edit mode: what can change looks like a field, what can't says where it changes */
+body.edit .card .in-t,body.edit .card .in-s{border:1.5px solid #9cc0de;background:#fff}
+body.edit .card .in-t:focus,body.edit .card .in-s:focus{border-color:var(--bl);box-shadow:0 0 0 3px #2f6f9f26;outline:0}
+/* logo upload control */
+.lgb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 14px}
+.lgb small{font-size:11px;color:var(--tx3)}
+.oh .lgb{margin:6px 0 0}
+.logo.img.up{padding:4px;background:#fff}
+/* project cards: steadier header, softer sections */
+.ctop .pico,.ctop .logo.img{width:52px;height:52px;border-radius:15px}
+.ctop .pico svg{width:26px;height:26px}
+.ctop h3.ro{flex:1;min-width:0}
+.card .meta b{font-size:14px;color:var(--nv)}
+.card .meta b .none,.card .meta .none{color:#a3adc2;font-weight:500}
+.card .ppl{gap:8px}
+.card .pp2{padding:4px 14px 4px 5px;background:#fff;box-shadow:0 1px 0 #0b2a6b0d}
+.card .pp2 small{margin-top:1px}
+.card .docs ul{gap:6px}
+.card .docs li{background:#f6f8fc;border-radius:9px;padding:6px 10px}
+/* budget tab: project rows with their mark, clearer figures and items */
+.br{grid-template-columns:minmax(120px,170px) minmax(0,1fr) auto;padding:11px 12px;border-radius:12px;transition:background .2s}
+.br:hover{background:#f6f8fc}
+.br .bn{display:flex;align-items:center;gap:9px;min-width:0;font-weight:700;color:var(--nv)}
+.br .bn>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pico.xs{width:28px;height:28px;border-radius:9px}.pico.xs svg{width:15px;height:15px}
+.logo.img.xs{width:28px;height:28px;border-radius:9px;padding:2px}
+.bt{height:12px;border-radius:99px}.bt i{border-radius:99px}
+.bv{font-weight:700;color:var(--nv);font-size:13px;white-space:nowrap;min-width:84px}
+.bi{padding:11px 12px;border-radius:12px;border-bottom:0;background:#f8fafd;margin-bottom:6px}
+.bi b{font-size:14px}
+body.edit .br{grid-template-columns:minmax(120px,170px) minmax(0,1fr)}
+@media (max-width:560px){.br{grid-template-columns:minmax(0,1fr) auto}.br .bt{grid-column:1/-1;order:3}body.edit .br{grid-template-columns:1fr}}
+.meta .bed{flex-wrap:wrap;margin-top:4px}.meta .bed .in-t.n{width:72px;flex:1 1 60px}.meta .bed .cur{flex:1 1 90px}
+/* project roles */
+.prl{display:inline-block;font-size:11px;font-weight:700;color:var(--rl);background:color-mix(in srgb,var(--rl) 10%,#fff);border:1px solid color-mix(in srgb,var(--rl) 25%,#fff);border-radius:99px;padding:1px 8px;margin-top:2px;line-height:1.5}
+.pp2 .prl{display:inline-block}
+.pch .rsel{height:28px;min-height:0;padding:0 8px;font-size:12px;font-weight:700;border-radius:99px;width:auto;margin-inline-start:4px}
+.who.ed .pch{padding-block:3px}
 /* buttons */
 .btn{border-radius:12px;border-color:var(--nv);color:var(--nv)}
 .btn.pri{background:var(--nv)}.btn.pri:hover{background:var(--nv3)}
@@ -762,7 +803,7 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
 <div class="bgfx" aria-hidden="true"></div>
 
 <header>
- <div class="banner">وضع التعديل: كل تغيير يُحفظ مباشرة ويظهر للجميع <span class="saved" id="saved">تم الحفظ</span></div>
+ <span class="saved" id="saved" role="status" aria-live="polite">تم الحفظ</span>
  <div class="bar">
   <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"></div>
   <div class="tools">
@@ -1005,20 +1046,22 @@ const years=n=>n===1?"سنة واحدة":n===2?"سنتان":n>=3&&n<=10?n+" سن
 const expText=x=>{x=String(x??"").trim();if(!x)return "";return /^\d+(\.\d+)?$/.test(x)?"خبرة "+years(Math.round(+x)):x};
 const idOfName=n=>{const m=BASE_TEAM.find(x=>x.n===n)||BASE_TEAM.find(x=>x.n.split(" ")[0]===n);return m?m.id:n};
 const whoOf=x=>(Array.isArray(x.who)?x.who:(x.mgr?[idOfName(x.mgr)]:[])).filter(id=>memberName(id));
-const projects=()=>merged(BASE,"projects",{ph:"cur",st:"cur",s:"",n:""}).map(p=>({...p,who:whoOf(p),docs:Array.isArray(p.docs)?p.docs:[]}));
+const projects=()=>merged(BASE,"projects",{ph:"cur",st:"cur",s:"",n:""}).map(p=>({...p,who:whoOf(p),docs:Array.isArray(p.docs)?p.docs:[],roles:p.roles&&typeof p.roles==="object"&&!Array.isArray(p.roles)?p.roles:{}}));
 const goals=()=>merged(BASE_GOALS,"goals",{p:"",n:"",t:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
 /* operational systems: the three base groups with their recurring tasks; more can be added */
 const BASE_SYS=OPS_GROUPS.map((g,i)=>({id:g[0],n:g[1],d:g[2],c:g[3],ic:g[4],o:i,tasks:OPS.filter(o=>o[0]===g[0]).map(o=>({n:o[1],f:o[2]})),who:[]}));
-const systems=()=>merged(BASE_SYS,"systems",{n:"",d:"",c:"#0b2a6b",ic:"server",o:0,tasks:[],who:[]}).map(s=>({...s,who:whoOf(s),tasks:Array.isArray(s.tasks)?s.tasks:[]})).sort((a,b)=>(a.o||0)-(b.o||0));
+const systems=()=>merged(BASE_SYS,"systems",{n:"",d:"",c:"#0b2a6b",ic:"server",o:0,tasks:[],who:[]}).map(s=>({...s,who:whoOf(s),tasks:Array.isArray(s.tasks)?s.tasks:[],roles:s.roles&&typeof s.roles==="object"&&!Array.isArray(s.roles)?s.roles:{}})).sort((a,b)=>(a.o||0)-(b.o||0));
 // an icon that says what each project is; projects with their own logo keep the logo
 const PICON={plat:"p_layers",hack:"p_bulb",awards:"p_trophy",gitex:"p_globe",app:"p_phone",ghe:"p_git",maint:"p_wrench"};
-const picon=(p,cls="pico")=>IMG[p.id]?logo(p.id).replace('class="logo img',`class="logo img ${cls.replace("pico","").trim()}`):`<span class="${cls}" style="--pc:${p.c||pc(p.id)}" aria-hidden="true">${ico(PICON[p.id]||(p.ph==="done"?"rocket":p.ph==="cur"?"code":"p_folder"))}</span>`;
+/* an uploaded logo is kept as a small image data URL; only plain png/jpeg/webp data is ever rendered */
+const safeImg=v=>typeof v==="string"&&v.length<300000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";
+const picon=(p,cls="pico")=>safeImg(p.logo)?`<span class="logo img up ${cls.replace("pico","").trim()}"><img src="${safeImg(p.logo)}" alt=""></span>`:IMG[p.id]?logo(p.id).replace('class="logo img',`class="logo img ${cls.replace("pico","").trim()}`):`<span class="${cls}" style="--pc:${p.c||pc(p.id)}" aria-hidden="true">${ico(PICON[p.id]||(p.ph==="done"?"rocket":p.ph==="cur"?"code":"p_folder"))}</span>`;
 const pc=id=>(BASE.find(p=>p.id===id)||{c:"#0b2a6b"}).c||"#0b2a6b";
 
 /* ===== saving ===== */
 let savedT;
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const KEYS={projects:["ph","s","n","st","who","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
+const KEYS={projects:["ph","s","n","st","who","roles","logo","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","roles","logo","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
 const budItems=()=>merged(BASE_BUD,"budget",{n:"",p:"",lo:null,hi:null,cur:"SAR",note:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
 const LIST={projects,goals,team:members,systems,budget:budItems};
 /* money helpers */
@@ -1211,8 +1254,14 @@ let confirmDel=null, docOpen=null;
 /* people on a project or system: names when reading; removable chips plus an "add" list when editing */
 // a person chip: role icon when the title is set, otherwise the first letter of the name
 const pav=id=>{const r=memberRole(id),n=memberName(id)||"؟";return r?`<i class="pav" style="--rc:${r[2]}" title="${esc(r[0])}">${ico(r[1])}</i>`:`<i class="pav ini">${esc(n.trim().charAt(0))}</i>`};
-const whoRo=list=>list.length?`<div class="ppl ro">${list.map(id=>`<span class="pp2">${pav(id)}<span>${esc(memberName(id))}${memberRole(id)?`<small>${esc(memberRole(id)[0])}</small>`:""}</span></span>`).join("")}</div>`:`<b class="ro none">${NO_MGR}</b>`;
-const whoEd=list=>`<div class="who ed">${list.map(id=>`<span class="pch">${pav(id)}${esc(memberName(id))}<button type="button" data-act="who-rm" data-m="${esc(id)}" aria-label="إزالة ${esc(memberName(id))}">×</button></span>`).join("")}${members().some(m=>!list.includes(m.id))?`<select class="in-s add" data-who="1" aria-label="إضافة موظف">${opt("","+ إضافة موظف","")}${members().filter(m=>!list.includes(m.id)).map(m=>opt(m.id,m.n,"")).join("")}</select>`:""}</div>`;
+/* a person's role inside one project: lead (the first person by default), operations, support or server */
+const PROLE={lead:["إدارة المشروع","#0b2a6b"],ops:["تشغيل","#0f7b5f"],sup:["دعم","#2f6f9f"],srv:["الخادم والبنية","#7a4bc2"]};
+const projRole=(roles,list,id)=>!roles?"":(id in roles)?(PROLE[roles[id]]?roles[id]:""):(list.indexOf(id)===0&&!Object.values(roles).includes("lead")?"lead":"");
+const byRole=(list,roles)=>roles?[...list].sort((a,b)=>(projRole(roles,list,a)==="lead"?0:1)-(projRole(roles,list,b)==="lead"?0:1)):list;
+const roleTag=k=>k?`<span class="prl" style="--rl:${PROLE[k][1]}">${PROLE[k][0]}</span>`:"";
+const whoRo=(list,roles)=>list.length?`<div class="ppl ro">${byRole(list,roles).map(id=>{const k=projRole(roles,list,id),job=memberRole(id);return `<span class="pp2"${job?` title="${esc(job[0])}"`:""}>${pav(id)}<span>${esc(memberName(id))}${roles?(k?`<small>${roleTag(k)}</small>`:""):(job?`<small>${esc(job[0])}</small>`:"")}</span></span>`}).join("")}</div>`:`<b class="ro none">${NO_MGR}</b>`;
+const roleSel=(roles,list,id)=>roles?`<select class="in-s rsel" data-prole="${esc(id)}" aria-label="دور ${esc(memberName(id))} في المشروع">${opt("","حدد الدور",projRole(roles,list,id))}${Object.entries(PROLE).map(([k,v])=>opt(k,v[0],projRole(roles,list,id))).join("")}</select>`:"";
+const whoEd=(list,roles)=>`<div class="who ed">${list.map(id=>`<span class="pch">${pav(id)}${esc(memberName(id))}${roleSel(roles,list,id)}<button type="button" data-act="who-rm" data-m="${esc(id)}" aria-label="إزالة ${esc(memberName(id))}">×</button></span>`).join("")}${members().some(m=>!list.includes(m.id))?`<select class="in-s add" data-who="1" aria-label="إضافة موظف">${opt("","+ إضافة موظف","")}${members().filter(m=>!list.includes(m.id)).map(m=>opt(m.id,m.n,"")).join("")}</select>`:""}</div>`;
 const docHref=d=>d.a?"/_blob/"+encodeURIComponent(d.a):(/^https:\/\//i.test(d.u||"")?d.u:"");
 function docsHtml(p){
  const list=p.docs.map((d,k)=>{const h=docHref(d);return `<li>${ico("file")}${h?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(d.t||"مستند")}</a>`:`<span>${esc(d.t||"مستند")}</span>`}<button class="x ed" type="button" data-act="doc-rm" data-k="${k}" aria-label="حذف المستند">×</button></li>`}).join("");
@@ -1222,6 +1271,23 @@ function docsHtml(p){
    <button class="btn sm pri" type="button" data-act="doc-link">إضافة</button><button class="btn sm" type="button" data-act="doc-close">إلغاء</button></div>`
   :`<button class="btn sm ed" type="button" data-act="doc-open">${ico("plus")}مستند</button>`;
  return `<div class="docs ${p.docs.length?"":"empty-ro"}"><span class="dh">المستندات</span>${list?`<ul>${list}</ul>`:""}${form}</div>`;
+}
+/* edit-mode control to upload or remove a project's / system's logo */
+const logoCtl=x=>`<div class="lgb ed"><label class="btn sm">${ico("upload")}${safeImg(x.logo)?"تغيير الشعار":"إضافة شعار"}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-logo="1" hidden></label>${safeImg(x.logo)?`<button class="btn sm" type="button" data-act="logo-rm">إزالة الشعار</button>`:""}<small>صورة مربعة بخلفية شفافة أفضل</small></div>`;
+/* shrink an image file to a ≤160px square-fit PNG and save it on the project or system */
+async function setLogo(host,input){
+ const f=input.files[0];input.value="";input.blur();
+ if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)){alertBox("اختر صورة PNG أو JPG أو WebP أو SVG.");return}
+ if(f.size>5*1024*1024){alertBox("حجم الصورة أكبر من 5 ميغابايت.");return}
+ const url=URL.createObjectURL(f);
+ try{
+  const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const S=160,w=im.naturalWidth||S,h=im.naturalHeight||S,k=Math.min(1,S/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+  const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;cv.getContext("2d").drawImage(im,0,0,cw,ch);
+  const data=cv.toDataURL("image/png");
+  if(!safeImg(data)){alertBox("تعذّر تجهيز الصورة.");return}
+  await save(host.col,host.id,{logo:data});render();
+ }catch(e){alertBox("تعذّر قراءة الصورة.")}finally{URL.revokeObjectURL(url)}
 }
 function card(p,i,panelId){
  const steps=STEPS.filter(s=>s[1]===p.id).map(s=>s[0]);
@@ -1236,15 +1302,16 @@ function card(p,i,panelId){
   <div class="ctop">${mark}<h3 class="ro">${esc(p.s)}${(free||p.ph!=="plan")&&p.n?`<small>${esc(p.n)}</small>`:""}</h3>
    ${free?`<div class="ed fgrid" style="flex:1">${fld("اسم المشروع",`<input class="in-t h" data-f="s" value="${esc(p.s)}" placeholder="مثال: بوابة الخدمات">`,1)}${fld("وصف قصير",`<input class="in-t" data-f="n" value="${esc(p.n)}" placeholder="سطر واحد عن المشروع">`,1)}</div>`:`<h3 class="ed">${esc(p.s)}</h3>`}
   </div>
+  ${logoCtl(p)}
   <div class="meta">
-   <div style="grid-column:span 2"><span>فريق المشروع</span>${whoRo(p.who)}${whoEd(p.who)}</div>
+   <div style="grid-column:span 2"><span>فريق المشروع</span>${whoRo(p.who,p.roles)}${whoEd(p.who,p.roles)}</div>
    <div${p.ph!=="plan"?' style="grid-column:span 2"':""}><span>الحالة</span><b class="ro">${(STATUS[p.st]||STATUS.n)[0]}</b><select class="in-s ed" data-f="st" aria-label="الحالة">${stOpts.map(k=>opt(k,STATUS[k][0],p.st)).join("")}</select></div>
-   ${p.ph==="plan"?`<div><span>الموعد</span><b class="${free?"ro":""}">${esc(p.date)||`<span class="none">—</span>`}</b>${free?`<input class="in-t ed" data-f="date" value="${esc(p.date||"")}" aria-label="الموعد" placeholder="مثال: الربع الثالث">`:""}</div>
-    <div><span>الميزانية</span><b class="num">${+p.hi||+p.lo?amt(p):(free?"تُحدَّد في الميزانية":"لا تكلفة في 2027")}</b></div>
-    <div><span>المؤشر</span><b class="${free?"ro":""}">${esc(p.kpi)||`<span class="none">—</span>`}</b>${free?`<input class="in-t ed" data-f="kpi" value="${esc(p.kpi||"")}" aria-label="المؤشر" placeholder="كيف نقيس النجاح؟">`:""}</div>`:""}
+   ${p.ph==="plan"?`<div><span>الموعد</span><b class="ro">${esc(p.date)||`<span class="none">—</span>`}</b><input class="in-t ed" data-f="date" value="${esc(p.date||"")}" aria-label="الموعد" placeholder="مثال: الربع الثالث"></div>
+    <div><span>الميزانية (ألف)</span><b class="num ro">${+p.hi||+p.lo?amt(p):(free?"تُحدَّد في الميزانية":"لا تكلفة في 2027")}</b><div class="bed ed">${numIn(p.lo,'data-f="lo"',"من")}<span>–</span>${numIn(p.hi,'data-f="hi"',"إلى")}${curSel(curOf(p),'data-f="cur"')}</div></div>
+    <div><span>المؤشر</span><b class="ro">${esc(p.kpi)||`<span class="none">—</span>`}</b><input class="in-t ed" data-f="kpi" value="${esc(p.kpi||"")}" aria-label="المؤشر" placeholder="كيف نقيس النجاح؟"></div>`:""}
   </div>
   ${p.risk?`<div class="risk">${ico("alert")}<span>${esc(p.risk)}</span></div>`:""}
-  <div class="about"><span>نبذة عن المشروع</span>${p.ab?`<p class="ro">${esc(p.ab)}</p>`:`<p class="ro none">لم تُكتب نبذة بعد</p>`}<textarea class="in-t ed" data-f="ab" rows="3" placeholder="اكتب نبذة قصيرة: ماذا يقدّم المشروع ولمن؟">${esc(p.ab||"")}</textarea></div>
+  <div class="about${p.ab?"":" empty-ro"}"><span>نبذة عن المشروع</span>${p.ab?`<p class="ro">${esc(p.ab)}</p>`:""}<textarea class="in-t ed" data-f="ab" rows="3" placeholder="اكتب نبذة قصيرة: ماذا يقدّم المشروع ولمن؟">${esc(p.ab||"")}</textarea></div>
   ${docsHtml(p)}
   ${p.ph==="plan"&&base?`<div class="steps">${MON.map((m,k)=>`<i class="${steps.includes(k+1)?"on":""}" title="${m}"></i>`).join("")}</div><div class="stepl"><span class="num">${steps.length} خطوات</span><span>${steps.length?MON[Math.min(...steps)-1]+" ← "+MON[Math.max(...steps)-1]:""}</span></div>`:""}
   ${free?`<div class="erow ed">${confirmDel===p.id?`<span class="confirm">حذف هذا المشروع؟</span><button class="btn sm del" type="button" data-act="del-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="del">حذف</button>`}</div>`:""}
@@ -1277,10 +1344,10 @@ function render(){
  const S=systems(),M=members();
  /* operational systems: each with its responsible people and recurring tasks */
  $("#g-ops").innerHTML=S.map((s,i)=>`<article class="card opc ${rvCls("p-ops")}" style="--i:${i%3};--c:${esc(s.c)}" data-sid="${esc(s.id)}">${flower()}
-  <div class="oh">${SYS_IMG[s.id]?`<span class="oi img"><img src="${IMG[SYS_IMG[s.id]]}" alt=""></span>`:`<span class="oi">${ico(IC[s.ic]?s.ic:"server")}</span>`}<div class="ro"><h3>${esc(s.n)}</h3>${s.d?`<small>${esc(s.d)}</small>`:""}</div>
-   <div class="ed pin" style="flex:1"><label class="fld"><span>اسم النظام</span><input class="in-t h" data-s="n" value="${esc(s.n)}" placeholder="مثال: البريد الإلكتروني"></label><label class="fld"><span>وصف قصير</span><input class="in-t" data-s="d" value="${esc(s.d)}" placeholder="ماذا يخدم هذا النظام؟"></label></div>
-   <span class="oc num ro">${s.tasks.length}</span></div>
-  <div class="owho"><span>المسؤولون</span>${whoRo(s.who)}${whoEd(s.who)}</div>
+  <div class="oh">${safeImg(s.logo)?`<span class="oi img"><img src="${safeImg(s.logo)}" alt=""></span>`:SYS_IMG[s.id]?`<span class="oi img"><img src="${IMG[SYS_IMG[s.id]]}" alt=""></span>`:`<span class="oi">${ico(IC[s.ic]?s.ic:"server")}</span>`}<div class="ro"><h3>${esc(s.n)}</h3>${s.d?`<small>${esc(s.d)}</small>`:""}</div>
+   <div class="ed pin" style="flex:1"><label class="fld"><span>اسم النظام</span><input class="in-t h" data-s="n" value="${esc(s.n)}" placeholder="مثال: البريد الإلكتروني"></label><label class="fld"><span>وصف قصير</span><input class="in-t" data-s="d" value="${esc(s.d)}" placeholder="ماذا يخدم هذا النظام؟"></label>${logoCtl(s)}</div>
+   <span class="oc num ro" title="عدد المهام الدورية">${s.tasks.length}</span></div>
+  <div class="owho"><span>الفريق والأدوار</span>${whoRo(s.who,s.roles)}${whoEd(s.who,s.roles)}</div>
   <ul>${s.tasks.map((t,k)=>`<li><span class="ro">${esc(t.n)}</span><em class="ro">${esc(t.f)}</em><input class="in-t ed" data-t="${k}" data-tf="n" value="${esc(t.n)}" aria-label="المهمة" placeholder="المهمة"><input class="in-t ed fq" data-t="${k}" data-tf="f" value="${esc(t.f)}" aria-label="التكرار" placeholder="التكرار"><button class="x ed" type="button" data-act="task-rm" data-k="${k}" aria-label="حذف المهمة">×</button></li>`).join("")}</ul>
   <div class="erow ed" style="padding:0 18px 14px">${confirmDel==="s:"+s.id?`<span class="confirm">حذف هذا النظام؟</span><button class="btn sm del" type="button" data-act="sdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm" type="button" data-act="task-add">${ico("plus")}مهمة</button><button class="btn sm del" type="button" data-act="sdel">حذف النظام</button>`}</div>
  </article>`).join("")+addTile("sys-add","إضافة نظام");
@@ -1368,7 +1435,7 @@ function renderBudget(P){
  const PL=P.filter(p=>p.ph==="plan");
  const byCur={};PL.forEach(p=>{const c=curOf(p);byCur[c]=Math.max(byCur[c]||0,+p.hi||+p.lo||0)});
  $("#g-bars").innerHTML=PL.map(p=>{const c=curOf(p),mx=byCur[c]||1,lo=+p.lo||0,hi=+p.hi||lo;
-  return `<div class="br" data-id="${esc(p.id)}"><span class="bn">${esc(p.s)}</span>
+  return `<div class="br" data-id="${esc(p.id)}"><span class="bn">${picon(p,"pico xs")}<span>${esc(p.s)}</span></span>
    <div class="bt ro"><i style="--c:${pc(p.id)};--l:${(lo/mx*100).toFixed(1)}%;--w:${hi?((hi-lo)/mx*100).toFixed(1):0}%"></i></div>
    <span class="bv num ro">${hi||lo?amt(p):"—"}</span>
    <div class="bed ed">${numIn(p.lo,'data-b="lo"',"من")}<span>–</span>${numIn(p.hi,'data-b="hi"',"إلى")}${curSel(curOf(p),'data-b="cur"')}</div></div>`}).join("")+
@@ -1390,9 +1457,11 @@ document.addEventListener("change",e=>{
  const el=e.target;if(!editing)return;
  const card=el.closest("[data-id]"),gc=el.closest("[data-gid]"),sc=el.closest("[data-sid]"),mc=el.closest("[data-mid]");
  const host=hostOf(el);
- if(el.dataset.who&&host&&el.value){const cur=host.get();el.blur();save(host.col,host.id,{who:[...cur.who,el.value]}).then(render)}
+ if(el.dataset.prole&&host){const cur=host.get(),roles={...(cur.roles||{})};if(el.value==="lead")Object.keys(roles).forEach(k=>{if(roles[k]==="lead")roles[k]=""});roles[el.dataset.prole]=el.value;save(host.col,host.id,{roles}).then(render)}
+ else if(el.dataset.logo&&host&&el.files[0])setLogo(host,el);
+ else if(el.dataset.who&&host&&el.value){const cur=host.get();el.blur();save(host.col,host.id,{who:[...cur.who,el.value]}).then(render)}
  else if(el.dataset.up&&card&&el.files[0])uploadDoc(card.dataset.id,el);
- else if(card&&el.dataset.f){const f=el.dataset.f,v=el.value.trim();const patch={[f]:v};if(f==="st")patch.ph=(v==="cur"||v==="done")?v:"plan";save("projects",card.dataset.id,patch)}
+ else if(card&&el.dataset.f){const f=el.dataset.f,v=(f==="lo"||f==="hi")?moneyVal(el):el.value.trim();const patch={[f]:v};if(f==="st")patch.ph=(v==="cur"||v==="done")?v:"plan";save("projects",card.dataset.id,patch)}
  else if(gc&&el.dataset.g){save("goals",gc.dataset.gid,{[el.dataset.g]:el.value.trim()})}
  else if(sc&&el.dataset.s){save("systems",sc.dataset.sid,{[el.dataset.s]:el.value.trim()})}
  else if(sc&&el.dataset.t){const s=systems().find(x=>x.id===sc.dataset.sid),tasks=s.tasks.map(t=>({...t}));tasks[+el.dataset.t][el.dataset.tf]=el.value.trim();save("systems",s.id,{tasks})}
@@ -1423,6 +1492,7 @@ document.addEventListener("click",async e=>{
  const a=b.dataset.act,card=b.closest("[data-id]"),gc=b.closest("[data-gid]"),sc=b.closest("[data-sid]"),mc=b.closest("[data-mid]");
  const focusNew=sel=>{render();const inp=$(sel);if(inp){inp.focus();inp.select()}};
  if(a==="add-cur"||a==="add-done"||a==="add-plan"){const ph=a.slice(4),id="p"+Date.now();await save("projects",id,{ph,st:ph==="plan"?"n":ph,s:"مشروع جديد",n:"",who:[],docs:[],...(ph==="plan"?{date:"",kpi:""}:{})});focusNew(`[data-id="${id}"] [data-f="s"]`)}
+ else if(a==="logo-rm"){const h=hostOf(b);await save(h.col,h.id,{logo:""});render()}
  else if(a==="who-rm"){const h=hostOf(b);await save(h.col,h.id,{who:h.get().who.filter(x=>x!==b.dataset.m)});render()}
  else if(a==="doc-open"){docOpen=card.dataset.id;focusNew(`[data-id="${card.dataset.id}"] [data-dl="t"]`)}
  else if(a==="doc-close"){docOpen=null;render()}
@@ -1531,15 +1601,39 @@ async function saveTitle(el){if(!editing||!db)return;
 document.addEventListener("paste",e=>{const el=e.target.closest&&e.target.closest("[data-tk]");if(!el||!editing)return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))});
 
 /* ===== boot ===== */
+/* snapshot of the Claude database baked into copies served elsewhere (e.g. itdept/plan) */
+(()=>{const S=window.__PLAN_SEED;if(!S)return;
+ Object.keys(S).forEach(c=>{const v=S[c]||{};
+  if(c==="lists")Object.keys(v).forEach(k=>{try{const r=JSON.parse(v[k].rows);if(k==="titles"){if(r&&typeof r==="object"&&!Array.isArray(r))TT=r}else if(Array.isArray(r)&&LDEF[k])lapply(k,r)}catch(e){}});
+  else if(over[c])Object.keys(v).forEach(id=>over[c][id]=v[id]);});
+ try{refreshStatic();applyTitles()}catch(e){}})();
 render();
 showTab(location.hash.slice(1)||"home");
-(async()=>{
- try{
-  if(!window.claude||!claude.use)return;
-  const d=await claude.use("db");if(!d)return;
-  db=d;
+/* wire a db (Claude's, or the itdept server's) into the page: live lists, titles and collections */
+function wireDb(){
   db.collection("lists").onSnapshot(s=>{s.docs.forEach(x=>{try{const r=JSON.parse(x.data().rows);if(x.id==="titles"){if(r&&typeof r==="object"&&!Array.isArray(r))TT=r}else if(Array.isArray(r)&&LDEF[x.id])lapply(x.id,r)}catch(e){}});refreshStatic();applyTitles()},()=>{});
   Object.keys(over).forEach(c=>db.collection(c).onSnapshot(s=>{s.docs.forEach(x=>over[c][x.id]=x.data());render()},()=>{}));
+}
+/* itdept.aol.edu.sa/plan: same db shape over the small save service behind Microsoft sign-in */
+async function bootServer(){
+  const r=await fetch("api/data",{credentials:"same-origin",cache:"no-store"});if(!r.ok)return;
+  const j=await r.json(),store=j.data||{},L={};
+  const snap=c=>({docs:Object.entries(store[c]||{}).map(([id,d])=>({id,data:()=>d}))});
+  db={doc:p=>({set:async d=>{const[c,id]=p.split("/");
+        const x=await fetch("api/doc/"+encodeURIComponent(c)+"/"+encodeURIComponent(id),{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+        if(!x.ok)throw new Error("save "+x.status);
+        (store[c]||(store[c]={}))[id]=d;(L[c]||[]).forEach(f=>f(snap(c)))}}),
+      collection:c=>({onSnapshot:f=>{(L[c]||(L[c]=[])).push(f);f(snap(c))}})};
+  wireDb();
+  if(j.canEdit){$("#state").style.display="none";eb.classList.remove("hidden");setEdit(false)}
+  else{$("#state").classList.add("on");$("#state span").textContent="للعرض فقط";db=null}
+}
+(async()=>{
+ try{
+  if(!window.claude||!claude.use){if(/\/plan(\/|$)/.test(location.pathname))await bootServer();return}
+  const d=await claude.use("db");if(!d)return;
+  db=d;
+  wireDb();
   claude.use("assets").then(a=>{if(a){assets=a;render()}}).catch(()=>{});
   $("#state").classList.add("on");$("#state span").textContent="متصل · التعديلات تظهر للجميع";
   eb.classList.remove("hidden");setEdit(false);
