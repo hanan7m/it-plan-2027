@@ -22,7 +22,7 @@ button,input,select{font:inherit}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.bar{max-width:var(--wrap);margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:38px;width:auto;display:block}
 .brand .dv{width:1px;height:30px;background:var(--line2)}
@@ -44,14 +44,14 @@ header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blu
 .hidden{display:none!important}
 
 /* tabs */
-.tabs{max-width:1200px;margin:auto;display:flex;gap:2px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs{max-width:var(--wrap);margin:auto;display:flex;gap:2px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
 .tab{flex:none;border:0;background:none;color:var(--tx2);font-size:14px;padding:10px 14px 12px;cursor:pointer;position:relative;font-weight:600}
 .tab:hover{color:var(--nv)}
 .tab[aria-selected=true]{color:var(--nv)}
 .tab[aria-selected=true]::after{content:"";position:absolute;right:14px;left:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--nv)}
 .tab .tf{width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px;opacity:0;transform:scale(.4) rotate(-60deg);transition:all .35s}
 .tab[aria-selected=true] .tf,.tab:hover .tf{opacity:1;transform:none}
-.filters{max-width:1200px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 20px 10px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.filters{max-width:var(--wrap);margin:auto;display:flex;align-items:center;gap:8px;padding:8px 20px 10px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .flabel{font-size:12px;color:var(--tx3);flex:none}
 .fg{display:flex;gap:6px;flex:none}
 .chip{flex:none;font-size:12px;color:var(--tx2);background:#fff;border:1px solid var(--line2);border-radius:99px;padding:3px 12px;cursor:pointer;white-space:nowrap;transition:all .2s}
@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blu
 #pempty{display:flex;gap:12px;align-items:center;justify-content:center}
 #pempty.hidden{display:none}
 
-main{max-width:1200px;margin:auto;padding:28px 20px 70px}
+main{max-width:var(--wrap);margin:auto;padding:28px 20px 70px}
 .panel{display:none}.panel.show{display:block;animation:pin .45s ease-out}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}
 .ph-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
@@ -797,6 +797,164 @@ body.edit [data-tk]:hover{background:#eaf2f8}
 body.edit [data-tk]:focus{outline:2px solid var(--bl);background:#eaf2f8}
 body.edit .ph-h h2[data-tk]{display:block}
 body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:none}
+/* ===== tasks: one list, seen by day, week or month ===== */
+/* summary band: dark like the home hero, with the period's numbers and a completion ring */
+.tkhero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;padding:20px;border-radius:22px;margin-bottom:14px;color:#fff;
+ background:radial-gradient(520px 240px at 90% -10%,#2f6f9f55,transparent 70%),linear-gradient(145deg,#071321,#0b1b2c 55%,#102841);box-shadow:0 24px 50px -30px rgba(7,19,33,.8)}
+.tkhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.tkhero>*{position:relative}
+.tkh-d{display:flex;align-items:center;gap:14px}
+.tkcal{flex:none;width:64px;border-radius:14px;overflow:hidden;background:#fff;color:var(--nv);text-align:center;box-shadow:0 10px 24px -12px #000}
+.tkcal i{display:block;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--mg),#e8501c);padding:3px 0}
+.tkcal b{display:block;font-size:28px;font-weight:900;line-height:1.25}
+.tkh-d small{display:block;color:#9fc2e6;font-size:12px}
+.tkh-d strong{display:block;font-size:18px;line-height:1.35}
+.tkh-d em{font-style:normal;font-size:12.5px;color:#cfe3f3}
+.tks{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;backdrop-filter:blur(4px)}
+.tks span{font-size:12px;color:#a9c3dd;font-weight:600;display:flex;align-items:center;gap:6px}
+.tks span svg{width:15px;height:15px}
+.tks b{font-size:30px;font-weight:900;line-height:1}
+.tks.late{background:#c8146a26;border-color:#ff7aa84d}.tks.late b{color:#ffb3cd}
+.tks.ring{flex-direction:row;align-items:center}
+.tkring{--p:0;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#3ddc97 calc(var(--p)*1%),#ffffff1f 0);transition:--p .8s}
+.tkring::after{content:attr(data-v);width:44px;height:44px;border-radius:50%;background:#0d2136;display:grid;place-items:center;font-size:13px;font-weight:800}
+/* controls */
+.tkbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:8px 10px;margin-bottom:18px}
+.seg{position:relative;display:inline-flex;background:#eef2f8;border-radius:12px;padding:4px}
+.seg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--tx2);padding:6px 16px;border-radius:9px;cursor:pointer;min-height:34px;transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:9px;background:linear-gradient(135deg,var(--nv),var(--bl));box-shadow:0 6px 14px -6px #1f6fd6;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+.tknav{display:inline-flex;align-items:center;gap:4px;background:#f6f8fc;border-radius:12px;padding:3px}
+.tknav button{border:0;background:none;font:inherit;width:34px;height:34px;border-radius:9px;cursor:pointer;color:var(--nv);font-size:18px;line-height:1;display:grid;place-items:center}
+.tknav button:hover{background:#fff;box-shadow:0 1px 3px #0b2a6b26}
+.tknav .tod{width:auto;padding:0 12px;font-size:12.5px;font-weight:700}
+.tklbl{font-weight:800;color:var(--nv);font-size:15px;min-width:170px;text-align:center}
+.tkbar select{border:1px solid var(--line2);border-radius:11px;background:#f8fafd;padding:6px 12px;min-height:38px;font-size:13px;margin-inline-start:auto}
+/* a task */
+.tk{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:9px;row-gap:4px;width:100%;text-align:right;font:inherit;color:var(--tx);cursor:pointer;
+ border:1px solid color-mix(in srgb,var(--c) 18%,var(--line));border-radius:12px;padding:9px 10px 9px 9px;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--c) 7%,#fff),#fff 60%);box-shadow:0 1px 2px #0b2a6b0d;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;overflow:hidden}
+.tk::after{content:"";position:absolute;inset-block:8px;right:0;width:3px;border-radius:3px 0 0 3px;background:var(--c)}
+.tk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 12px 24px -14px color-mix(in srgb,var(--c) 70%,#000)}
+.tk:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.tk-ic{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.tk-ic svg{width:16px;height:16px}
+.tk-ic .logo,.tk-ic .pico{width:28px!important;height:28px!important;border-radius:9px!important;padding:2px}
+.tk-b{min-width:0;display:grid;gap:1px}
+.tk-n{font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.tk-l{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-f{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tk-w{display:flex;padding-inline-start:6px}.tk-w .pav{width:22px;height:22px;margin-inline-start:-6px;border:2px solid #fff;font-size:10px}.tk-w .pav svg{width:12px;height:12px}
+.tk-st{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;color:var(--tx2);background:#eef2f8}
+.tk-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tk.doing .tk-st{color:#b7791f;background:#fdf3dc}
+.tk.done .tk-st{color:#0a8f7a;background:#dcf5ef}
+.tk.late .tk-st{color:#a3123f;background:#fde4ea}
+.tk.done{background:#f8faf9;border-color:var(--line)}.tk.done .tk-n{text-decoration:line-through;text-decoration-color:#0a8f7a88;color:var(--tx3)}.tk.done .tk-ic{filter:grayscale(.6);opacity:.7}
+.tk.late{border-color:#f0c0cd;background:linear-gradient(100deg,#fff1f4,#fff 60%)}.tk.late::after{background:#c8146a}
+/* day */
+.tkday{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.tkdcard{position:sticky;top:150px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:var(--sh)}
+.tkdcard b{display:block;font-size:64px;font-weight:900;line-height:1.1;background:linear-gradient(135deg,var(--nv),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tkdcard span{display:block;font-weight:800;color:var(--nv)}.tkdcard small{color:var(--tx3)}
+.tkdcard .bars{display:flex;height:6px;border-radius:6px;overflow:hidden;background:#eef2f8;margin:14px 0 6px}
+.tkdcard .bars i{display:block;height:100%}
+.tklist{display:grid;gap:10px}
+.tkday .tk{padding:13px 14px;grid-template-columns:auto 1fr;column-gap:12px}
+.tkday .tk-ic{width:40px;height:40px;border-radius:12px}.tkday .tk-ic svg{width:20px;height:20px}
+.tkday .tk-ic .logo,.tkday .tk-ic .pico{width:40px!important;height:40px!important;border-radius:12px!important}
+.tkday .tk-n{font-size:15px}.tkday .tk-l{font-size:12px}
+.tkday .tk-w .pav{width:26px;height:26px}
+.tkday .tk-ppl{font-size:11.5px;color:var(--tx2)}
+/* week */
+.tkweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tkcol{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;min-height:230px;display:flex;flex-direction:column;gap:7px;transition:border-color .25s,box-shadow .25s}
+.tkcol.we{background:repeating-linear-gradient(135deg,#f8fafd 0 8px,#fff 8px 16px)}
+.tkcol .tkdh{border-radius:11px;padding:6px 8px;background:#f4f6fa}
+.tkdh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--tx2)}
+.tkdh button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;display:flex;gap:6px;align-items:center;width:100%;justify-content:space-between}
+.tkdh b{font-size:20px;color:var(--nv);font-weight:900}
+.tkdh .cnt{font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:inline-grid;place-items:center;background:var(--nv);color:#fff;padding:0 5px}
+.tkcol.today{border-color:transparent;box-shadow:0 0 0 2px var(--bl),0 16px 30px -18px var(--bl)}
+.tkcol.today .tkdh{background:linear-gradient(135deg,var(--nv),var(--bl));color:#cfe3f3}.tkcol.today .tkdh b{color:#fff}
+.tkcol .tk-l{display:block}
+.tkcol .tk{padding:8px 9px 8px 8px;column-gap:7px}.tkcol .tk-ic{grid-row:auto;width:22px;height:22px;border-radius:7px}.tkcol .tk-ic svg{width:13px;height:13px}.tkcol .tk-ic .logo,.tkcol .tk-ic .pico{width:22px!important;height:22px!important;border-radius:7px!important;padding:1px}.tkcol .tk-n{font-size:12.5px}.tkcol .tk-l{grid-column:1/-1}.tkcol .tk-b{display:contents}.tkcol .tk-f{grid-column:1/-1}
+.tkplus{display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px dashed var(--line2);background:none;border-radius:10px;color:var(--tx3);font:inherit;font-size:12px;font-weight:700;padding:6px;cursor:pointer;margin-top:auto;transition:all .2s}
+.tkplus:hover{border-color:var(--bl);color:var(--bl);background:#1f6fd60a}
+.tkplus svg{width:14px;height:14px}
+.tkfree{flex:1;display:grid;place-items:center;color:#c3cbda;font-size:11.5px;min-height:40px}
+/* month */
+.tkmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tkdn{font-size:12px;font-weight:800;color:var(--tx3);text-align:center;padding:4px 0}
+.tkcell{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-height:112px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s}
+.tkcell:hover{border-color:var(--line2);box-shadow:0 8px 18px -14px #0b2a6b66}
+.tkcell.out{background:#f8fafd}.tkcell.out .tkdh b{color:#c3cbda}
+.tkcell.we:not(.out){background:#fbfcfe}
+.tkcell .tkdh b{font-size:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.tkcell.today{border-color:var(--bl)}.tkcell.today .tkdh b{background:linear-gradient(135deg,var(--nv),var(--bl));color:#fff;box-shadow:0 6px 12px -6px var(--bl)}
+.tkcell .tk{grid-template-columns:auto 1fr;padding:4px 7px 4px 6px;border-radius:8px;row-gap:0;column-gap:6px}
+.tkcell .tk::after{inset-block:4px}
+.tkcell .tk-ic{grid-row:auto;width:16px;height:16px;border-radius:5px;background:none}.tkcell .tk-ic svg{width:12px;height:12px}
+.tkcell .tk-ic .logo,.tkcell .tk-ic .pico{width:16px!important;height:16px!important;border-radius:4px!important;padding:0}
+.tkcell .tk-n{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkcell .tk-l,.tkcell .tk-f{display:none}
+.tkmore{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--bl);cursor:pointer;text-align:right;padding:0 4px}
+.tkempty{display:grid;justify-items:center;gap:8px;color:var(--tx3);font-size:13px;padding:34px 20px;text-align:center;background:#fff;border:1.5px dashed var(--line2);border-radius:16px}
+.tkempty svg{width:40px;height:40px;color:#c3cbda}
+/* the task window */
+#tdlg{margin:auto;border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px rgba(7,19,33,.6);color:var(--tx);overflow:auto}
+#tdlg [hidden]{display:none!important}
+#tdlg::backdrop{background:rgba(7,19,33,.55);backdrop-filter:blur(3px)}
+#tdlg[open]{animation:tdin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tdin{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.tdhead{position:relative;display:flex;align-items:center;gap:12px;padding:18px 22px;color:#fff;background:linear-gradient(135deg,#071321,#102841 60%,#1f4e79);overflow:hidden}
+.tdhead::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.tdhead .tk-ic{width:42px;height:42px;border-radius:12px;background:#ffffff1a;color:#fff}.tdhead .tk-ic svg{width:22px;height:22px}
+.tdhead h3{font-size:18px;color:#fff}.tdhead small{display:block;color:#9fc2e6;font-size:12px}
+#tdlg form{display:grid;gap:15px;padding:18px 22px 20px}
+#tdlg label{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--tx2)}
+#tdlg .lab{font-size:12.5px;font-weight:700;color:var(--tx2);margin-bottom:6px;display:block}
+#tdlg input[type=text],#tdlg input[type=date],#tdlg select,#tdlg textarea{border:1px solid var(--line2);border-radius:11px;padding:9px 12px;font:inherit;font-size:14px;font-weight:400;background:#f8fafd;color:var(--tx);min-height:44px;transition:border-color .2s,box-shadow .2s,background .2s}
+#tdlg input:focus,#tdlg select:focus,#tdlg textarea:focus{outline:none;border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px #1f6fd61f}
+#tdlg input[name=n]{font-size:16px;font-weight:700}
+#tdlg textarea{min-height:74px;resize:vertical}
+#tdlg :disabled{background:#f2f4f8;color:var(--tx);opacity:1}
+.tdrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tdst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#tdlg .tdst label{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);border-radius:11px;min-height:44px;cursor:pointer;font-weight:700;color:var(--tx2);transition:all .2s}
+#tdlg .tdst input{position:absolute;opacity:0;pointer-events:none}
+#tdlg .tdst label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sc)}
+#tdlg .tdst label:has(input:checked){border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,#fff);color:var(--tx);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 18%,transparent)}
+#tdlg .tdst label:has(input:focus-visible){outline:2px solid var(--bl);outline-offset:2px}
+.tdppl{display:flex;flex-wrap:wrap;gap:6px}
+#tdlg .tdppl label{display:inline-flex;align-items:center;gap:6px;font-weight:600;border:1px solid var(--line2);border-radius:99px;padding:3px 12px 3px 4px;cursor:pointer;font-size:12.5px;background:#fff;transition:all .2s}
+#tdlg .tdppl input{position:absolute;opacity:0;pointer-events:none}
+#tdlg .tdppl .pav{width:24px;height:24px;font-size:11px}#tdlg .tdppl .pav svg{width:13px;height:13px}
+#tdlg .tdppl label:has(input:checked){background:var(--nv);border-color:var(--nv);color:#fff;box-shadow:0 6px 14px -8px var(--nv)}
+#tdlg .tdppl label:has(input:focus-visible){outline:2px solid var(--bl);outline-offset:2px}
+#tdlg .tdppl label:has(input:disabled){cursor:default}
+.tdact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.tdact .sp{flex:1}
+.tderr{color:#a3123f;font-size:12.5px;font-weight:700}
+@media (max-width:1000px){.tkhero{grid-template-columns:1fr 1fr}.tkh-d{grid-column:1/-1}}
+@media (max-width:860px){.tkweek{grid-template-columns:1fr}.tkcol{min-height:0}.tkcol.we{background:#fff}.tkday{grid-template-columns:1fr}.tkdcard{position:static;display:flex;align-items:center;gap:14px;text-align:right;padding:12px 16px}.tkdcard b{font-size:44px}.tkdcard .bars{display:none}
+ .tkmonth{gap:3px}.tkcell{min-height:62px;padding:3px;border-radius:9px}.tkcell .tk{display:none}.tkcell .tkdots{display:flex}.tkmore{display:none}.tkcell .tkdh b{font-size:12px;width:24px;height:24px}
+ .seg,.tknav{width:100%}.seg button{flex:1}.tkdn{font-size:9.5px;font-weight:700}
+ .tkbar select{margin-inline-start:0;width:100%}.tklbl{min-width:0;flex:1}.tknav{flex:1}.tdrow{grid-template-columns:1fr}}
+.tkdots{display:none;flex-wrap:wrap;gap:3px;justify-content:center}.tkdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+@media (prefers-reduced-motion:reduce){#tdlg[open]{animation:none}.seg .pill{transition:none}.tk{transition:none}}
+/* ===== page layout: the tab bar names the page, so each panel opens straight on its content ===== */
+:root{--r:16px}
+main{padding-top:24px}
+.fbar,.tl{border-radius:16px}
+.pgbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:8px 10px 8px 12px;background:linear-gradient(90deg,#fff,#fffaf0);border:1px dashed #e3c578;border-radius:14px}
+.pgbar::before{content:"أدوات التعديل";margin-inline-end:auto;font-size:12px;font-weight:800;color:#8a6d1a;display:flex;align-items:center;gap:6px}
+.sub{position:relative;padding-inline-start:14px}
+.sub::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:4px;height:1.1em;margin-top:-.55em;border-radius:4px;background:linear-gradient(var(--bl),var(--mg))}
+.panel>:first-child{margin-top:0}
+:root{--wrap:1200px}
+@media(min-width:1600px){:root{--wrap:1440px}}
+@media(max-width:640px){main{padding:18px 14px 56px}.pgbar{padding:8px 10px}.pgbar::before{width:100%}.pgbar .lsbs{width:100%}.pgbar .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -835,7 +993,7 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
  </section>
 
  <section class="panel" id="p-road" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="road">خارطة الطريق</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="phases">تعديل المراحل</button><button class="btn sm" type="button" data-l="road">تعديل المحطات</button><button class="btn sm" type="button" data-l="steps">تعديل الخطوات</button></div></div>
+  <div class="pgbar ed"><div class="lsbs"><button class="btn sm" type="button" data-l="phases">تعديل المراحل</button><button class="btn sm" type="button" data-l="road">تعديل المحطات</button><button class="btn sm" type="button" data-l="steps">تعديل الخطوات</button></div></div>
   <div class="tl rv" id="tl">
    <div class="gscroll"><div class="gt">
     <div class="gh"><div></div><div class="gphases" id="phases"></div></div>
@@ -847,7 +1005,6 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
  </section>
 
  <section class="panel" id="p-plan" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="plan">المشاريع</h2></div></div>
   <div class="fbar rv" role="group" aria-label="تصفية المشاريع">
    <div class="stg" id="fp" aria-label="مرحلة المشروع"></div>
    <label class="fsearch"><span id="fqi"></span><input id="fq" type="search" placeholder="ابحث باسم المشروع أو وصفه" aria-label="ابحث في المشاريع"></label>
@@ -862,12 +1019,10 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
 
 
  <section class="panel" id="p-ops" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="ops">الأنظمة التشغيلية</h2></div></div>
   <div class="opsg" id="g-ops"></div>
  </section>
 
  <section class="panel" id="p-budget" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="budget">الميزانية</h2></div></div>
   <div class="bud">
    <div class="card rv"><div class="bh">نطاق كل مشروع <small>بالآلاف</small></div><div id="g-bars"></div></div>
    <div class="card rv" style="--i:1"><div class="bh">البنود <small>بالآلاف</small></div><div id="g-bud"></div></div>
@@ -875,15 +1030,21 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
  </section>
 
 
+ <section class="panel" id="p-tasks" role="tabpanel">
+  <div class="pgbar ed"><button class="btn sm pri" type="button" data-tka="new">+ إضافة مهمة</button></div>
+  <div class="tkhero" id="tkhero"></div>
+  <div class="tkbar" id="tkbar"></div>
+  <div id="tkview"></div>
+ </section>
+
  <section class="panel" id="p-mgr" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="mgr">الفريق</h2></div></div>
   <div class="tstat" id="tstat"></div>
   <div id="eom"></div>
   <div class="mgr" id="g-mgr"></div>
  </section>
 
  <section class="panel" id="p-swot" role="tabpanel">
-  <div class="ph-h"><div><h2 data-tk="swot">التحليل والحوكمة</h2></div><div class="lsbs ed"><button class="btn sm" type="button" data-l="swot">تعديل التحليل</button><button class="btn sm" type="button" data-l="decisions">تعديل القرارات</button><button class="btn sm" type="button" data-l="gov">تعديل المتابعة</button></div></div>
+  <div class="pgbar ed"><div class="lsbs"><button class="btn sm" type="button" data-l="swot">تعديل التحليل</button><button class="btn sm" type="button" data-l="decisions">تعديل القرارات</button><button class="btn sm" type="button" data-l="gov">تعديل المتابعة</button></div></div>
   <div class="swot" id="g-swot"></div>
   <h3 data-tk="swot-dec" class="sub">قرارات مطلوبة</h3>
   <div class="dec" id="g-dec"></div>
@@ -892,6 +1053,7 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
  </section>
 </main>
 <dialog id="ldlg" aria-labelledby="ldt"></dialog>
+<dialog id="tdlg" aria-labelledby="tdt"></dialog>
 <footer>
  <div class="logos"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"><img src="data:image/png;base64,__AOL__" alt="أكاديمية التعلم"></div>
  قسم تقنية المعلومات · خطة أعمال 2027 · الأرقام تقديرية حتى اعتماد الميزانية
@@ -943,7 +1105,7 @@ const TPL_URL="https://aol365-my.sharepoint.com/:f:/r/personal/hanan_aol_edu_sa/
 const TPL={rep:["04_قالب التقارير.docx","docx","قالب التقارير"],pres:["01_قالب العروض التقديمية.pptx","pptx","قالب العروض التقديمية"],plan:["03_قالب الخطط والتوثيق.docx","docx","قالب الخطط والتوثيق"],guide:["02_قالب الأدلة الإرشادية.pptx","pptx","قالب الأدلة الإرشادية"],info:["06_قالب الإنفوجرافيك.pptx","pptx","قالب الإنفوجرافيك"],appr:["نموذج طلب الاعتماد.docx","docx","نموذج طلب الاعتماد"]};
 let GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
 const NO_MGR="لم يُحدَّد";
-const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
+const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["tasks","المهام"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
 /* project stages, named the technical way: planned → in development → in production */
 const PHASE_F=[["all","كل المشاريع","grid","#0b2a6b","كل المراحل"],["plan","مخطط له","compass","#1f6fd6","خطة ٢٠٢٧"],["cur","قيد التطوير","code","#d97706","يُبنى الآن"],["done","في الإنتاج","rocket","#0a8f7a","يعمل ومُسلَّم"]];
 /* budget: amounts are in thousands; each amount carries its own currency (no conversion is made) */
@@ -1026,7 +1188,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 
 /* ===== state ===== */
 let db=null, assets=null, editing=false, fP="all", fS="all", fM="all", fQ="", tab="home", otherT=null;
-const over={projects:{},goals:{},team:{},systems:{},budget:{}};   // db docs by id, per collection
+const over={projects:{},goals:{},team:{},systems:{},budget:{},tasks:{}};   // db docs by id, per collection
 const shown=new Set();                // panels already revealed once
 const merged=(base,col,blank)=>{
  const m=new Map(base.map(x=>[x.id,{...x}]));
@@ -1061,9 +1223,9 @@ const pc=id=>(BASE.find(p=>p.id===id)||{c:"#0b2a6b"}).c||"#0b2a6b";
 /* ===== saving ===== */
 let savedT;
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const KEYS={projects:["ph","s","n","st","who","roles","logo","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","roles","logo","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
+const KEYS={tasks:["n","d","who","p","x","st","t","o","del"],projects:["ph","s","n","st","who","roles","logo","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","roles","logo","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
 const budItems=()=>merged(BASE_BUD,"budget",{n:"",p:"",lo:null,hi:null,cur:"SAR",note:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
-const LIST={projects,goals,team:members,systems,budget:budItems};
+const LIST={tasks:()=>tasks(),projects,goals,team:members,systems,budget:budItems};
 /* money helpers */
 const curOf=x=>CUR[x.cur]?x.cur:"SAR";
 const hasAmt=x=>x.lo!=null&&x.lo!==""&&!isNaN(x.lo);
@@ -1333,6 +1495,7 @@ function render(){
  const act=document.activeElement;
  if(act&&act.matches("main input,main select")){pending=true;return}
  pending=false;
+ renderTasks();
  const P=projects();
  $("#g-goals").innerHTML=goals().map(goalCard).join("")+addTile("add-goal","إضافة هدف");
  $("#glance").innerHTML=P.filter(p=>p.ph==="plan").map(p=>`<a class="gl" href="#plan" style="--c:${pc(p.id)}">${picon(p,"pico sm")}<b>${esc(p.s)}</b><span class="d">${ico("cal")}${esc(p.date)}</span>${+p.hi||+p.lo?`<span class="d">${ico("wallet")}${amt(p)}</span>`:""}<span class="gf">${stHtml(p.st)}${p.who.length?`<span class="gw">${p.who.slice(0,3).map(pav).join("")}</span>`:""}</span></a>`).join("");
@@ -1599,6 +1762,118 @@ async function saveTitle(el){if(!editing||!db)return;
  try{await db.doc("lists/titles").set({rows:JSON.stringify(nt)});TT=nt;const s=$("#saved");s.classList.add("on");clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove("on"),1600)}
  catch(err){el.textContent=cur;alertBox("لم يُحفظ التعديل. تأكد من صلاحية التعديل ثم أعد المحاولة.")}}
 document.addEventListener("paste",e=>{const el=e.target.closest&&e.target.closest("[data-tk]");if(!el||!editing)return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))});
+
+/* ===== tasks: dated to-dos, each with people and a link to a project, a system or something new ===== */
+const tasks=()=>merged([],"tasks",{n:"",d:"",who:[],p:"",x:"",st:"todo",t:"",o:0}).map(t=>({...t,who:(Array.isArray(t.who)?t.who:[]).filter(id=>memberName(id))}));
+const TKST=[["todo","لم تبدأ","#8a96b0"],["doing","قيد التنفيذ","#e8a317"],["done","منجزة","#0a8f7a"]];
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const d2s=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const s2d=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3],12):null};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const todayS=()=>d2s(new Date());
+let tkMode="week",tkDate=s2d(todayS()),tkWho="all",tkEdit=null;
+const PLUS_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+/* what a task is linked to: a project, an operational system ("s:" + id), or a new thing in its own words */
+function tkLink(t){
+ if(t.p==="new")return {l:t.x||"شيء جديد",c:"#7a5af8",i:ico("spark")};
+ if(t.p&&t.p.startsWith("s:")){const s=systems().find(x=>x.id===t.p.slice(2));if(s)return {l:s.n,c:s.c,i:safeImg(s.logo)?`<span class="logo img"><img src="${safeImg(s.logo)}" alt=""></span>`:ico(IC[s.ic]?s.ic:"server")}}
+ if(t.p&&!t.p.startsWith("s:")){const p=projects().find(x=>x.id===t.p);if(p)return {l:p.s,c:p.c||pc(p.id),i:picon(p,"pico xs")}}
+ return {l:"",c:"#0b2a6b",i:ico("target")};
+}
+const tkLate=t=>t.st!=="done"&&t.d&&t.d<todayS();
+const tkStLabel=t=>tkLate(t)?"متأخرة":(TKST.find(s=>s[0]===t.st)||TKST[0])[1];
+function tkRange(){
+ if(tkMode==="day")return [tkDate,tkDate];
+ if(tkMode==="week"){const a=addD(tkDate,-tkDate.getDay());return [a,addD(a,6)]}
+ return [new Date(tkDate.getFullYear(),tkDate.getMonth(),1,12),new Date(tkDate.getFullYear(),tkDate.getMonth()+1,0,12)];
+}
+function tkChip(t,big){
+ const k=tkLink(t),names=t.who.map(memberName).filter(Boolean);
+ return `<button type="button" class="tk ${esc(t.st)}${tkLate(t)?" late":""}" data-tkid="${esc(t.id)}" style="--c:${esc(k.c)}" title="${esc(t.n)}">
+  <span class="tk-ic">${k.i}</span><span class="tk-b"><span class="tk-n">${esc(t.n||"مهمة")}</span>${k.l?`<span class="tk-l">${esc(k.l)}</span>`:""}</span>
+  <span class="tk-f"><span class="tk-st">${tkStLabel(t)}</span>${t.who.length?`<span class="tk-w" title="${esc(names.join("، "))}">${t.who.slice(0,4).map(pav).join("")}</span>`:""}${big&&names.length?`<span class="tk-ppl">${esc(names.join("، "))}</span>`:""}</span></button>`;
+}
+const tkEmpty=(m)=>`<div class="tkempty">${ico("check")}<span>${m}</span></div>`;
+function renderTasks(){
+ const hero=$("#tkhero"),bar=$("#tkbar"),view=$("#tkview");if(!bar||!view)return;
+ const [a,b]=tkRange(),A=d2s(a),B=d2s(b),M=members(),today=todayS(),td=s2d(today);
+ const all=tasks().filter(t=>t.d&&(tkWho==="all"||t.who.includes(tkWho))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.st==="done")-(y.st==="done")||(x.o||0)-(y.o||0));
+ const inR=all.filter(t=>t.d>=A&&t.d<=B),done=inR.filter(t=>t.st==="done").length,doing=inR.filter(t=>t.st==="doing").length,late=all.filter(tkLate).length;
+ const pct=inR.length?Math.round(done*100/inR.length):0,tod=all.filter(t=>t.d===today);
+ const per=tkMode==="day"?"في هذا اليوم":tkMode==="week"?"في هذا الأسبوع":"في هذا الشهر";
+ if(hero)hero.innerHTML=`<div class="tkh-d"><div class="tkcal" aria-hidden="true"><i>${MONTHS[td.getMonth()]}</i><b class="num">${td.getDate()}</b></div>
+   <div><small>اليوم</small><strong>${DAYS[td.getDay()]}</strong><em>${tod.length?`${tod.length} ${tod.length===1?"مهمة":tod.length===2?"مهمتان":tod.length<=10?"مهام":"مهمة"} لليوم${tkWho!=="all"?" · "+esc(memberName(tkWho)):""}`:"لا مهام لليوم"}</em></div></div>
+  <div class="tks"><span>${ico("cal")}${per}</span><b class="num">${inR.length}</b></div>
+  <div class="tks"><span>${ico("clock")}قيد التنفيذ</span><b class="num">${doing}</b></div>
+  <div class="tks ring"><div class="tkring" style="--p:${pct}" data-v="${pct}%"></div><span style="flex-direction:column;align-items:flex-start;gap:0">منجزة<b class="num" style="font-size:20px;color:#fff">${done}</b></span></div>
+  <div class="tks${late?" late":""}"><span>${ico("alert")}متأخرة</span><b class="num">${late}</b></div>`;
+ const lbl=tkMode==="day"?`${DAYS[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()]}`:tkMode==="week"?`${a.getDate()} ${MONTHS[a.getMonth()]} – ${b.getDate()} ${MONTHS[b.getMonth()]}`:`${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
+ bar.innerHTML=`<div class="seg" role="group" aria-label="طريقة العرض"><i class="pill" aria-hidden="true"></i>${[["day","يوم"],["week","أسبوع"],["month","شهر"]].map(([k,l])=>`<button type="button" data-tkm="${k}" aria-pressed="${tkMode===k}">${l}</button>`).join("")}</div>
+  <div class="tknav"><button type="button" data-tkn="1" aria-label="السابق">›</button><span class="tklbl">${lbl}</span><button type="button" data-tkn="-1" aria-label="التالي">‹</button><button class="tod" type="button" data-tkn="0">اليوم</button></div>
+  <select id="tkwho" aria-label="الشخص"><option value="all">كل الفريق</option>${M.map(m=>opt(m.id,m.n,tkWho)).join("")}</select>`;
+ tkPill(false);
+ const plus=d=>`<button class="tkplus ed" type="button" data-tknew="${d}">${PLUS_SVG}مهمة</button>`;
+ const by=d=>all.filter(t=>t.d===d);
+ if(tkMode==="day"){const L=by(A),dn=L.filter(t=>t.st==="done").length,dg=L.filter(t=>t.st==="doing").length;
+  view.innerHTML=`<div class="tkday"><div class="tkdcard${A===today?" today":""}"><b class="num">${a.getDate()}</b><div><span>${DAYS[a.getDay()]}</span><small>${MONTHS[a.getMonth()]} ${a.getFullYear()}</small>
+   ${L.length?`<div class="bars"><i style="width:${dn*100/L.length}%;background:#0a8f7a"></i><i style="width:${dg*100/L.length}%;background:#e8a317"></i></div><small>${dn} من ${L.length} منجزة</small>`:""}</div></div>
+   <div class="tklist">${L.length?L.map(t=>tkChip(t,true)).join(""):tkEmpty("لا توجد مهام في هذا اليوم")}${plus(A)}</div></div>`;return}
+ if(tkMode==="week"){view.innerHTML=`<div class="tkweek">${[0,1,2,3,4,5,6].map(i=>{const d=addD(a,i),s=d2s(d),L=by(s);
+   return `<div class="tkcol${s===today?" today":""}${d.getDay()>=5?" we":""}"><div class="tkdh"><button type="button" data-tkday="${s}" aria-label="عرض يوم ${DAYS[d.getDay()]} ${d.getDate()}"><span>${DAYS[d.getDay()]}</span><span style="display:flex;align-items:center;gap:6px">${L.length?`<span class="cnt num">${L.length}</span>`:""}<b class="num">${d.getDate()}</b></span></button></div>
+    ${L.length?L.map(t=>tkChip(t)).join(""):`<span class="tkfree ro">لا مهام</span>`}${plus(s)}</div>`}).join("")}</div>`;return}
+ const g0=addD(a,-a.getDay()),cells=Math.ceil((a.getDay()+b.getDate())/7)*7;
+ view.innerHTML=`<div class="tkmonth">${DAYS.map(d=>`<span class="tkdn">${d}</span>`).join("")}${Array.from({length:cells},(_,i)=>{const d=addD(g0,i),s=d2s(d),L=by(s),out=d.getMonth()!==a.getMonth();
+   return `<div class="tkcell${out?" out":""}${s===today?" today":""}${d.getDay()>=5?" we":""}"><div class="tkdh"><button type="button" data-tkday="${s}" aria-label="عرض يوم ${d.getDate()}"><b class="num">${d.getDate()}</b></button></div>${L.slice(0,3).map(t=>tkChip(t)).join("")}${L.length>3?`<button class="tkmore" type="button" data-tkday="${s}">+${L.length-3} أخرى</button>`:""}${L.length?`<span class="tkdots">${L.slice(0,6).map(t=>`<i style="--c:${esc(tkLate(t)?"#c8146a":tkLink(t).c)}"></i>`).join("")}</span>`:""}</div>`}).join("")}</div>`;
+}
+/* the active-view pill slides under the chosen button */
+function tkPill(anim){const seg=$("#tkbar .seg"),on=seg&&seg.querySelector('[aria-pressed="true"]'),p=seg&&seg.querySelector(".pill");if(!on||!p)return;
+ if(!anim)p.style.transition="none";p.style.width=on.offsetWidth+"px";p.style.transform=`translateX(${on.offsetLeft}px)`;if(!anim){void p.offsetWidth;p.style.transition=""}}
+if(window.ResizeObserver)new ResizeObserver(()=>tkPill(false)).observe($("#tkbar"));else addEventListener("resize",()=>tkPill(false));
+/* the task form: editable in edit mode, read-only otherwise */
+function tkOpen(id,date){
+ const t=id?tasks().find(x=>x.id===id):{id:"",n:"",d:date||d2s(tkDate),who:tkWho!=="all"?[tkWho]:[],p:"",x:"",st:"todo",t:""};if(!t)return;
+ tkEdit=t.id||null;const ro=!editing||!db,dis=ro?" disabled":"",k=tkLink(t);
+ const P=projects(),S=systems(),dd=s2d(t.d);
+ $("#tdlg").innerHTML=`<div class="tdhead"><span class="tk-ic">${t.id?k.i:ico("plus")}</span><div><h3 id="tdt">${ro?esc(t.n||"تفاصيل المهمة"):t.id?"تعديل المهمة":"مهمة جديدة"}</h3><small>${dd?`${DAYS[dd.getDay()]} ${dd.getDate()} ${MONTHS[dd.getMonth()]}`:""}${t.id?" · "+tkStLabel(t):""}</small></div></div>
+  <form method="dialog" novalidate>
+  ${ro?"":`<label>المهمة<input type="text" name="n" value="${esc(t.n)}" maxlength="200" placeholder="ماذا يجب أن يُنجز؟" required></label>`}
+  <div class="tdrow"><label>التاريخ<input type="date" name="d" value="${esc(t.d)}" required${dis}></label>
+   <label>مرتبطة بـ<select name="p"${dis}>${opt("","بدون ربط",t.p)}<optgroup label="المشاريع">${P.map(p=>opt(p.id,p.s,t.p)).join("")}</optgroup><optgroup label="الأنظمة التشغيلية">${S.map(s=>opt("s:"+s.id,s.n,t.p)).join("")}</optgroup>${opt("new","شيء جديد…",t.p)}</select></label></div>
+  <label id="tdx"${t.p==="new"?"":" hidden"}>ما هو؟<input type="text" name="x" value="${esc(t.x)}" maxlength="120" placeholder="مثلًا: طلب من الإدارة، فكرة جديدة"${dis}></label>
+  <div><span class="lab">الحالة</span><div class="tdst" role="radiogroup" aria-label="الحالة">${TKST.map(([v,l,c])=>`<label style="--sc:${c}"><input type="radio" name="st" value="${v}"${t.st===v?" checked":""}${dis}>${l}</label>`).join("")}</div></div>
+  <div><span class="lab">الأشخاص</span><div class="tdppl">${members().filter(m=>!ro||t.who.includes(m.id)).map(m=>`<label><input type="checkbox" name="who" value="${esc(m.id)}"${t.who.includes(m.id)?" checked":""}${dis}>${pav(m.id)}${esc(m.n)}</label>`).join("")||`<span style="color:var(--tx3);font-size:13px">لم يُحدَّد أحد</span>`}</div></div>
+  ${ro&&!t.t?"":`<label>ملاحظات<textarea name="t" maxlength="1000" placeholder="تفاصيل أو روابط تساعد في الإنجاز"${dis}>${esc(t.t)}</textarea></label>`}
+  <p class="tderr" id="tderr" hidden></p>
+  <div class="tdact">${ro?"":`<button class="btn pri" type="button" data-td="save">${ico("done")}حفظ</button>`}<button class="btn" type="button" data-td="close">${ro?"إغلاق":"إلغاء"}</button><span class="sp"></span>
+   ${!ro&&t.id?`<span id="tddel"><button class="btn sm del" type="button" data-td="del">حذف المهمة</button></span>`:""}</div></form>`;
+ $("#tdlg").showModal();if(!ro)$('#tdlg [name="n"]').focus();
+}
+async function tkSave(){
+ const f=$("#tdlg form"),v=k=>(f.elements[k]&&f.elements[k].value||"").trim(),err=m=>{const e=$("#tderr");e.textContent=m;e.hidden=false};
+ const n=v("n"),d=v("d");if(!n)return err("اكتب اسم المهمة.");if(!s2d(d))return err("اختر تاريخ المهمة.");
+ const p=v("p"),doc={n,d,st:v("st")||"todo",p,x:p==="new"?v("x"):"",t:v("t"),who:[...f.querySelectorAll('[name="who"]:checked')].map(c=>c.value)};
+ const id=tkEdit||"k"+Date.now();if(!tkEdit)doc.o=Date.now();
+ await save("tasks",id,doc);$("#tdlg").close();tkDate=s2d(d);renderTasks();
+}
+document.addEventListener("change",e=>{
+ if(e.target.id==="tkwho"){tkWho=e.target.value;renderTasks()}
+ else if(e.target.matches('#tdlg [name="p"]'))$("#tdx").hidden=e.target.value!=="new";
+});
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-tkm],[data-tkn],[data-tkday],[data-tknew],[data-tkid],[data-tka],[data-td]");if(!t)return;
+ const ds=t.dataset;
+ if(ds.tkm){if(tkMode===ds.tkm)return;$$("#tkbar .seg button").forEach(x=>x.setAttribute("aria-pressed",x===t));tkPill(true);tkMode=ds.tkm;setTimeout(renderTasks,matchMedia("(prefers-reduced-motion:reduce)").matches?0:220)}
+ else if(ds.tkn!==undefined){const k=+ds.tkn;if(!k)tkDate=s2d(todayS());else if(tkMode==="day")tkDate=addD(tkDate,-k);else if(tkMode==="week")tkDate=addD(tkDate,-7*k);else tkDate=new Date(tkDate.getFullYear(),tkDate.getMonth()-k,1,12);renderTasks()}
+ else if(ds.tkday){tkDate=s2d(ds.tkday);tkMode="day";renderTasks()}
+ else if(ds.tknew){if(editing&&db)tkOpen(null,ds.tknew)}
+ else if(ds.tka==="new"){if(editing&&db)tkOpen(null)}
+ else if(ds.tkid)tkOpen(ds.tkid);
+ else if(ds.td==="close")$("#tdlg").close();
+ else if(ds.td==="save")tkSave();
+ else if(ds.td==="del"){$("#tddel").innerHTML=`<span class="confirm">حذف هذه المهمة؟</span> <button class="btn sm del" type="button" data-td="delyes">نعم، احذف</button>`}
+ else if(ds.td==="delyes"&&tkEdit){await save("tasks",tkEdit,{del:true});$("#tdlg").close();renderTasks()}
+});
+$("#tdlg").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches('input[type="text"],input[type="date"]')){e.preventDefault();tkSave()}});
 
 /* ===== boot ===== */
 /* snapshot of the Claude database baked into copies served elsewhere (e.g. itdept/plan) */
