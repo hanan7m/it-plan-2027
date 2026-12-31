@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>خطة أعمال تقنية المعلومات 2027</title>
+<link rel="icon" id="favi" href="data:,">
 <meta name="claude:search" content="An Arabic, right-to-left business plan site for an IT department's 2027 projects, split into tabs: summary and goals, roadmap timeline, plan projects, operations, budget, current projects, past projects, project managers and analysis. Team members can switch to edit mode to change project status and managers, add or remove current and past projects, and add, edit or delete goals. Formal light design with navy text and a six-petal flower that blooms on hover.">
 <meta name="color-scheme" content="light">
 <style>
@@ -198,8 +199,8 @@ body.edit .ro{display:none!important}
 .in-t,.in-s{width:100%;border:1px solid var(--line2);border-radius:10px;background:#f8fafd;padding:7px 12px;font:inherit;font-size:15px;color:var(--tx);min-height:40px;transition:border-color .2s,box-shadow .2s,background .2s}
 .in-t.h{font-weight:800;color:var(--nv);font-size:16px}
 .in-t::placeholder{color:#9aa5bb;font-weight:400}
-.in-t:hover,.in-s:hover{border-color:#9db4d8;background:#fff}
-.in-t:focus,.in-s:focus{outline:none;border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px #1f6fd61f}
+.in-t:hover,.in-s:hover{border-color:#9db4d8;background-color:#fff}
+.in-t:focus,.in-s:focus{outline:none;border-color:var(--bl);background-color:#fff;box-shadow:0 0 0 4px #1f6fd61f}
 .in-s{appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7794' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 11px center;background-size:16px}
 .in-t[type=number]{-moz-appearance:textfield}.in-t[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .erow{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
@@ -649,7 +650,7 @@ body{line-height:1.7}
 #sfP{display:flex;flex-wrap:wrap;gap:2px 10px}
 .sfi{white-space:nowrap}.sfi i{margin-inline:0 4px!important}
 /* plan glance: as many columns as fit, so a sixth project never sits alone */
-.glance{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.glance{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 #hbud .stat.wide{display:grid}
 @media (max-width:900px){#hbud{max-width:none}}
 /* team groups */
@@ -708,7 +709,7 @@ header .btn.pri{background:#fff;color:var(--nv);border-color:#fff}
 .saved.on{opacity:1;transform:translate(50%,0)}
 @media (prefers-reduced-motion:reduce){.saved{transition:none}}
 /* edit mode: what can change looks like a field, what can't says where it changes */
-body.edit .card .in-t,body.edit .card .in-s{border:1.5px solid #9cc0de;background:#fff}
+body.edit .card .in-t,body.edit .card .in-s{border:1.5px solid #9cc0de;background-color:#fff}
 body.edit .card .in-t:focus,body.edit .card .in-s:focus{border-color:var(--bl);box-shadow:0 0 0 3px #2f6f9f26;outline:0}
 /* logo upload control */
 .lgb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 14px}
@@ -915,7 +916,7 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
 #tdlg label{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--tx2)}
 #tdlg .lab{font-size:12.5px;font-weight:700;color:var(--tx2);margin-bottom:6px;display:block}
 #tdlg input[type=text],#tdlg input[type=date],#tdlg select,#tdlg textarea{border:1px solid var(--line2);border-radius:11px;padding:9px 12px;font:inherit;font-size:14px;font-weight:400;background:#f8fafd;color:var(--tx);min-height:44px;transition:border-color .2s,box-shadow .2s,background .2s}
-#tdlg input:focus,#tdlg select:focus,#tdlg textarea:focus{outline:none;border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px #1f6fd61f}
+#tdlg input:focus,#tdlg select:focus,#tdlg textarea:focus{outline:none;border-color:var(--bl);background-color:#fff;box-shadow:0 0 0 4px #1f6fd61f}
 #tdlg input[name=n]{font-size:16px;font-weight:700}
 #tdlg textarea{min-height:74px;resize:vertical}
 #tdlg :disabled{background:#f2f4f8;color:var(--tx);opacity:1}
@@ -943,6 +944,56 @@ body.edit .ph-h h2[data-tk]::before,body.edit .ph-h h2[data-tk]::after{display:n
  .tkbar select{margin-inline-start:0;width:100%}.tklbl{min-width:0;flex:1}.tknav{flex:1}.tdrow{grid-template-columns:1fr}}
 .tkdots{display:none;flex-wrap:wrap;gap:3px;justify-content:center}.tkdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
 @media (prefers-reduced-motion:reduce){#tdlg[open]{animation:none}.seg .pill{transition:none}.tk{transition:none}}
+/* ===== form controls & badges: one consistent, formal look ===== */
+/* every dropdown: same chevron, height, radius and focus ring */
+select.in-s,.tkbar select,#tdlg select,.lrow select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline:12px 36px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6f9f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:15px;border:1px solid var(--line2);border-radius:11px;color:var(--tx);font-weight:600;transition:border-color .2s,box-shadow .2s,background-color .2s}
+select.in-s:hover,.tkbar select:hover,#tdlg select:hover,.lrow select:hover{border-color:#9cc0de}
+select.in-s:focus-visible,.tkbar select:focus-visible,#tdlg select:focus-visible,.lrow select:focus-visible{outline:none;border-color:var(--bl);box-shadow:0 0 0 4px #2f6f9f22}
+select option,select optgroup{font-family:inherit;color:var(--tx)}
+select optgroup{font-weight:800;color:var(--tx3)}
+/* the open list itself (Chrome/Edge with customizable select); other browsers keep their own list */
+@supports (appearance:base-select){
+ select.in-s,.tkbar select,#tdlg select,.lrow select{appearance:base-select;display:inline-flex;align-items:center}
+ select.in-s::picker-icon,.tkbar select::picker-icon,#tdlg select::picker-icon,.lrow select::picker-icon{display:none}
+ ::picker(select){appearance:base-select;border:1px solid #dbe4ee;border-radius:14px;padding:6px;margin-block:6px;background:#fff;box-shadow:0 22px 48px -16px #0b2a6b4d,0 4px 12px -6px #0b2a6b26;max-height:min(340px,60vh);overflow-y:auto;scrollbar-width:thin;min-width:anchor-size(width);opacity:0;translate:0 -4px;transition:opacity .16s ease,translate .16s ease,display .16s allow-discrete,overlay .16s allow-discrete}
+ ::picker(select):popover-open{opacity:1;translate:0 0}
+ @starting-style{::picker(select):popover-open{opacity:0;translate:0 -4px}}
+ select option{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--tx);cursor:pointer;white-space:nowrap;transition:background-color .12s}
+ select option:hover,select option:focus-visible{background:#eef4fa;color:var(--nv);outline:none}
+ select option:checked{background:#e2edf7;color:var(--nv);font-weight:800}
+ select option::checkmark{order:2;margin-inline-start:auto;color:var(--bl);font-weight:800}
+ select option[value=""]{color:var(--tx3);font-weight:500}
+ select optgroup{padding:6px 0 2px;font-size:11.5px;letter-spacing:.2px}
+ select optgroup+optgroup,select optgroup+option{border-top:1px solid #eef1f6;margin-top:4px}
+ select optgroup option{font-size:14px;letter-spacing:0}
+ @media (prefers-reduced-motion:reduce){::picker(select){transition:none}}
+}
+/* date fields: the site's own line calendar icon instead of the browser's picture icon */
+input[type=date]{cursor:pointer}
+input[type=date]::-webkit-calendar-picker-indicator{width:18px;height:18px;padding:2px;cursor:pointer;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6f9f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/18px no-repeat}
+input[type=date]::-webkit-calendar-picker-indicator:hover{background-color:#2f6f9f14}
+/* adding a person: a clear "add" pill with a person-plus mark */
+select.in-s.add{min-height:36px;padding-inline:34px 32px;border:1.5px dashed #9cc0de;border-radius:99px;background-color:#f4f8fc;color:var(--bl);font-size:13px;font-weight:800;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6f9f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6f9f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M19 8v6M16 11h6'/%3E%3C/svg%3E");background-position:left 11px center,right 12px center;background-size:14px,16px}
+select.in-s.add:hover{border-style:solid;background-color:#eaf2fa}
+/* a person on a project/system: one tidy chip, role picker inside, clear remove */
+.pch{min-height:36px;gap:6px;padding:3px 4px 3px 12px;border:1px solid var(--line2);border-radius:99px;background:#fff;box-shadow:0 1px 2px #0b2a6b0f;font-size:13px;font-weight:700;color:var(--nv)}
+.pch .pav{width:28px;height:28px}
+.pch select.rsel{min-height:28px;height:28px;padding-inline:10px 28px;background-position:left 8px center;background-size:12px;border-radius:99px;border:1px solid #d7e3ef;background-color:#f6f9fc;font-size:12px;font-weight:700}
+.pch button{width:26px;height:26px;border-radius:50%;color:#8a96aa}
+.pch button:hover{background:#fdeef2;color:#a3123f}
+/* people pickers in the task form: a check mark on the chosen ones */
+#tdlg .tdppl label{min-height:36px;padding:3px 12px 3px 4px}
+#tdlg .tdppl label:has(input:checked)::after{content:"";width:14px;height:14px;margin-inline-start:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+#tdlg .tdppl label:hover{border-color:#9cc0de}
+/* badges: same height, weight and shape everywhere */
+.st,.devb,.prl,.stb{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:99px;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap}
+.prl{min-height:20px;padding:0 8px;font-size:11px}
+.badge{gap:6px}
+/* filter chips: easier to hit, clearer selected state */
+.chip{min-height:32px;padding:4px 14px;font-weight:600}
+.chip:hover{border-color:#9cc0de;color:var(--nv)}
+.chip.on{font-weight:800;box-shadow:0 6px 14px -8px var(--bl)}
+.chip:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
 /* ===== page layout: the tab bar names the page, so each panel opens straight on its content ===== */
 :root{--r:16px}
 main{padding-top:24px}
@@ -953,8 +1004,185 @@ main{padding-top:24px}
 .sub::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:4px;height:1.1em;margin-top:-.55em;border-radius:4px;background:linear-gradient(var(--bl),var(--mg))}
 .panel>:first-child{margin-top:0}
 :root{--wrap:1200px}
+/* compact: the whole site one step smaller on laptop and desktop screens */
+@media (min-width:900px){html{zoom:.9}}
+@media (min-width:1600px){html{zoom:.95}}
+main{padding-top:20px}
+.hero{padding:26px 28px;margin-bottom:22px;gap:22px}
+.ph-h{margin-bottom:12px}
+.ph-h[style*="margin-top:34px"]{margin-top:26px!important}
+.eom{margin-bottom:18px}
+/* home: this week's tasks */
+.htk{margin:0 0 22px}
+.hk-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.hk{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--tx);text-decoration:none;box-shadow:0 1px 2px #0b2a6b0d;transition:border-color .15s,box-shadow .15s,transform .15s;overflow:hidden}
+a.hk:hover{border-color:#9cc0de;box-shadow:0 10px 24px -16px #0b2a6b55;transform:translateY(-1px)}
+.hk span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--tx3)}
+.hk span svg{width:15px;height:15px;stroke:var(--bl)}
+.hk b{font-size:24px;font-weight:800;color:var(--nv);line-height:1.1}
+.hk.late{border-color:#f0c0cd;background:linear-gradient(100deg,#fff1f4,#fff 70%)}.hk.late b{color:#a3123f}.hk.late span svg{stroke:#c8146a}
+.hk.prog i{position:absolute;inset-inline:0;bottom:0;height:4px;background:#e8eef5}
+.hk.prog i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:linear-gradient(90deg,#0a8f7a,#2fbf9f);border-radius:0 4px 4px 0}
+.hk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.hk-more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--bl);text-decoration:none}
+.hk-more:hover{text-decoration:underline}
+@media (max-width:900px){.hk-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.hk-row{grid-template-columns:repeat(2,minmax(0,1fr))}.hk.prog{grid-column:1/-1}.hk b{font-size:20px}}
 @media(min-width:1600px){:root{--wrap:1440px}}
 @media(max-width:640px){main{padding:18px 14px 56px}.pgbar{padding:8px 10px}.pgbar::before{width:100%}.pgbar .lsbs{width:100%}.pgbar .btn{flex:1}}
+/* ===== round 12: compact hero cards, filters, team page, attachments ===== */
+/* hero number cards: label and number on one line, small chart, one-line footnote */
+.hero .stats{gap:10px}
+.hero .stat:not(.wide){display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:12px 14px 10px}
+.hero .stat:not(.wide) .sh{grid-column:1;grid-row:1;gap:8px}
+.hero .stat:not(.wide) .v{grid-column:2;grid-row:1;font-size:32px;margin:0;line-height:1}
+.hero .stat:not(.wide) .viz{grid-column:1/-1;grid-row:2;height:12px;margin:10px 0 0}
+.hero .stat:not(.wide) .viz.dots i{flex:0 0 10px;height:10px}
+.hero .stat:not(.wide) .sf{grid-column:1/-1;grid-row:3;margin-top:8px;padding-top:7px;font-size:11px}
+.hero .stat:not(.wide) .si{width:32px;height:32px;border-radius:10px}
+.hero .stat:not(.wide) .si svg{width:17px;height:17px}
+.hero .stat:not(.wide) .sh .l{font-size:13px}
+.hero .stat .wm{width:76px;height:76px;bottom:-14px}
+.hero .stats{grid-auto-rows:auto;align-content:center}
+.hk-list .tkempty{grid-column:1/-1;min-height:0;padding:16px}
+/* projects filter */
+.stg{gap:8px}
+.sg{padding:8px 10px;border-radius:12px;gap:8px}
+.sgi{width:32px;height:32px;border-radius:10px}.sgi svg{width:17px;height:17px}
+.sgt b{font-size:13.5px}.sgt small{font-size:10.5px}
+.sgn{font-size:20px}
+.fbar{gap:10px;padding:12px}
+.fsearch input{min-height:40px}
+.ffoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line)}
+.fwho{display:flex;align-items:center;gap:10px}
+.fwho .flabel{width:44px;font-weight:700}
+.fwho select{width:auto;min-width:210px;min-height:36px;font-size:13.5px}
+.fcount{margin-inline-start:auto;font-size:12.5px;color:var(--tx3)}
+.fcount b{color:var(--nv);font-weight:800}
+.fclr{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid #f0c0cd;background:#fff5f7;color:#a3123f;border-radius:99px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.fclr:hover{background:#fde4ea}
+.fclr.hidden{display:none}
+@media (max-width:760px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}.sgt small{display:none}.fwho{width:100%}.fwho select{flex:1;min-width:0}.fcount{margin-inline-start:0}}
+/* tasks header: calendar line icon in a glass tile */
+.tkcal{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ffffff24,#ffffff0d);border:1px solid #ffffff2e;color:#cfe3f3;box-shadow:inset 0 1px 0 #ffffff26}
+.tkcal svg{width:26px;height:26px;stroke:currentColor}
+/* team page */
+.tstat{gap:10px;margin-bottom:14px}
+.ts{padding:12px 14px}
+#eom .eom.big{padding:16px 22px;margin-bottom:14px}
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:16px;box-shadow:var(--sh)}
+.tbar .fsearch{flex:1 1 260px}
+.tbar .fg{flex:2 1 400px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.mgr{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.tgh{margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:15px}
+.tgh:first-child{margin-top:0}
+.tgh.hidden,.person.hidden{display:none}
+.card.person{padding:14px 14px 12px;gap:12px}
+.card.person .av.role{width:42px;height:42px;border-radius:13px}
+.card.person .pn{font-size:15.5px;line-height:1.35}
+.card.person .ptl{font-size:11.5px}
+.card.person .pc{margin-top:10px;padding-top:8px;font-size:11.5px}
+.card.person .plist{gap:5px;margin-top:6px}
+.card.person .plist span{font-size:11.5px;padding:3px 8px 3px 10px}
+/* attachments */
+.atts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.atts:empty{display:none}
+.attl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.attl li{display:flex;align-items:center;gap:6px}
+.attl a{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#f8fafd;color:var(--tx);text-decoration:none;font-size:12.5px;font-weight:600;transition:border-color .15s,background .15s}
+.attl a:hover{border-color:#9cc0de;background:#fff}
+.attl a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attl a small{flex:none;color:var(--tx3);font-size:11px}
+.attl .fx{flex:none;width:30px;height:22px;display:grid;place-items:center;border-radius:6px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.2px;color:#fff;background:#6b7a90}
+.attl .fx.w{background:#2b579a}.attl .fx.x{background:#217346}.attl .fx.p{background:#c43e1c}.attl .fx.f{background:#b3261e}.attl .fx.i{background:#7a4bc2}
+.attx{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--tx3);cursor:pointer}
+.attx svg{width:14px;height:14px}
+.attx:hover,.attx.sure{border-color:#f0c0cd;background:#fde4ea;color:#a3123f}
+.attb{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:32px;padding:0 12px;border:1.5px dashed #9cc0de;border-radius:99px;color:var(--bl);font-size:12.5px;font-weight:700;cursor:pointer;background:#f5f9fd;transition:background .15s,border-color .15s}
+.attb:hover{background:#eaf2f8;border-color:var(--bl)}
+.attb svg{width:15px;height:15px}
+.attb.busy{opacity:.6;pointer-events:none}
+.attb.busy span::after{content:"…"}
+.attb:focus-within{outline:2px solid var(--bl);outline-offset:2px}
+.dc{align-items:flex-start}
+.dcb{flex:1;min-width:0}
+.dcb .atts{margin-top:8px}
+/* views inside المشاريع: cards / roadmap / budget */
+.subtabs{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px #0b2a6b0d}
+.subtabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border:0;border-radius:10px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--tx2);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.subtabs button svg{width:16px;height:16px;stroke:currentColor}
+.subtabs button:hover{background:#eef4fa;color:var(--nv)}
+.subtabs button.on{background:var(--nv);color:#fff;box-shadow:0 6px 14px -8px var(--nv)}
+.subtabs button:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+/* projects filter, simplified: stage pills + one tools row */
+.fbar{gap:10px;padding:10px}
+.stg{display:flex;gap:4px;padding:4px;background:#f3f6fa;border-radius:12px;overflow-x:auto;scrollbar-width:none}
+.sg{flex:1 0 auto;justify-content:center;gap:8px;padding:0 14px;min-height:40px;border:0;border-radius:9px;background:none;box-shadow:none}
+.sg::before,.sgt small{display:none}
+.sg:hover{transform:none;background:#fff}
+.sgi{width:auto;height:auto;background:none!important;color:var(--tx3)}.sgi svg{width:17px;height:17px}
+.sgt{flex:none}.sgt b{font-size:13.5px;color:var(--tx2);font-weight:700}
+.sgn{font-size:12px;font-weight:800;min-width:24px;height:22px;padding:0 7px;border-radius:99px;display:grid;place-items:center;background:#e6ecf3;color:var(--tx2)}
+.sg.on{background:#fff;border:0;box-shadow:0 1px 2px #0b2a6b1a,0 4px 12px -6px #0b2a6b33}
+.sg.on .sgi{color:var(--c)}.sg.on .sgt b{color:var(--nv);font-weight:800}.sg.on .sgn{background:var(--c);color:#fff}
+.ftools{display:grid;grid-template-columns:1fr 190px 210px;gap:8px}
+.ftools .fsearch input,.ftools select{min-height:40px;font-size:13.5px}
+.ftools select{width:100%}
+@media (max-width:760px){.ftools{grid-template-columns:1fr 1fr}.ftools .fsearch{grid-column:1/-1}.sg{padding:0 10px}}
+/* hero balance: both columns end level, no empty block */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+.hero>.rv:first-child{justify-content:center}
+.hside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hside .stats{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+.hside #hbud{margin:0;padding:0}
+.hero .stat:not(.wide) .sf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sfP{flex-wrap:nowrap;overflow:hidden}
+.hside .stat:not(.wide){padding:10px 12px 9px;column-gap:6px}
+.hside .stat:not(.wide) .sh{gap:6px;min-width:0}
+.hside .stat:not(.wide) .sh .l{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hside .stat:not(.wide) .si{width:26px;height:26px;border-radius:8px}.hside .stat:not(.wide) .si svg{width:14px;height:14px}
+.hside .stat:not(.wide){grid-template-columns:minmax(0,1fr)}
+.hside .stat:not(.wide) .sh{grid-column:1;grid-row:1}
+.hside .stat:not(.wide) .v{grid-column:1;grid-row:2;font-size:28px;margin-top:8px}
+.hside .stat:not(.wide) .viz{grid-row:3}.hside .stat:not(.wide) .sf{grid-row:4}
+@media (max-width:1100px){.hside .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+/* team page: one panel per group, panels packed in columns */
+#g-mgr.mgr{display:block;columns:3 330px;column-gap:14px}
+#g-mgr>*{break-inside:avoid;margin:0 0 14px;width:100%}
+.tgrp{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 1px 2px #0b2a6b0d,0 12px 28px -22px #0b2a6b55}
+.tgrp.hidden{display:none}
+.tgrp .tgh{display:flex;align-items:center;gap:8px;margin:2px 4px 12px;padding:0;border:0;font-size:14.5px}
+.tgrp .tgh svg{width:17px;height:17px}
+.tgrp .tgh .num{margin-inline-start:auto}
+.tgl{display:flex;flex-direction:column;gap:8px}
+.tgl .card.person{margin:0;box-shadow:none;border:1px solid var(--line);border-inline-start:3px solid var(--rc,var(--line));border-top-width:1px;border-radius:12px;padding:10px 12px;gap:10px;transition:border-color .15s,box-shadow .15s}
+.tgl .card.person:hover{border-color:color-mix(in srgb,var(--rc) 45%,#fff);box-shadow:0 8px 20px -14px color-mix(in srgb,var(--rc) 70%,transparent);transform:none}
+.tgl .card.person .flower,.tgl .card.person>svg.fl{display:none}
+.tgl .card.person .av.role{width:38px;height:38px;border-radius:11px}
+.tgl .card.person .av.role svg{width:19px;height:19px}
+.tgl .card.person .pn{font-size:14.5px}
+.tgl .card.person .pc{margin-top:8px;padding-top:7px}
+.tgl .card.person.star{background:linear-gradient(90deg,#fffaf0,#fff 60%);border-color:#efc757}
+@media (max-width:700px){#g-mgr.mgr{columns:1}}
+.tbar .fg{flex-wrap:wrap;overflow:visible}
+.tgl .plist.empty{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+/* team number cards: clickable */
+button.ts{font:inherit;text-align:right;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+button.ts:hover{border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 10px 24px -16px var(--c);transform:translateY(-1px)}
+button.ts.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent),0 10px 24px -16px var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 7%,#fff),#fff 70%)}
+button.ts.on .tsi{background:var(--c);color:#fff}
+button.ts>svg:last-child{position:absolute;inset-inline-end:12px;top:50%;width:16px;height:16px;margin-top:-8px;stroke:var(--tx3);opacity:.5;transition:opacity .15s,transform .15s}
+button.ts:hover>svg:last-child{opacity:1;transform:translateX(-2px)}
+button.ts:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+/* one-row header: logo | tabs | tools */
+header .bar{padding:6px 20px;gap:18px}
+header .bar .tabs{flex:1;min-width:0;max-width:none;margin:0;padding:0;align-self:stretch;align-items:stretch}
+header .bar .tab{display:flex;align-items:center;padding:0 12px}
+header .bar .tab[aria-selected=true]::after{right:12px;left:12px}
+header .brand img{height:34px}
+header .bar .tools{margin-inline-start:0;flex:none}
+@media (max-width:900px){header .bar{flex-wrap:wrap;row-gap:4px}header .bar .tabs{order:3;flex-basis:100%;min-height:42px}header .bar .tools{margin-inline-start:auto}}
 </style>
 </head>
 <body>
@@ -963,13 +1191,13 @@ main{padding-top:24px}
 <header>
  <span class="saved" id="saved" role="status" aria-live="polite">تم الحفظ</span>
  <div class="bar">
-  <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"></div>
+  <div class="brand"><img id="brandLogo" src="data:image/png;base64,__LOGO__" alt="قسم تقنية المعلومات"></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام الخطة"></nav>
   <div class="tools">
    <span class="state" id="state"><i></i><span>نسخة للعرض</span></span>
    <button class="btn hidden" id="editBtn" type="button" aria-pressed="false"></button>
   </div>
  </div>
- <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام الخطة"></nav>
 </header>
 
 <main>
@@ -979,10 +1207,13 @@ main{padding-top:24px}
     <h1 aria-label="خطة أعمال ٢٠٢٧"><span class="hwrap"><span class="hw" style="--dur:2s;--dl:.35s">خطة أعمال</span></span> <span class="hwrap y" style="--ul:3.2s"><span class="hw" style="--dur:.9s;--dl:2.3s">٢٠٢٧</span></span><canvas id="hcv" aria-hidden="true"></canvas></h1>
     <div class="hph" id="hph"></div>
     <a class="nxt" id="nxt" href="#road"></a>
-    <div id="hbud"></div>
    </div>
-   <div class="stats" id="stats"></div>
+   <div class="hside"><div class="stats" id="stats"></div><div id="hbud"></div></div>
   </div>
+  <section class="hsec htk" aria-labelledby="htk-h">
+   <div class="ph-h"><div><h2 id="htk-h" data-tk="home-tasks">مهام هذا الأسبوع</h2></div><a class="more" href="#tasks">كل المهام ←</a></div>
+   <div id="h-tasks"></div>
+  </section>
   <div id="eom-h"></div>
   <div class="ph-h"><div><h2 data-tk="home-plan">مشاريع الخطة</h2></div><a class="more" href="#plan">كل المشاريع ←</a></div>
   <div class="glance" id="glance"></div>
@@ -1007,9 +1238,12 @@ main{padding-top:24px}
  <section class="panel" id="p-plan" role="tabpanel">
   <div class="fbar rv" role="group" aria-label="تصفية المشاريع">
    <div class="stg" id="fp" aria-label="مرحلة المشروع"></div>
-   <label class="fsearch"><span id="fqi"></span><input id="fq" type="search" placeholder="ابحث باسم المشروع أو وصفه" aria-label="ابحث في المشاريع"></label>
-   <div class="frow"><span class="flabel">الحالة</span><div class="fg" id="fs"></div></div>
-   <div class="frow"><span class="flabel">الفريق</span><div class="fg" id="fm"></div></div>
+   <div class="ftools">
+    <label class="fsearch"><span id="fqi"></span><input id="fq" type="search" placeholder="ابحث باسم المشروع أو وصفه" aria-label="ابحث في المشاريع"></label>
+    <select class="in-s" id="fs" aria-label="تصفية حسب الحالة"></select>
+    <select class="in-s" id="fm" aria-label="تصفية حسب الموظف"></select>
+   </div>
+   <div hidden><span id="fcount"></span><button class="hidden" type="button" id="fclr"></button></div>
   </div>
   <div class="psec" data-ph="plan"><h3 data-tk="plan-plan" class="sub">مخطط له · خطة ٢٠٢٧</h3><div class="grid" id="g-plan"></div></div>
   <div class="psec" data-ph="cur"><h3 data-tk="plan-cur" class="sub">قيد التطوير</h3><div class="grid" id="g-now"></div></div>
@@ -1040,6 +1274,7 @@ main{padding-top:24px}
  <section class="panel" id="p-mgr" role="tabpanel">
   <div class="tstat" id="tstat"></div>
   <div id="eom"></div>
+  <div class="empty hidden" id="tempty">لا أحد يطابق البحث</div>
   <div class="mgr" id="g-mgr"></div>
  </section>
 
@@ -1105,7 +1340,10 @@ const TPL_URL="https://aol365-my.sharepoint.com/:f:/r/personal/hanan_aol_edu_sa/
 const TPL={rep:["04_قالب التقارير.docx","docx","قالب التقارير"],pres:["01_قالب العروض التقديمية.pptx","pptx","قالب العروض التقديمية"],plan:["03_قالب الخطط والتوثيق.docx","docx","قالب الخطط والتوثيق"],guide:["02_قالب الأدلة الإرشادية.pptx","pptx","قالب الأدلة الإرشادية"],info:["06_قالب الإنفوجرافيك.pptx","pptx","قالب الإنفوجرافيك"],appr:["نموذج طلب الاعتماد.docx","docx","نموذج طلب الاعتماد"]};
 let GOV=[["تقرير حالة","شهري","مدير القسم","rep"],["مراجعة","كل ربع","الإدارة العليا","pres"],["هذا الموقع","طوال السنة","فريق القسم","plan"],["تقرير ختامي","ديسمبر","الإدارة العليا","rep"]];
 const NO_MGR="لم يُحدَّد";
-const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["tasks","المهام"],["road","خارطة الطريق"],["ops","الأنظمة التشغيلية"],["budget","الميزانية"],["mgr","الفريق"],["swot","التحليل"]];
+const TABS=[["home","الملخص والأهداف"],["plan","المشاريع"],["tasks","المهام"],["ops","الأنظمة التشغيلية"],["mgr","الفريق"],["swot","التحليل"]];
+/* views that live inside a main tab: the roadmap and the budget sit under المشاريع */
+const SUBS={plan:[["plan","البطاقات","p_layers"],["road","خارطة الطريق","flag"],["budget","الميزانية","wallet"]]};
+const SUBOF={road:"plan",budget:"plan"};
 /* project stages, named the technical way: planned → in development → in production */
 const PHASE_F=[["all","كل المشاريع","grid","#0b2a6b","كل المراحل"],["plan","مخطط له","compass","#1f6fd6","خطة ٢٠٢٧"],["cur","قيد التطوير","code","#d97706","يُبنى الآن"],["done","في الإنتاج","rocket","#0a8f7a","يعمل ومُسلَّم"]];
 /* budget: amounts are in thousands; each amount carries its own currency (no conversion is made) */
@@ -1188,7 +1426,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 
 /* ===== state ===== */
 let db=null, assets=null, editing=false, fP="all", fS="all", fM="all", fQ="", tab="home", otherT=null;
-const over={projects:{},goals:{},team:{},systems:{},budget:{},tasks:{}};   // db docs by id, per collection
+const over={projects:{},goals:{},team:{},systems:{},budget:{},tasks:{},files:{}};   // db docs by id, per collection
 const shown=new Set();                // panels already revealed once
 const merged=(base,col,blank)=>{
  const m=new Map(base.map(x=>[x.id,{...x}]));
@@ -1223,9 +1461,9 @@ const pc=id=>(BASE.find(p=>p.id===id)||{c:"#0b2a6b"}).c||"#0b2a6b";
 /* ===== saving ===== */
 let savedT;
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const KEYS={tasks:["n","d","who","p","x","st","t","o","del"],projects:["ph","s","n","st","who","roles","logo","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","roles","logo","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
+const KEYS={files:["n","size","ext","ref","t","del"],tasks:["n","d","who","p","x","st","t","o","del"],projects:["ph","s","n","st","who","roles","logo","docs","lo","hi","cur","date","kpi","ab","del"],goals:["p","n","t","o","del"],team:["n","t","x","sm","sr","sw","o","del"],systems:["n","d","c","ic","o","tasks","who","roles","logo","del"],budget:["n","p","lo","hi","cur","note","o","del"]};
 const budItems=()=>merged(BASE_BUD,"budget",{n:"",p:"",lo:null,hi:null,cur:"SAR",note:"",o:0}).sort((a,b)=>(a.o||0)-(b.o||0));
-const LIST={tasks:()=>tasks(),projects,goals,team:members,systems,budget:budItems};
+const LIST={files:()=>Object.entries(over.files).map(([id,f])=>({id,...f})),tasks:()=>tasks(),projects,goals,team:members,systems,budget:budItems};
 /* money helpers */
 const curOf=x=>CUR[x.cur]?x.cur:"SAR";
 const hasAmt=x=>x.lo!=null&&x.lo!==""&&!isNaN(x.lo);
@@ -1244,19 +1482,29 @@ async function save(col,id,patch){
 function alertBox(t){const s=$("#saved");s.textContent=t;s.style.color="#ffd0d6";s.classList.add("on");setTimeout(()=>{s.classList.remove("on");s.textContent="تم الحفظ";s.style.color=""},3500)}
 
 /* ===== tabs ===== */
+(function(){const im=new Image();im.onload=function(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
+ x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();
+ const h=im.naturalHeight,w=Math.round(h*1.06);x.drawImage(im,0,0,w,h,5,6,54,52);
+ try{$("#favi").href=c.toDataURL("image/png")}catch(e){}};im.src=$("#brandLogo").src})();
 $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" data-tab="${k}" type="button">${flower("tf")}${l}</button>`).join("");
 function showTab(k,push){
  if(k==="now"||k==="past"){fP=k==="now"?"cur":"done";k="plan";push=true;render()}   /* old links to the merged tabs */
- if(!TABS.some(t=>t[0]===k))k="home";
- tab=k;
- $$(".tab").forEach(b=>{const on=b.dataset.tab===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})});
+ if(!TABS.some(t=>t[0]===k)&&!SUBOF[k])k="home";
+ tab=k;const top=SUBOF[k]||k;
+ $$(".subtabs button").forEach(b=>{const on=b.dataset.sub===k;b.setAttribute("aria-current",on?"page":"false");b.classList.toggle("on",on)});
+ $$(".tab").forEach(b=>{const on=b.dataset.tab===top;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})});
  $$(".panel").forEach(p=>p.classList.toggle("show",p.id==="p-"+k));
  if(push&&location.hash!=="#"+k)history.replaceState(null,"","#"+k);
  reveal($("#p-"+k));
  window.scrollTo({top:0});
 }
+Object.entries(SUBS).forEach(([top,L])=>L.forEach(([k])=>{const pn=$("#p-"+k);if(!pn)return;
+ const nav=document.createElement("nav");nav.className="subtabs";nav.setAttribute("aria-label","عرض المشاريع");
+ nav.innerHTML=L.map(([v,l,ic])=>`<button type="button" data-sub="${v}">${ico(ic)}<span>${l}</span></button>`).join("");
+ pn.prepend(nav)}));
+document.addEventListener("click",e=>{const b=e.target.closest(".subtabs button");if(b)showTab(b.dataset.sub,true)});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.tab,true)});
-$("#tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const i=TABS.findIndex(t=>t[0]===tab),d=e.key==="ArrowLeft"?1:-1,n=TABS[(i+d+TABS.length)%TABS.length][0];showTab(n,true);$("#t-"+n).focus()});
+$("#tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const i=TABS.findIndex(t=>t[0]===(SUBOF[tab]||tab)),d=e.key==="ArrowLeft"?1:-1,n=TABS[(i+d+TABS.length)%TABS.length][0];showTab(n,true);$("#t-"+n).focus()});
 addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
 
 /* ===== reveal + counters ===== */
@@ -1401,10 +1649,10 @@ $("#months").innerHTML=MON.map(m=>`<span>${m}</span>`).join("");
      ${mst.map((r,k)=>`<div class="ms ${k%2?"dn":"up"}${r[0]<1?" s":r[0]>10.8?" e":""}" style="right:${pct(r[0])};--d:calc(var(--D) * ${(r[0]/12).toFixed(3)})"><span class="dia"></span><span class="ml"><b>${r[2]}</b><em>${r[3]}</em></span></div>`).join("")}</div>
     ${mst.length?`<ul class="lms">${mst.map(r=>`<li><b>${r[2]}</b><em>${r[3]}</em></li>`).join("")}</ul>`:""}
    </div>`}).join("");}
-$("#g-swot").innerHTML=SWOT.map((s,i)=>`<article class="card sw rv" style="--i:${i};--c:${s[1]}">${flower()}<h3>${s[0]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
-$("#g-dec").innerHTML=DECISIONS.map((d,i)=>`<div class="dc rv" style="--i:${i}">${flower()}<span class="num">${i+1}</span><b>${d[0]}</b><em>${d[1]}</em></div>`).join("");
+$("#g-swot").innerHTML=SWOT.map((s,i)=>`<article class="card sw rv" style="--i:${i};--c:${s[1]}">${flower()}<h3>${s[0]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul>${attBox("swot:"+s[0])}</article>`).join("");
+$("#g-dec").innerHTML=DECISIONS.map((d,i)=>`<div class="dc rv" style="--i:${i}">${flower()}<span class="num">${i+1}</span><div class="dcb"><b>${d[0]}</b>${attBox("dec:"+d[0])}</div><em>${d[1]}</em></div>`).join("");
 const tplA=(k,cls)=>{const f=TPL[k];return `<a class="${cls}" href="${TPL_URL}" target="_blank" rel="noopener noreferrer" title="${esc(f[0])}"><i class="fx ${f[1]}">${f[1]==="docx"?"W":"P"}</i><span>${f[2]}</span>${ico("ext")}</a>`};
-$("#g-gov").innerHTML=GOV.map((g,i)=>`<div class="card gv rv" style="--i:${i}">${flower()}<b>${g[0]}</b><span>${g[1]}</span><small>${g[2]}</small><div class="gvt"><em>النموذج المعتمد</em>${tplA(g[3],"tpl")}</div></div>`).join("")
+$("#g-gov").innerHTML=GOV.map((g,i)=>`<div class="card gv rv" style="--i:${i}">${flower()}<b>${g[0]}</b><span>${g[1]}</span><small>${g[2]}</small>${attBox("gov:"+g[0])}<div class="gvt"><em>النموذج المعتمد</em>${tplA(g[3],"tpl")}</div></div>`).join("")
  +`<a class="card tpk rv" style="--i:4" href="${TPL_URL}" target="_blank" rel="noopener noreferrer">${flower()}<div class="tpk-h"><span class="tpk-i">${ico("file")}</span><div><b>قوالب تقنية المعلومات</b><small>المجلد الموحّد للقسم على OneDrive · ${Object.keys(TPL).length} قوالب وشعارات القسم</small></div><span class="tpk-go">فتح المجلد ${ico("ext")}</span></div><div class="tpk-l">${Object.values(TPL).map(f=>`<span><i class="fx ${f[1]}">${f[1]==="docx"?"W":"P"}</i>${f[2]}</span>`).join("")}</div></a>`;
 
 }
@@ -1423,7 +1671,7 @@ const byRole=(list,roles)=>roles?[...list].sort((a,b)=>(projRole(roles,list,a)==
 const roleTag=k=>k?`<span class="prl" style="--rl:${PROLE[k][1]}">${PROLE[k][0]}</span>`:"";
 const whoRo=(list,roles)=>list.length?`<div class="ppl ro">${byRole(list,roles).map(id=>{const k=projRole(roles,list,id),job=memberRole(id);return `<span class="pp2"${job?` title="${esc(job[0])}"`:""}>${pav(id)}<span>${esc(memberName(id))}${roles?(k?`<small>${roleTag(k)}</small>`:""):(job?`<small>${esc(job[0])}</small>`:"")}</span></span>`}).join("")}</div>`:`<b class="ro none">${NO_MGR}</b>`;
 const roleSel=(roles,list,id)=>roles?`<select class="in-s rsel" data-prole="${esc(id)}" aria-label="دور ${esc(memberName(id))} في المشروع">${opt("","حدد الدور",projRole(roles,list,id))}${Object.entries(PROLE).map(([k,v])=>opt(k,v[0],projRole(roles,list,id))).join("")}</select>`:"";
-const whoEd=(list,roles)=>`<div class="who ed">${list.map(id=>`<span class="pch">${pav(id)}${esc(memberName(id))}${roleSel(roles,list,id)}<button type="button" data-act="who-rm" data-m="${esc(id)}" aria-label="إزالة ${esc(memberName(id))}">×</button></span>`).join("")}${members().some(m=>!list.includes(m.id))?`<select class="in-s add" data-who="1" aria-label="إضافة موظف">${opt("","+ إضافة موظف","")}${members().filter(m=>!list.includes(m.id)).map(m=>opt(m.id,m.n,"")).join("")}</select>`:""}</div>`;
+const whoEd=(list,roles)=>`<div class="who ed">${list.map(id=>`<span class="pch">${pav(id)}${esc(memberName(id))}${roleSel(roles,list,id)}<button type="button" data-act="who-rm" data-m="${esc(id)}" aria-label="إزالة ${esc(memberName(id))}">×</button></span>`).join("")}${members().some(m=>!list.includes(m.id))?`<select class="in-s add" data-who="1" aria-label="إضافة موظف">${opt("","إضافة موظف","")}${members().filter(m=>!list.includes(m.id)).map(m=>opt(m.id,m.n,"")).join("")}</select>`:""}</div>`;
 const docHref=d=>d.a?"/_blob/"+encodeURIComponent(d.a):(/^https:\/\//i.test(d.u||"")?d.u:"");
 function docsHtml(p){
  const list=p.docs.map((d,k)=>{const h=docHref(d);return `<li>${ico("file")}${h?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(d.t||"مستند")}</a>`:`<span>${esc(d.t||"مستند")}</span>`}<button class="x ed" type="button" data-act="doc-rm" data-k="${k}" aria-label="حذف المستند">×</button></li>`}).join("");
@@ -1495,7 +1743,7 @@ function render(){
  const act=document.activeElement;
  if(act&&act.matches("main input,main select")){pending=true;return}
  pending=false;
- renderTasks();
+ renderTasks();homeTasks();renderAtts();setTimeout(applyTeam);
  const P=projects();
  $("#g-goals").innerHTML=goals().map(goalCard).join("")+addTile("add-goal","إضافة هدف");
  $("#glance").innerHTML=P.filter(p=>p.ph==="plan").map(p=>`<a class="gl" href="#plan" style="--c:${pc(p.id)}">${picon(p,"pico sm")}<b>${esc(p.s)}</b><span class="d">${ico("cal")}${esc(p.date)}</span>${+p.hi||+p.lo?`<span class="d">${ico("wallet")}${amt(p)}</span>`:""}<span class="gf">${stHtml(p.st)}${p.who.length?`<span class="gw">${p.who.slice(0,3).map(pav).join("")}</span>`:""}</span></a>`).join("");
@@ -1516,7 +1764,7 @@ function render(){
  </article>`).join("")+addTile("sys-add","إضافة نظام");
  /* team overview: size, titles set, people on projects, projects still without a team */
  {const withT=M.filter(m=>m.t).length,onP=M.filter(m=>P.some(p=>p.who.includes(m.id))).length,noTeam=P.filter(p=>!p.who.length).length;
-  $("#tstat").innerHTML=[["p_users",M.length,"أعضاء الفريق","#1f6fd6"],["brief",withT,"مسمى وظيفي محدد","#6a3fc4"],["p_check",onP,"مُسنَدون لمشاريع","#0a8f7a"],["p_folder",noTeam,"مشاريع بلا فريق","#b06f00"]].map(([ic,n,l,c])=>`<div class="ts" style="--c:${c}"><span class="tsi">${ico(ic)}</span><b class="num">${n}</b><small>${l}</small></div>`).join("")}
+  $("#tstat").innerHTML=[["all","p_users",M.length,"أعضاء الفريق","#1f6fd6"],["titled","brief",withT,"مسمى وظيفي محدد","#6a3fc4"],["assigned","p_check",onP,"مُسنَدون لمشاريع","#0a8f7a"],["noteam","p_folder",noTeam,"مشاريع بلا فريق","#b06f00"]].map(([k,ic,n,l,c])=>`<button type="button" class="ts${tF===k?" on":""}" data-tf="${k}" aria-pressed="${tF===k}" style="--c:${c}"><span class="tsi">${ico(ic)}</span><b class="num">${n}</b><small>${l}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`).join("")}
  /* employee of the month: one member, shown as a featured gold card */
  {const s=M.find(m=>m.sm),r=s&&roleOf(s.t);
   const card=(cls)=>s?`<section class="eom ${cls}" aria-label="موظف الشهر"><div class="eomstar" aria-hidden="true">${ico("star")}</div>
@@ -1526,9 +1774,9 @@ function render(){
  /* team: every member with the projects and systems they are on */
  const none=P.filter(p=>!p.who.length);
  const gi=m=>{const k=TGROUPS.findIndex(g=>g[0]===m.g);return k<0?99:k},MG=[...M].sort((a,b)=>gi(a)-gi(b)||(a.o||0)-(b.o||0));
- $("#g-mgr").innerHTML=MG.map((m,i)=>{const g=TGROUPS[gi(m)],head=(i===0||gi(MG[i-1])!==gi(m))?`<h3 class="tgh">${ico(g?g[2]:"p_users")}${g?g[1]:"أعضاء آخرون"}<span class="num">${MG.filter(x=>gi(x)===gi(m)).length}</span></h3>`:"";const mp=P.filter(p=>p.who.includes(m.id)),ms=S.filter(s=>s.who.includes(m.id));
+ $("#g-mgr").innerHTML=MG.map((m,i)=>{const g=TGROUPS[gi(m)],head=(i===0||gi(MG[i-1])!==gi(m))?(i?"</div></section>":"")+`<section class="tgrp" data-tg="${gi(m)}"><h3 class="tgh" data-tg="${gi(m)}">${ico(g?g[2]:"p_users")}${g?g[1]:"أعضاء آخرون"}<span class="num">${MG.filter(x=>gi(x)===gi(m)).length}</span></h3><div class="tgl">`:"";const mp=P.filter(p=>p.who.includes(m.id)),ms=S.filter(s=>s.who.includes(m.id));
   const r=roleOf(m.t),known=!m.t||ROLES.some(x=>x[0]===m.t),other=otherT===m.id||!known,xn=/^\d+$/.test(String(m.x||"").trim());
-  return head+`<article class="card person${m.sm?" star":""} ${rvCls("p-mgr")}" style="--i:${i%3};--rc:${r?r[2]:"#8a96b0"}" data-mid="${esc(m.id)}">${flower()}
+  return head+`<article class="card person${m.sm?" star":""} ${rvCls("p-mgr")}" style="--i:${i%3};--rc:${r?r[2]:"#8a96b0"}" data-mid="${esc(m.id)}" data-tg="${gi(m)}" data-tt="${m.t?1:0}" data-ta="${mp.length||ms.length?1:0}" data-tq="${esc((m.n+" "+(m.t||"")).toLowerCase())}">${flower()}
   <div class="av role${r?"":" none"}" title="${esc(r?r[0]:"لم يُحدَّد المسمى")}">${ico(r?r[1]:"user")}</div>
   <div style="flex:1;min-width:0">${m.sm?`<span class="stb" title="موظف الشهر">${ico("star")}موظف الشهر · ${esc(m.sm)}</span>`:""}<h3 class="ro pn">${esc(m.n)}</h3>
   <div class="ro ptl${r?"":" none"}">${r?esc(r[0]):"لم يُحدَّد المسمى الوظيفي"}</div>${m.x?`<div class="ro pxp">${ico("clock")}<span>${esc(expText(m.x))}</span></div>`:""}
@@ -1542,9 +1790,9 @@ function render(){
     <label class="fld"><span>سبب التكريم</span><input class="in-t" data-mf="sr" value="${esc(m.sr||"")}" placeholder="اختياري"></label>
     <label class="fld"><span>المكافأة</span><input class="in-t" data-mf="sw" value="${esc(m.sw||"")}" placeholder="اختياري — مثال: قسيمة 500 ريال أو يوم إجازة"></label>
     <button class="eomoff" type="button" data-act="star-off">إلغاء اللقب</button></div>`:`<button class="btn sm starbtn" type="button" data-act="star-on">${ico("star")}اختيار موظف الشهر</button>`}</div>
-  <div class="pc"><span class="num">${mp.length}</span> ${mp.length>2&&mp.length<11?"مشاريع":"مشروع"} · <span class="num">${ms.length}</span> ${ms.length>2&&ms.length<11?"أنظمة":"نظام"}</div>
+  ${mp.length||ms.length?`<div class="pc"><span class="num">${mp.length}</span> ${mp.length>2&&mp.length<11?"مشاريع":"مشروع"} · <span class="num">${ms.length}</span> ${ms.length>2&&ms.length<11?"أنظمة":"نظام"}</div>`:""}
   ${mp.length||ms.length?`<div class="plist">${mp.map(p=>`<span>${picon(p,"pico xs")}${esc(p.s)}</span>`).join("")}${ms.map(s=>`<span class="sy">${ico("server")}${esc(s.n)}</span>`).join("")}</div>`:`<div class="plist empty">لم يُسنَد إلى مشروع بعد</div>`}
-  <div class="erow ed">${confirmDel==="m:"+m.id?`<span class="confirm">حذف ${esc(m.n)} من الفريق؟</span><button class="btn sm del" type="button" data-act="mdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="mdel">حذف</button>`}</div></div></article>`}).join("")+
+  <div class="erow ed">${confirmDel==="m:"+m.id?`<span class="confirm">حذف ${esc(m.n)} من الفريق؟</span><button class="btn sm del" type="button" data-act="mdel-yes">نعم، احذف</button><button class="btn sm" type="button" data-act="del-no">إلغاء</button>`:`<button class="btn sm del" type="button" data-act="mdel">حذف</button>`}</div></div></article>`}).join("")+(MG.length?"</div></section>":"")+
   (none.length?`<article class="card person ${rvCls("p-mgr")}" data-mid="none">${flower()}<div class="av none">؟</div><div><h3 class="pn">${NO_MGR}</h3><div class="pc"><span class="num">${none.length}</span> ${none.length>2&&none.length<11?"مشاريع":"مشروع"} بلا فريق</div><div class="plist">${none.map(p=>`<span>${picon(p,"pico xs")}${esc(p.s)}</span>`).join("")}</div></div></article>`:"")+
   addTile("mem-add","إضافة موظف");
  /* project filters: phase (segmented), status and team (chips with counts) */
@@ -1556,8 +1804,8 @@ function render(){
  /* stage tiles: icon, name, a short hint and the count; the chosen one fills with its colour */
  $("#fp").innerHTML=PHASE_F.map(([k,l,ic,c,hint])=>{const n=P.filter(p=>k==="all"||p.ph===k).length;
   return `<button class="sg ${k===fP?"on":""}" type="button" data-k="${k}" aria-pressed="${k===fP}" style="--c:${c}"><span class="sgi">${ico(ic)}</span><span class="sgt"><b>${l}</b><small>${hint}</small></span><span class="sgn num">${n}</span></button>`}).join("");
- $("#fs").innerHTML=[["all","الكل"]].concat(Object.keys(STATUS).filter(k=>used.includes(k)).map(k=>[k,STATUS[k][0]])).map(([k,l])=>`<button class="chip ${k===fS?"on":""}" type="button" data-k="${k}" aria-pressed="${k===fS}">${k!=="all"?`<span class="d" style="background:${STATUS[k][1]}"></span>`:""}${l}${k!=="all"?cnt(p=>p.st===k):""}</button>`).join("");
- $("#fm").innerHTML=[["all","الكل"]].concat(fms).map(([k,l])=>`<button class="chip pp ${k===fM?"on":""}" type="button" data-k="${esc(k)}" aria-pressed="${k===fM}">${k==="none"?`<i class="mini none">؟</i>`:k!=="all"?roleIco(memberRole(k),"ri sm"):""}${esc(l)}${k!=="all"?cnt(p=>k==="none"?!p.who.length:p.who.includes(k)):""}</button>`).join("");
+ $("#fs").innerHTML=[["all","كل الحالات"]].concat(Object.keys(STATUS).filter(k=>used.includes(k)).map(k=>[k,STATUS[k][0]])).map(([k,l])=>`<option value="${k}"${k===fS?" selected":""}>${l} (${k==="all"?P.length:P.filter(p=>p.st===k).length})</option>`).join("");
+ $("#fm").innerHTML=[["all","كل الفريق"]].concat(fms).map(([k,l])=>{const n=k==="all"?P.length:P.filter(p=>k==="none"?!p.who.length:p.who.includes(k)).length;return `<option value="${esc(k)}"${k===fM?" selected":""}>${esc(l)} (${n})</option>`}).join("");
  statBudget(P);
  {const PL=P.filter(p=>p.ph==="plan"),ks=[...new Set(PL.map(p=>p.st))];
   $("#sfP").innerHTML=ks.map(k=>`<span class="sfi"><i style="background:${(STATUS[k]||STATUS.n)[1]}"></i><span class="num">${PL.filter(p=>p.st===k).length}</span> ${(STATUS[k]||STATUS.n)[0]}</span>`).join("")}
@@ -1571,9 +1819,13 @@ function applyFilters(){
  $$(".psec").forEach(s=>{const inPh=fP==="all"||s.dataset.ph===fP;const any=[...s.querySelectorAll(".card")].some(c=>!c.classList.contains("hidden"));
   s.classList.toggle("hidden",!inPh||(!any&&!editing));s.querySelector(".sub").classList.toggle("hidden",fP!=="all");if(inPh&&any)anyAll=true});
  $("#pempty").classList.toggle("hidden",anyAll||editing);
+ {const all=$$("#g-plan .card,#g-now .card,#g-past .card"),vis=all.filter(c=>!c.classList.contains("hidden")&&!c.closest(".psec.hidden")).length,on=fP!=="all"||fS!=="all"||fM!=="all"||!!q;
+  $("#fcount").innerHTML=on?`عرض <b class="num">${vis}</b> من <b class="num">${all.length}</b> مشروع`:`<b class="num">${all.length}</b> مشروع`;$("#fclr").classList.toggle("hidden",!on)}
 }
 function bindChips(id,set,sel=".chip"){$(id).addEventListener("click",e=>{const b=e.target.closest(sel);if(!b)return;set(b.dataset.k);$(id).querySelectorAll(sel).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});applyFilters()})}
-bindChips("#fp",k=>fP=k,".sg");bindChips("#fs",k=>fS=k);bindChips("#fm",k=>fM=k);
+bindChips("#fp",k=>fP=k,".sg");$("#fs").addEventListener("change",e=>{fS=e.target.value;applyFilters()});
+$("#fm").addEventListener("change",e=>{fM=e.target.value;applyFilters()});
+$("#fclr").addEventListener("click",()=>$("#freset").click());
 $("#fqi").innerHTML=ico("search");
 $("#fq").addEventListener("input",e=>{fQ=e.target.value;applyFilters()});
 $("#freset").addEventListener("click",()=>{fP="all";fS="all";fM="all";fQ="";$("#fq").value="";render()});
@@ -1700,7 +1952,7 @@ function lapply(k,r){if(k==="phases")PHASES=r;else if(k==="road")ROAD=r;else if(
 const L0=JSON.parse(JSON.stringify({phases:PHASES,road:ROAD,steps:STEPS,swot:SWOT,decisions:DECISIONS,gov:GOV}));
 /* after a list changes: redraw, and keep already-opened panels visible */
 function refreshStatic(){
- renderStatic();
+ renderStatic();renderAtts();
  shown.forEach(id=>{const pn=document.getElementById(id);if(!pn)return;pn.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));pn.querySelectorAll("[data-n]").forEach(el=>el.textContent=el.dataset.n)});
  const tl=$("#tl");if(tl&&shown.has("p-road"))tl.querySelectorAll("[data-pi]").forEach(x=>x.classList.add("lit"));
  render();
@@ -1793,6 +2045,59 @@ function tkChip(t,big){
   <span class="tk-ic">${k.i}</span><span class="tk-b"><span class="tk-n">${esc(t.n||"مهمة")}</span>${k.l?`<span class="tk-l">${esc(k.l)}</span>`:""}</span>
   <span class="tk-f"><span class="tk-st">${tkStLabel(t)}</span>${t.who.length?`<span class="tk-w" title="${esc(names.join("، "))}">${t.who.slice(0,4).map(pav).join("")}</span>`:""}${big&&names.length?`<span class="tk-ppl">${esc(names.join("، "))}</span>`:""}</span></button>`;
 }
+/* home: this week's tasks at a glance, linking to the tasks tab */
+function homeTasks(){
+ const box=$("#h-tasks");if(!box)return;
+ const td=s2d(todayS()),a=addD(td,-td.getDay()),A=d2s(a),B=d2s(addD(a,6)),today=todayS();
+ const all=tasks().filter(t=>t.d),wk=all.filter(t=>t.d>=A&&t.d<=B);
+ const late=all.filter(tkLate),open=[...late.filter(t=>t.d<A),...wk].filter(t=>t.st!=="done").sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+ const n=(v,l,i,c)=>`<a class="hk${c?" "+c:""}" href="#tasks"><span>${ico(i)}${l}</span><b class="num">${v}</b></a>`;
+ const dn=wk.filter(t=>t.st==="done").length,pct=wk.length?Math.round(dn*100/wk.length):0;
+ box.innerHTML=`<div class="hk-row">${n(all.filter(t=>t.d===today).length,"اليوم","cal")}${n(wk.length,"هذا الأسبوع","target")}${n(wk.filter(t=>t.st==="doing").length,"قيد التنفيذ","clock")}${n(late.length,"متأخرة","alert",late.length?"late":"")}
+  <div class="hk prog"><span>${ico("check")}الإنجاز</span><b class="num">${pct}%</b><i style="--p:${pct}%" aria-hidden="true"></i></div></div>
+  <div class="hk-list">${open.length?open.slice(0,6).map(t=>tkChip(t)).join(""):tkEmpty(wk.length?"كل مهام هذا الأسبوع منجزة":"لا توجد مهام هذا الأسبوع")}</div>
+  ${open.length>6?`<a class="hk-more" href="#tasks">و${open.length-6} مهام أخرى ←</a>`:""}`;
+}
+/* attachments: files kept on the department server, linked to an item by its title */
+var fileApi=false;
+var FEXT=["pdf","doc","docx","xls","xlsx","ppt","pptx","csv","txt","png","jpg","jpeg","webp"],FMAX=10*1024*1024;
+function attBox(ref){return `<div class="atts" data-ref="${esc(ref)}"></div>`}
+var fsz=n=>n>=1048576?(n/1048576).toFixed(1)+" م.ب":Math.max(1,Math.round(n/1024))+" ك.ب";
+var fcls=e=>/^(docx?)$/.test(e)?"w":/^(xlsx?|csv)$/.test(e)?"x":/^(pptx?)$/.test(e)?"p":e==="pdf"?"f":/^(png|jpe?g|webp)$/.test(e)?"i":"t";
+function renderAtts(){
+ const F=Object.entries(over.files).filter(([,f])=>f&&!f.del).sort((a,b)=>(a[1].t||"")<(b[1].t||"")?-1:1);
+ $$(".atts[data-ref]").forEach(box=>{const ref=box.dataset.ref,L=F.filter(([,f])=>f.ref===ref);
+  box.innerHTML=(L.length?`<ul class="attl">${L.map(([id,f])=>`<li><a href="api/file/${encodeURIComponent(id)}" download title="تنزيل ${esc(f.n)}"><i class="fx ${fcls(f.ext)}" aria-hidden="true">${esc(String(f.ext||"").slice(0,4).toUpperCase())}</i><span>${esc(f.n)}</span><small class="num">${fsz(f.size||0)}</small></a><button class="attx ed" type="button" data-attrm="${esc(id)}" aria-label="حذف المرفق ${esc(f.n)}">${ico("x")}</button></li>`).join("")}</ul>`:"")
+   +(fileApi?`<label class="attb ed">${ico("clip")}<span>إرفاق ملف</span><input type="file" hidden data-attref="${esc(ref)}" accept="${FEXT.map(e=>"."+e).join(",")}"></label>`:"");
+  box.classList.toggle("has",!!L.length)});
+}
+document.addEventListener("change",async e=>{const inp=e.target.closest("input[data-attref]");if(!inp||!inp.files.length||!editing||!db||!fileApi)return;
+ const f=inp.files[0],ext=(f.name.split(".").pop()||"").toLowerCase(),ref=inp.dataset.attref;inp.value="";
+ if(!FEXT.includes(ext))return alertBox("نوع الملف غير مسموح. المسموح: PDF وWord وExcel وPowerPoint والصور والنصوص.");
+ if(f.size>FMAX)return alertBox("حجم الملف أكبر من 10 م.ب.");
+ const lab=inp.closest(".attb");lab&&lab.classList.add("busy");
+ try{const r=await fetch("api/file",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(f.name)},body:f});
+  if(!r.ok)throw new Error(r.status);const {id}=await r.json();
+  await save("files",id,{n:f.name,size:f.size,ext,ref,t:new Date().toISOString()});renderAtts()}
+ catch(err){alertBox("لم يُرفع الملف. حاول مرة أخرى.")}finally{lab&&lab.classList.remove("busy")}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-attrm]");if(!b||!editing||!db)return;
+ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.classList.add("sure");b.setAttribute("aria-label","اضغط مرة أخرى للحذف");setTimeout(()=>{b.dataset.sure="";b.classList.remove("sure")},2500);return}
+ await save("files",b.dataset.attrm,{del:true});renderAtts()});
+/* team page: search by name or title, and one chip per group */
+var tQ="",tG="all",tF="all";
+document.addEventListener("click",e=>{const b=e.target.closest("#tstat [data-tf]");if(!b)return;const k=b.dataset.tf;
+ if(k==="noteam"){fP="all";fS="all";fQ="";fM="none";const q=$("#fq");if(q)q.value="";showTab("plan",true);render();return}
+ tF=tF===k||k==="all"?"all":k;
+ $$("#tstat [data-tf]").forEach(x=>{const on=x.dataset.tf===tF;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});applyTeam()});
+function applyTeam(){
+ const box=$("#g-mgr");if(!box)return;const q=tQ.trim().toLowerCase();let any=false;
+ const gs=[...new Set($$("#g-mgr .person").map(c=>c.dataset.tg).filter(Boolean))];
+ const tgf=$("#tgf");if(tgf&&tgf.dataset.sig!==gs.join()){tgf.dataset.sig=gs.join();if(tG!=="all"&&!gs.includes(tG))tG="all";
+  tgf.innerHTML=[["all","الكل"]].concat(gs.map(g=>[g,(TGROUPS[+g]||[0,"أعضاء آخرون"])[1]])).map(([k,l])=>`<button class="chip${k===tG?" on":""}" type="button" data-k="${k}" aria-pressed="${k===tG}">${esc(l)}</button>`).join("")}
+ $$("#g-mgr .person").forEach(c=>{const ok=(tG==="all"||c.dataset.tg===tG)&&(!q||(c.dataset.tq||"").includes(q))&&(tF==="all"||tF==="titled"&&c.dataset.tt==="1"||tF==="assigned"&&c.dataset.ta==="1");c.classList.toggle("hidden",!ok);if(ok)any=true});
+ $$("#g-mgr .tgrp").forEach(g=>g.classList.toggle("hidden",![...g.querySelectorAll(".person")].some(c=>!c.classList.contains("hidden"))));
+ $("#tempty").classList.toggle("hidden",any);
+}
 const tkEmpty=(m)=>`<div class="tkempty">${ico("check")}<span>${m}</span></div>`;
 function renderTasks(){
  const hero=$("#tkhero"),bar=$("#tkbar"),view=$("#tkview");if(!bar||!view)return;
@@ -1801,8 +2106,8 @@ function renderTasks(){
  const inR=all.filter(t=>t.d>=A&&t.d<=B),done=inR.filter(t=>t.st==="done").length,doing=inR.filter(t=>t.st==="doing").length,late=all.filter(tkLate).length;
  const pct=inR.length?Math.round(done*100/inR.length):0,tod=all.filter(t=>t.d===today);
  const per=tkMode==="day"?"في هذا اليوم":tkMode==="week"?"في هذا الأسبوع":"في هذا الشهر";
- if(hero)hero.innerHTML=`<div class="tkh-d"><div class="tkcal" aria-hidden="true"><i>${MONTHS[td.getMonth()]}</i><b class="num">${td.getDate()}</b></div>
-   <div><small>اليوم</small><strong>${DAYS[td.getDay()]}</strong><em>${tod.length?`${tod.length} ${tod.length===1?"مهمة":tod.length===2?"مهمتان":tod.length<=10?"مهام":"مهمة"} لليوم${tkWho!=="all"?" · "+esc(memberName(tkWho)):""}`:"لا مهام لليوم"}</em></div></div>
+ if(hero)hero.innerHTML=`<div class="tkh-d"><div class="tkcal" aria-hidden="true">${ico("cal")}</div>
+   <div><small>اليوم · <span class="num">${td.getDate()}</span> ${MONTHS[td.getMonth()]} ${td.getFullYear()}</small><strong>${DAYS[td.getDay()]}</strong><em>${tod.length?`${tod.length} ${tod.length===1?"مهمة":tod.length===2?"مهمتان":tod.length<=10?"مهام":"مهمة"} لليوم${tkWho!=="all"?" · "+esc(memberName(tkWho)):""}`:"لا مهام لليوم"}</em></div></div>
   <div class="tks"><span>${ico("cal")}${per}</span><b class="num">${inR.length}</b></div>
   <div class="tks"><span>${ico("clock")}قيد التنفيذ</span><b class="num">${doing}</b></div>
   <div class="tks ring"><div class="tkring" style="--p:${pct}" data-v="${pct}%"></div><span style="flex-direction:column;align-items:flex-start;gap:0">منجزة<b class="num" style="font-size:20px;color:#fff">${done}</b></span></div>
@@ -1899,6 +2204,7 @@ async function bootServer(){
         if(!x.ok)throw new Error("save "+x.status);
         (store[c]||(store[c]={}))[id]=d;(L[c]||[]).forEach(f=>f(snap(c)))}}),
       collection:c=>({onSnapshot:f=>{(L[c]||(L[c]=[])).push(f);f(snap(c))}})};
+  fileApi=true;
   wireDb();
   if(j.canEdit){$("#state").style.display="none";eb.classList.remove("hidden");setEdit(false)}
   else{$("#state").classList.add("on");$("#state span").textContent="للعرض فقط";db=null}
